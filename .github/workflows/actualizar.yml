@@ -69,7 +69,7 @@ jobs:
       - name: Preparar web
         run: |
           mkdir -p _site
-          cp -r index.html privacidad.html baja.html 404.html robots.txt CNAME assets data _site/
+          cp -r index.html privacidad.html baja.html telegram.html 404.html robots.txt CNAME assets data _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
