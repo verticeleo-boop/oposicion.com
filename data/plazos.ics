@@ -7,7 +7,7 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:BOE-A-2026-25057@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Colmenar Viejo · Policía Loca
@@ -17,10 +17,15 @@ DESCRIPTION:Una plaza de Oficial/a de Policía Local. Plazo estimado: conf
  057
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25057
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25051@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Puertollano · Policía Local
@@ -29,10 +34,15 @@ DESCRIPTION:Una plaza de Subinspector/a Policía Local. Plazo estimado: co
  25051
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25051
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24971@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Manises · Policía Local
@@ -41,10 +51,15 @@ DESCRIPTION:Dos plazas de Oficial de la Policía Local. Plazo estimado: co
  24971
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24971
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24968@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Rafelguaraf · Policía Local
@@ -52,10 +67,15 @@ DESCRIPTION:Una plaza de Agente de Policia Local. Plazo estimado: confirma
   en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24968
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24968
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24966@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Almería · Bomberos
@@ -63,10 +83,15 @@ DESCRIPTION:Una plaza de Inspector/a de Bombero/a. Plazo estimado: confirm
  a en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24966
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24966
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24961@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Estepona · Policía Local
@@ -75,10 +100,15 @@ DESCRIPTION:Cuatro plazas de Oficial Policía Local. Plazo estimado: confi
  61
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24961
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24960@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Torelló · Policía Local
@@ -87,10 +117,15 @@ DESCRIPTION:Tres plazas de Agente de la Policía Local. Plazo estimado: co
  24960
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24960
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24878@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Cierre (estimado): Ayuntamiento de Palencia · Policía Local\, Bo
@@ -100,10 +135,15 @@ DESCRIPTION:Dos plazas de Subinspector/a de la Policía Local. Plazo estim
  A-2026-24878
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24878
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24868@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Cierre (estimado): Ayuntamiento de Roses · Policía Local
@@ -112,10 +152,15 @@ DESCRIPTION:Cuatro plazas de Agente de la Policía Local. Plazo estimado:
  6-24868
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24868
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24856@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Cierre (estimado): Ayuntamiento de Petrer · Policía Local
@@ -124,10 +169,15 @@ DESCRIPTION:Una plaza de Comisario o Comisaria de la Policía Local. Plazo
  d=BOE-A-2026-24856
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24856
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24762@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Cierre (estimado): Ayuntamiento de Ciudad Rodrigo · Policía Loca
@@ -136,10 +186,15 @@ DESCRIPTION:Una plaza de Agente Policía Local. Plazo estimado: confirma e
  n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24762
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24762
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24753@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Cierre (estimado): Ayuntamiento de Puertollano · Policía Local
@@ -148,10 +203,15 @@ DESCRIPTION:Dos plazas de Oficial de Policía Local. Plazo estimado: confi
  53
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24753
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24746@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Diputación Provincial de Granada · Bomberos
@@ -159,10 +219,15 @@ DESCRIPTION:Nueve plazas de Bomberos/as. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24746
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24746
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24669@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Diputación Provincial de Cáceres · Bomberos
@@ -171,10 +236,15 @@ DESCRIPTION:Una plaza de Técnico/a Especialista en Sistema de Informació
  diario_boe/txt.php?id=BOE-A-2026-24669
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24669
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24660@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Ayuntamiento de La Oliva · Bomberos
@@ -183,10 +253,15 @@ DESCRIPTION:Cinco plazas de Bombero/a Conductor/a (y 2 más). Plazo estima
  -2026-24660
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24660
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24650@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Ayuntamiento de Estepona · Policía Local
@@ -195,10 +270,15 @@ DESCRIPTION:Una plaza de Subinspector o Subinspectora. Plazo estimado: con
  4650
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24650
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24641@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Ayuntamiento de Almería · Bomberos
@@ -207,10 +287,15 @@ DESCRIPTION:Tres plazas de Sargentos/as de bomberos. Plazo estimado: confi
  41
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24641
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24549@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Cierre (estimado): Ayuntamiento de Puigcerdà · Policía Local
@@ -219,10 +304,15 @@ DESCRIPTION:Cuatro plazas de Agente de Policía Local. Plazo estimado: con
  4549
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24549
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24356@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Cierre (estimado): Ayuntamiento de Artés · Policía Local
@@ -231,10 +321,15 @@ DESCRIPTION:Dos plazas de Agentes de la Policía local. Plazo estimado: co
  24356
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24356
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24355@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Cierre (estimado): Ayuntamiento de Jumilla · Policía Local
@@ -243,10 +338,15 @@ DESCRIPTION:Una plaza de Inspector/a de Policía Local. Plazo estimado: co
  24355
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24355
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24342@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Cierre (estimado): Ayuntamiento de Altafulla · Policía Local
@@ -254,10 +354,15 @@ DESCRIPTION:Una plaza de Agente de Policía Local. Plazo estimado: confirm
  a en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24342
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24342
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24237@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Cierre (estimado): Ayuntamiento de San Clemente · Policía Local
@@ -266,10 +371,15 @@ DESCRIPTION:Una plaza de Policía Local del Ayuntamiento de San Clemente.
  php?id=BOE-A-2026-24237
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24237
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24236@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Cierre (estimado): Ayuntamiento de Daganzo de Arriba · Policía L
@@ -279,10 +389,15 @@ DESCRIPTION:Una plaza de Subinspector/a de Policía. Plazo estimado: confi
  36
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24236
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24228@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de Ribeira · Policía Local
@@ -290,10 +405,15 @@ DESCRIPTION:Una plaza de Policía Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24228
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24228
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24167@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Cierre (estimado): Ayuntamiento de Laredo · Policía Local
@@ -301,10 +421,15 @@ DESCRIPTION:Dos plazas de Policía Local. Plazo estimado: confirma en las
  bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24167
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24167
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24150@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Cierre (estimado): Ayuntamiento de La Puebla de Montalbán · Poli
@@ -314,10 +439,15 @@ DESCRIPTION:Una plaza de Oficial del Cuerpo de Policía Local. Plazo estim
  A-2026-24150
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24150
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24082@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Cierre (estimado): Ayuntamiento de El Catllar · Policía Local
@@ -325,10 +455,15 @@ DESCRIPTION:Cuatro plazas de Vigilante. Plazo estimado: confirma en las ba
  ses. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24082
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24082
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24079@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Cierre (estimado): Ayuntamiento de Castelló de la Plana · Polic
@@ -338,10 +473,15 @@ DESCRIPTION:Dos plazas de Oficial de policía local. Plazo estimado: confi
  79
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24079
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24072@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Totana · Policía Local
@@ -350,10 +490,15 @@ DESCRIPTION:Una plaza de Inspector/a del Cuerpo de la Policía Local. Plaz
  id=BOE-A-2026-24072
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24072
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24068@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Cierre (estimado): Ayuntamiento de Alfarràs · Policía Local
@@ -362,10 +507,15 @@ DESCRIPTION:Una plaza de Alguacil / vigilante municipal. Plazo estimado: c
  -24068
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24068
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23867@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de San Andrés del Rabanedo · Pol
@@ -375,10 +525,15 @@ DESCRIPTION:Una plaza de Subinspector/a de la Policía Local (y 1 más). P
  hp?id=BOE-A-2026-23867
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23867
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23855@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Alacant/Alicante · Policía Lo
@@ -388,10 +543,15 @@ DESCRIPTION:Dos plazas de Inspector/a de la Policía Local (y 5 más). Pla
  ?id=BOE-A-2026-23855
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23855
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23853@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Moralzarzal · Policía Local
@@ -399,10 +559,15 @@ DESCRIPTION:Cuatro plazas de Policía Local. Plazo estimado: confirma en l
  as bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23853
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23853
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23807@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Diputación Provincial de Cuenca · Bomberos
@@ -410,10 +575,15 @@ DESCRIPTION:Dos plazas de Sargento de bomberos. Plazo estimado: confirma e
  n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23807
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23807
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23804@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Antequera · Policía Local
@@ -422,10 +592,15 @@ DESCRIPTION:Cuatro plazas de Oficial de la Policía Local. Plazo estimado:
  26-23804
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23804
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23798@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Huelva · Policía Local
@@ -434,10 +609,15 @@ DESCRIPTION:Una plaza de Inspector/a de la Policía Local. Plazo estimado:
  26-23798
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23798
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23797@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Huelva · Policía Local
@@ -446,10 +626,15 @@ DESCRIPTION:Catorce plazas de Policía Local (y 1 más). Plazo estimado: c
  -23797
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23797
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23796@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Huelva · Policía Local
@@ -458,10 +643,15 @@ DESCRIPTION:Dos plazas de Subinspector/a de la Policía Local (y 1 más).
  php?id=BOE-A-2026-23796
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23796
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23708@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Cierre (estimado): Ayuntamiento de Nueva Carteya · Policía Local
@@ -469,10 +659,15 @@ DESCRIPTION:Una plaza de Policía Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23708
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23708
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23699@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Cierre (estimado): Ayuntamiento de Donostia/San Sebastián · Poli
@@ -482,10 +677,15 @@ DESCRIPTION:Dos plazas de Agente de Guardia Municipal. Plazo estimado: con
  3699
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23699
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23646@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Ferreries · Policía Local
@@ -493,10 +693,15 @@ DESCRIPTION:Una plaza de Oficial de policía. Plazo estimado: confirma en
  las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23646
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23646
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23640@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Yecla · Policía Local
@@ -505,10 +710,15 @@ DESCRIPTION:Diecinueve plazas de Agente de la Policía Local. Plazo estima
  -2026-23640
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23640
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23638@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Lloret de Mar · Policía Local
@@ -517,10 +727,15 @@ DESCRIPTION:Seis plazas de Agente de policia local. Plazo estimado: confir
  8
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23638
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23635@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Soneja · Policía Local
@@ -529,10 +744,15 @@ DESCRIPTION:Una plaza de Agente de la Policía Local. Plazo estimado: conf
  635
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23635
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23625@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Ses Salines · Policía Local
@@ -540,10 +760,15 @@ DESCRIPTION:Dos plazas de Policia Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23625
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23625
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23571@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de Benalup-Casas Viejas · Policí
@@ -553,10 +778,15 @@ DESCRIPTION:Dos plazas de Agentes de la Policía Local. Plazo estimado: co
  23571
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23571
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23566@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de Manresa · Policía Local
@@ -565,10 +795,15 @@ DESCRIPTION:Una plaza de Inspector/a de la Guardia Urbana. Plazo estimado:
  26-23566
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23566
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23562@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de Épila · Policía Local
@@ -576,10 +811,15 @@ DESCRIPTION:Una plaza de Agente de Policía. Plazo estimado: confirma en l
  as bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23562
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23562
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23556@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de L'Espluga de Francolí · Polic
@@ -588,10 +828,15 @@ DESCRIPTION:Una plaza de Vigilante municipal. Plazo estimado: confirma en
  las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23556
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23556
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23466@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Ribes de Freser · Policía Loc
@@ -600,10 +845,15 @@ DESCRIPTION:Dos plazas de Guardia municipal. Plazo estimado: confirma en l
  as bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23466
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23466
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23460@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Ayuntamiento de Valladolid · Policía Local
@@ -611,10 +861,15 @@ DESCRIPTION:Nueve plazas de Oficial/a. Plazo estimado: confirma en las bas
  es. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23460
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23460
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23443@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de A Coruña · Emergencias y movi
@@ -624,10 +879,15 @@ DESCRIPTION:Una plaza de Oficial de Protección Civil. Plazo estimado: con
  3443
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23443
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23437@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Soneja · Policía Local
@@ -635,10 +895,15 @@ DESCRIPTION:Una plaza de Alguacil. Plazo estimado: confirma en las bases.
  https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23437
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23437
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23436@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Melilla · Bomberos
@@ -647,10 +912,15 @@ DESCRIPTION:Cuatro plazas de Cabos de Extinción de Incendios. Plazo estim
  A-2026-23436
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23436
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23429@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de València · Policía Local
@@ -659,10 +929,15 @@ DESCRIPTION:Treinta plazas de Agente de la Policía Local. Plazo estimado:
  26-23429
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23429
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23428@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de València · Bomberos
@@ -671,10 +946,15 @@ DESCRIPTION:Veinticinco plazas de Cabo de Bombero/a (y 5 más). Plazo esti
  -A-2026-23428
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23428
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23355@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Cierre (estimado): Ayuntamiento de L'Alcora · Policía Local
@@ -683,10 +963,15 @@ DESCRIPTION:Una plaza de Agente de la Policía Local. Plazo estimado: conf
  355
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23355
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23214@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Cierre (estimado): Ayuntamiento de San Andrés del Rabanedo · Pol
@@ -696,10 +981,15 @@ DESCRIPTION:Una plaza de Subinspector/a de la Policía Local. Plazo estima
  -2026-23214
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23214
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23210@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Cierre (estimado): Ayuntamiento de Don Benito · Agentes forestale
@@ -708,10 +998,15 @@ DESCRIPTION:Tres plazas de Guarda de Campo. Plazo estimado: confirma en la
  s bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23210
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23210
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23049@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Cierre (estimado): Ayuntamiento de Borriana/Burriana · Policía L
@@ -721,10 +1016,15 @@ DESCRIPTION:Nueve plazas de Agente de la policía local (y 1 más). Plazo
  =BOE-A-2026-23049
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23049
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23046@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 SUMMARY:Cierre (estimado): Ayuntamiento de Serón · Policía Local
@@ -732,10 +1032,15 @@ DESCRIPTION:Una plaza de Policía Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23046
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23046
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22948@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 SUMMARY:Cierre (estimado): Consell Comarcal del Pallars Jussà · Emergenc
@@ -745,10 +1050,15 @@ DESCRIPTION:Una plaza de Técnico/a de protección civil y servicios. Plaz
  id=BOE-A-2026-22948
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22948
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22943@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Ayuntamiento de Benalmádena · Bomberos
@@ -758,10 +1068,15 @@ DESCRIPTION:Promoción interna: Jefe/a de Dotación del Servicio de Preven
  -22943
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22943
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22941@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Consorcio Provincial contra Incendios e Salvame
@@ -770,10 +1085,15 @@ DESCRIPTION:Una plaza de Suboficial. Plazo estimado: confirma en las bases
  . https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22941
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22941
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22935@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Consorcio de Extinción de Incendios y Salvamen
@@ -782,10 +1102,15 @@ DESCRIPTION:Una plaza de Inspector/a. Plazo estimado: confirma en las base
  s. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22935
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22935
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22932@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Cierre (estimado): Ayuntamiento de Orihuela · Policía Local
@@ -793,10 +1118,15 @@ DESCRIPTION:Una plaza de Intendente/a. Plazo estimado: confirma en las bas
  es. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22932
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22932
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22832@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Ayuntamiento de Valls · Policía Local
@@ -805,10 +1135,15 @@ DESCRIPTION:Una plaza de Sargento/a de Policia Local. Plazo estimado: conf
  832
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22832
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22830@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Ayuntamiento de Palos de la Frontera · Policí
@@ -817,10 +1152,15 @@ DESCRIPTION:Dos plazas de policía local. Plazo estimado: confirma en las
  bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22830
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22830
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22818@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Consorcio de Extinción de Incendios y Salvamen
@@ -829,10 +1169,15 @@ DESCRIPTION:Nueve plazas de Bombero/a. Plazo estimado: confirma en las bas
  es. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22818
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22818
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22817@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Cierre (estimado): Ayuntamiento de Arteixo · Emergencias y movili
@@ -842,10 +1187,15 @@ DESCRIPTION:Dos plazas de Operaria/o de protección civil (Agente de emerg
  a en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22817
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22817
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22754@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 SUMMARY:Cierre (estimado): Ayuntamiento de La Selva del Camp · Policía L
@@ -855,10 +1205,15 @@ DESCRIPTION:Una plaza de Vigilante Municipal de la plantilla de personal l
  ario_boe/txt.php?id=BOE-A-2026-22754
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22754
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22752@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 SUMMARY:Cierre (estimado): Ayuntamiento de Librilla · Policía Local
@@ -867,10 +1222,15 @@ DESCRIPTION:Una plaza de Subinspector/a-Jefe/a de Policía Local. Plazo es
  OE-A-2026-22752
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22752
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22751@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 SUMMARY:Cierre (estimado): Ayuntamiento de Librilla · Policía Local
@@ -879,10 +1239,15 @@ DESCRIPTION:Tres plazas de Agente de Policía Local. Plazo estimado: confi
  51
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22751
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22750@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Ayuntamiento de Pineda de Mar · Policía Local
@@ -891,10 +1256,15 @@ DESCRIPTION:Dos plazas de cabo de la Policía Local. Plazo estimado: confi
  50
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22750
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22663@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Cierre (estimado): Ayuntamiento de Olivenza · Policía Local
@@ -903,10 +1273,15 @@ DESCRIPTION:Dos plazas de Agentes de Policía Local. Plazo estimado: confi
  63
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22663
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22662@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Cierre (estimado): Ayuntamiento de Sarria · Policía Local
@@ -914,10 +1289,15 @@ DESCRIPTION:Una plaza de Policía local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22662
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22662
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22656@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Cierre (estimado): Ayuntamiento de Tibi · Policía Local
@@ -926,10 +1306,15 @@ DESCRIPTION:Una plaza de Oficial/a de la Policía Local. Plazo estimado: c
  -22656
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22656
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22655@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Cierre (estimado): Ayuntamiento de Bétera · Policía Local
@@ -937,10 +1322,15 @@ DESCRIPTION:Una plaza de Agente Policía Local. Plazo estimado: confirma e
  n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22655
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22655
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22572@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Cierre (estimado): Ayuntamiento de Ceutí · Policía Local
@@ -949,10 +1339,15 @@ DESCRIPTION:Una plaza de Agente Cuerpo Policía Local. Plazo estimado: con
  2572
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22572
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22566@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:Cierre (estimado): Ayuntamiento de Casabermeja · Policía Local
@@ -960,10 +1355,15 @@ DESCRIPTION:Tres plazas de Policía Local. Plazo estimado: confirma en las
   bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22566
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22566
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22502@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:Cierre (estimado): Ayuntamiento de Quart de Poblet · Policía Loc
@@ -973,10 +1373,15 @@ DESCRIPTION:Dos plazas de Oficial/a de Policía Local pertenecientes a la
  n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22502
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22502
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22498@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Cierre (estimado): Ayuntamiento de Las Rozas de Madrid · Policía
@@ -986,10 +1391,15 @@ DESCRIPTION:Dos plazas de Oficial de Policía Local. Plazo estimado: confi
  98
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22498
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22496@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Cierre (estimado): Ayuntamiento de Astorga · Policía Local
@@ -998,10 +1408,15 @@ DESCRIPTION:Cinco plazas de Agente de los Cuerpos de Policía Local. Plazo
  d=BOE-A-2026-22496
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22496
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22492@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Cierre (estimado): Administración Local · Policía Local
@@ -1009,10 +1424,15 @@ DESCRIPTION:Dos plazas de Policía Local. Plazo estimado: confirma en las
  bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22492
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22492
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22489@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Cierre (estimado): Ayuntamiento de Alcúdia · Policía Local
@@ -1020,10 +1440,15 @@ DESCRIPTION:Cinco plazas de Policia Local. Plazo estimado: confirma en las
   bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22489
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22489
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22487@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Cierre (estimado): Ayuntamiento de Santa Pola · Policía Local
@@ -1032,10 +1457,15 @@ DESCRIPTION:Cinco plazas de Agente de Policía local (y 1 más). Plazo est
  E-A-2026-22487
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22487
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22468@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Cierre (estimado): Ministerio del Interior · Prisiones
@@ -1043,10 +1473,15 @@ DESCRIPTION:Convocatoria. Subgrupo A2 35 plazas. Plazo estimado: confirma
  en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22468
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22468
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22380@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 SUMMARY:Cierre (estimado): Ayuntamiento de Montellano · Policía Local
@@ -1054,10 +1489,15 @@ DESCRIPTION:Dos plazas de Policia Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22380
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22380
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22375@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Cierre (estimado): Ayuntamiento de Valladolid · Bomberos
@@ -1066,10 +1506,15 @@ DESCRIPTION:Tres plazas de Jefe/a de Subgrupo Operativo. Plazo estimado: c
  -22375
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22375
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22366@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Cierre (estimado): Ayuntamiento de Torrelavega · Bomberos
@@ -1078,10 +1523,15 @@ DESCRIPTION:Una plaza de Cabo del servicio contra incendios y salvamento.
  php?id=BOE-A-2026-22366
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22366
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22257@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Cierre (estimado): Ayuntamiento de Quesada · Policía Local
@@ -1089,10 +1539,15 @@ DESCRIPTION:Una plaza de Policía Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22257
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22257
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22256@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Cierre (estimado): Ayuntamiento de Vícar · Policía Local
@@ -1100,10 +1555,15 @@ DESCRIPTION:Una plaza de Policía Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22256
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22256
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22250@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Cierre (estimado): Ayuntamiento de Torrelavega · Policía Local
@@ -1111,10 +1571,15 @@ DESCRIPTION:Una plaza de Policía local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22250
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22250
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22247@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Cierre (estimado): Ayuntamiento de Daya Nueva · Policía Local
@@ -1123,10 +1588,15 @@ DESCRIPTION:Una plaza de Agente de la Policía Local. Plazo estimado: conf
  247
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22247
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22139@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Cierre (estimado): Ayuntamiento de Valladolid · Bomberos\, Emerge
@@ -1136,10 +1606,15 @@ DESCRIPTION:Doce plazas de Bombero/a del Servicio de Extinción de Incendi
  txt.php?id=BOE-A-2026-22139
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22139
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22118@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Cierre (estimado): Ayuntamiento de Roquetas de Mar · Policía Loc
@@ -1149,10 +1624,15 @@ DESCRIPTION:Cuatro plazas de Oficiales Cuerpo Policía Local. Plazo estima
  -2026-22118
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22118
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22117@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Cierre (estimado): Ayuntamiento de Molina de Segura · Policía Lo
@@ -1162,10 +1642,15 @@ DESCRIPTION:Cuatro plazas de Subinspector/a de Policía Local (y 1 más).
  php?id=BOE-A-2026-22117
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22117
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21988@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:Cierre (estimado): Ayuntamiento de Almàssera · Policía Local
@@ -1174,10 +1659,15 @@ DESCRIPTION:Dos plazas de Agente de Policía Local (y 1 más). Plazo estim
  A-2026-21988
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21988
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21987@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Cierre (estimado): Ayuntamiento de Valladolid · Bomberos\, Emerge
@@ -1187,10 +1677,15 @@ DESCRIPTION:Seis plazas de Jefe/a de Grupo - Suboficial - del Servicio de
  ww.boe.es/diario_boe/txt.php?id=BOE-A-2026-21987
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21987
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21980@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 SUMMARY:Cierre (estimado): Ayuntamiento de Rafelbunyol · Policía Local
@@ -1199,10 +1694,15 @@ DESCRIPTION:Tres plazas de Agente de Policía Local (y 1 más). Plazo esti
  -A-2026-21980
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21980
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21914@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
 SUMMARY:Cierre (estimado): Ayuntamiento de Daganzo de Arriba · Policía L
@@ -1211,10 +1711,15 @@ DESCRIPTION:Una plaza de Oficial/a de Policía. Plazo estimado: confirma e
  n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21914
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21914
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21905@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
 SUMMARY:Cierre (estimado): Ayuntamiento de Cuenca · Policía Local\, Emer
@@ -1224,10 +1729,15 @@ DESCRIPTION:Tres plazas de Oficial de Policía Local. Plazo estimado: conf
  905
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21905
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21904@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
 SUMMARY:Cierre (estimado): Ayuntamiento de Martos · Bomberos
@@ -1235,10 +1745,15 @@ DESCRIPTION:Siete plazas de Bombero/a-Conductor/a. Plazo estimado: confirm
  a en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21904
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21904
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21900@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 SUMMARY:Cierre (estimado): Ayuntamiento de Orihuela · Policía Local
@@ -1247,10 +1762,15 @@ DESCRIPTION:Dos plazas de Agente de Policía (y 1 más). Plazo estimado: c
  -21900
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21900
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21899@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 SUMMARY:Cierre (estimado): Ayuntamiento de Bétera · Policía Local
@@ -1259,10 +1779,15 @@ DESCRIPTION:Tres plazas de Oficial de Policía Local. Plazo estimado: conf
  899
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21899
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21838@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Cierre (estimado): Ayuntamiento de Begur · Policía Local
@@ -1271,10 +1796,15 @@ DESCRIPTION:Una plaza de Agente de la Policia Local. Plazo estimado: confi
  38
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21838
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21831@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Cierre (estimado): Ayuntamiento de Almería · Bomberos
@@ -1282,10 +1812,15 @@ DESCRIPTION:Cinco plazas de Jefe/a de Dotación. Plazo estimado: confirma
  en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21831
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21831
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21828@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Cierre (estimado): Ayuntamiento de Candelaria · Policía Local
@@ -1293,10 +1828,15 @@ DESCRIPTION:Tres plazas de Policía Local. Plazo estimado: confirma en las
   bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21828
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21828
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21827@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Cierre (estimado): Ayuntamiento de El Vendrell · Policía Local
@@ -1305,10 +1845,15 @@ DESCRIPTION:Siete plazas de Agente de la Policía Local. Plazo estimado: c
  -21827
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21827
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21641@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Cierre (estimado): Ayuntamiento de Collado Villalba · Policía Lo
@@ -1317,10 +1862,15 @@ DESCRIPTION:Cinco plazas de Policía Local. Plazo estimado: confirma en la
  s bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21641
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21641
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21580@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Cierre (estimado): Ayuntamiento de L'Ametlla del Vallès · Polic
@@ -1329,10 +1879,15 @@ DESCRIPTION:Tres plazas de Agente. Plazo estimado: confirma en las bases.
  https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21580
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21580
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21577@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:Cierre (estimado): Ayuntamiento de Sant Vicenç dels Horts · Poli
@@ -1342,10 +1897,15 @@ DESCRIPTION:Dos plazas de Agentes de la Policía Local. Plazo estimado: co
  21577
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21577
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21568@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Cierre (estimado): Ayuntamiento de Granada · Policía Local
@@ -1354,10 +1914,15 @@ DESCRIPTION:Dos plazas de Inspector/a de la Policía Local. Plazo estimado
  026-21568
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21568
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21505@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Cierre (estimado): Ayuntamiento de Andújar · Policía Local
@@ -1366,10 +1931,15 @@ DESCRIPTION:Una plaza de Inspector/a Policía Local. Plazo estimado: confi
  05
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21505
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21501@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Cierre (estimado): Ayuntamiento de Alhaurín el Grande · Policía
@@ -1379,10 +1949,15 @@ DESCRIPTION:Una plaza de Subinspector/a de Policía Local. Plazo estimado:
  26-21501
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21501
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21500@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Cierre (estimado): Ayuntamiento de Caudete · Policía Local
@@ -1390,10 +1965,15 @@ DESCRIPTION:Una plaza de Policía Local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21500
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21500
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21366@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Cierre (estimado): Ayuntamiento de Montejícar · Policía Local
@@ -1402,10 +1982,15 @@ DESCRIPTION:Una plaza de Agente de Policía Local de Montejícar. Plazo es
  OE-A-2026-21366
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21366
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21360@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Cierre (estimado): Ayuntamiento de Santa Amalia · Policía Local
@@ -1413,10 +1998,15 @@ DESCRIPTION:Una plaza de Agente de Policía Local. Plazo estimado: confirm
  a en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21360
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21360
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21359@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Cierre (estimado): Ayuntamiento de Casares · Policía Local
@@ -1425,10 +2015,15 @@ DESCRIPTION:Una plaza de Oficial de Policía Local. Plazo estimado: confir
  9
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21359
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21354@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Cierre (estimado): Ayuntamiento de Medellín · Policía Local
@@ -1437,10 +2032,15 @@ DESCRIPTION:Dos plazas de Agente de la Policía Local. Plazo estimado: con
  1354
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21354
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21279@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:Cierre (estimado): Ayuntamiento de Seseña · Policía Local
@@ -1448,10 +2048,15 @@ DESCRIPTION:Tres plazas de Policía Local. Plazo estimado: confirma en las
   bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21279
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21279
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21275@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:Cierre (estimado): Ayuntamiento de Las Cabezas de San Juan · Poli
@@ -1460,10 +2065,15 @@ DESCRIPTION:Tres plazas de Policia Local. Plazo estimado: confirma en las
  bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21275
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21275
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21266@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:Cierre (estimado): Ayuntamiento de Arico · Policía Local
@@ -1471,10 +2081,15 @@ DESCRIPTION:Una plaza de Inspector/a. Plazo estimado: confirma en las base
  s. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21266
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21266
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21189@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Cabildo Insular de Fuerteventura · Emergencias
@@ -1484,10 +2099,15 @@ DESCRIPTION:Cuatro plazas de Agente de Seguridad y Emergencia. Plazo estim
  A-2026-21189
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21189
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21188@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Cierre (estimado): Ayuntamiento de Las Palmas de Gran Canaria · P
@@ -1497,10 +2117,15 @@ DESCRIPTION:Cinco plazas de Inspector/a de Policía Local. Plazo estimado:
  26-21188
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21188
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21187@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Cierre (estimado): Ayuntamiento de Alhama de Murcia · Policía Lo
@@ -1510,10 +2135,15 @@ DESCRIPTION:Dos plazas de Subinspector/a de Policía Local. Plazo estimado
  026-21187
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21187
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21131@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Cierre (estimado): Ayuntamiento de Ferrol · Bomberos
@@ -1522,10 +2152,15 @@ DESCRIPTION:Treinta plazas de personal bombero conductor (y 1 más). Plazo
  d=BOE-A-2026-21131
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21131
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21121@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Cierre (estimado): Ayuntamiento de Loja · Policía Local
@@ -1533,10 +2168,15 @@ DESCRIPTION:Siete plazas de Policía Local. Plazo estimado: confirma en la
  s bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21121
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21121
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21120@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Cierre (estimado): Ayuntamiento de Torrent · Policía Local
@@ -1544,10 +2184,15 @@ DESCRIPTION:Ocho plazas de Agente. Plazo estimado: confirma en las bases.
  https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21120
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21120
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21023@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Cierre (estimado): Ayuntamiento de Torredonjimeno · Policía Loca
@@ -1556,10 +2201,15 @@ DESCRIPTION:Tres plazas de Agente Policía Local. Plazo estimado: confirma
   en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21023
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21023
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-21002@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Ayuntamiento de Lorca · Policía Local
@@ -1568,10 +2218,15 @@ DESCRIPTION:Dos puestos de Agente de la Unidad de Incidencias y Proximidad
  t.php?id=BOE-A-2026-21002
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21002
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20937@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Cierre (estimado): Ministerio del Interior · Prisiones
@@ -1580,10 +2235,15 @@ DESCRIPTION:Un puesto de trabajo en la misma localidad. Plazo estimado: co
  20937
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20937
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20876@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:Cierre (estimado): Ayuntamiento de Tarancón · Policía Local
@@ -1591,10 +2251,15 @@ DESCRIPTION:Seis plazas de Agente de Policía. Plazo estimado: confirma en
   las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20876
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20876
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20858@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:Cierre (estimado): Ayuntamiento de Berga · Policía Local
@@ -1603,10 +2268,15 @@ DESCRIPTION:Cinco plazas de Agente de Policía Local. Plazo estimado: conf
  858
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20858
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20777@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 SUMMARY:Cierre (estimado): Ayuntamiento de Carranque · Policía Local
@@ -1614,10 +2284,15 @@ DESCRIPTION:Una plaza de Agente Policía Local. Plazo estimado: confirma e
  n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20777
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20777
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20773@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 SUMMARY:Cierre (estimado): Ayuntamiento de Viveiro · Policía Local
@@ -1625,10 +2300,15 @@ DESCRIPTION:Una plaza de Oficial policía local. Plazo estimado: confirma
  en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20773
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20773
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20772@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 SUMMARY:Cierre (estimado): Ayuntamiento de Gijón · Policía Local
@@ -1637,10 +2317,15 @@ DESCRIPTION:Dos plazas de Intendente de la Policía Local. Plazo estimado:
  26-20772
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20772
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20649@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261104
 SUMMARY:Cierre (estimado): Ayuntamiento de Ourense · Policía Local
@@ -1649,10 +2334,15 @@ DESCRIPTION:Tres plazas de Inspector/a de Policía Local (y 1 más). Plazo
  d=BOE-A-2026-20649
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20649
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20648@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261104
 SUMMARY:Cierre (estimado): Ayuntamiento de Manzanilla · Policía Local
@@ -1660,10 +2350,15 @@ DESCRIPTION:Dos plazas de Policia local. Plazo estimado: confirma en las b
  ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20648
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20648
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20643@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261104
 SUMMARY:Cierre (estimado): Ayuntamiento de La Vilavella · Policía Local
@@ -1671,10 +2366,15 @@ DESCRIPTION:Una plaza de Agente de Policía Local. Plazo estimado: confirm
  a en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20643
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20643
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20572@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Ayuntamiento de Bellreguard · Policía Local
@@ -1683,10 +2383,15 @@ DESCRIPTION:Una plaza de Oficial del cuerpo de la Policia Local. Plazo est
  E-A-2026-20572
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20572
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20504@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Ayuntamiento de Els Pallaresos · Policía Loca
@@ -1695,10 +2400,15 @@ DESCRIPTION:Tres plazas de Vigilante municipal. Plazo estimado: confirma e
  n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20504
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20504
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20497@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Ayuntamiento de Torrevieja · Policía Local
@@ -1707,10 +2417,15 @@ DESCRIPTION:Una plaza de Intendente/a Policía Local. Plazo estimado: conf
  497
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20497
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20492@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Ayuntamiento de Torrevieja · Policía Local
@@ -1719,10 +2434,15 @@ DESCRIPTION:Una plaza de Comisario/a de Policía Local. Plazo estimado: co
  20492
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20492
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20491@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Ayuntamiento de Torrevieja · Policía Local
@@ -1731,10 +2451,15 @@ DESCRIPTION:Una plaza de Inspector/a de Policía Local. Plazo estimado: co
  20491
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20491
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-20490@oposicion.com
-DTSTAMP:20261129T184155Z
+DTSTAMP:20261129T185358Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Cierre (estimado): Ayuntamiento de Almoradí · Policía Local
@@ -1743,5 +2468,10 @@ DESCRIPTION:Una plaza de Inspector/a Policía Local. Plazo estimado: confi
  90
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20490
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierra el plazo en 3 días
+TRIGGER:-P3D
+END:VALARM
 END:VEVENT
 END:VCALENDAR
