@@ -123,6 +123,24 @@ def fmt(iso: str) -> str:
     return f"{d.day} {meses[d.month - 1]} {d.year}"
 
 
+def tabla_html(convs: list[dict], d: dt.date, mostrar_cuerpo: bool = True) -> str:
+    filas = []
+    for c in sorted((c for c in convs if abierta(c, d)), key=lambda c: c["plazo"]["fin"]):
+        p = plazas(c)
+        cuerpo = ", ".join(CUERPOS.get(k, {}).get("nombre", k) for k in c["categorias"])
+        lugar = ", ".join(x for x in (c.get("provincia"), c.get("ccaa")) if x) or "Ámbito estatal"
+        filas.append(
+            "<tr>"
+            f"<td><a href=\"{ESC(c['url'])}\" rel=\"noopener\">{ESC(c['organismo'])}</a><br><small>{ESC(c.get('resumen') or '')}</small></td>"
+            + (f"<td>{ESC(cuerpo)}</td>" if mostrar_cuerpo else "")
+            + f"<td>{ESC(lugar)}</td><td>{p or '—'}</td><td>{fmt(c['plazo']['fin'])}</td>"
+            "</tr>")
+    if not filas:
+        return "<p>Ahora mismo no hay convocatorias con plazo abierto en esta categoría.</p>"
+    cab = "<th>Convocatoria</th>" + ("<th>Cuerpo</th>" if mostrar_cuerpo else "") + "<th>Lugar</th><th>Plazas</th><th>Fin de plazo (estimado)</th>"
+    return f'<div class="tabla-envoltorio"><table class="tabla"><thead><tr>{cab}</tr></thead><tbody>{"".join(filas)}</tbody></table></div>'
+
+
 def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.date) -> str:
     mias = [c for c in convs if slug in c["categorias"]]
     abiertas = [c for c in mias if abierta(c, d)]
@@ -135,7 +153,7 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
     nombre = info["nombre"]
     titulo = f"Oposiciones {nombre} {anio}: convocatorias abiertas, plazos y requisitos | oposición.com"
     desc = (f"Convocatorias de {nombre} publicadas en el BOE: {len(abiertas)} con plazo abierto ahora, plazos de solicitud, "
-            f"boletín de las bases, requisitos y pruebas. Actualizado cada lunes y jueves.")
+            f"boletín de las bases, requisitos y pruebas. Se actualiza periódicamente.")
     url = f"{SITIO}/{slug}/"
 
     s = base
@@ -191,12 +209,36 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
         <div class="tarjeta"><h3>Fases del proceso</h3><ol>{"".join(f"<li>{ESC(p)}</li>" for p in info["pruebas"])}</ol></div>
       </div>
       {psico}
+      <h2 id="listado">Convocatorias de {ESC(nombre)} con plazo abierto</h2>
+      <p class="info-cuerpo__nota">Listado en texto, actualizado periódicamente. El fin de plazo es una estimación: confírmalo en las bases.</p>
+      {tabla_html(mias, d, mostrar_cuerpo=False)}
     </section>
 
     '''
     i = s.index('<section class="libro" id="libro">')
     s = s[:i] + info_html + s[i:]
     return s
+
+
+def pagina_listado(base: str, convs: list[dict], d: dt.date) -> str:
+    abiertas = [c for c in convs if abierta(c, d)]
+    titulo = f"Convocatorias de oposiciones con plazo abierto: Policía, Guardia Civil, Bomberos ({d.year}) | oposición.com"
+    desc = f"Listado de las {len(abiertas)} convocatorias de cuerpos de seguridad y emergencias con plazo de solicitud abierto, ordenadas por fecha de cierre, con enlace al boletín oficial."
+    cuerpo_html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{ESC(titulo)}</title><meta name="description" content="{ESC(desc)}">
+<link rel="canonical" href="{SITIO}/convocatorias-abiertas/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<header class="cabecera"><div class="envoltorio cabecera__fila"><a class="marca" href="/"><img class="marca__icono" src="assets/favicon.svg" alt="" width="34" height="34"><span class="marca__texto">oposición<span>.com</span></span></a><nav class="menu"><a href="/#buscador">Buscador</a><a href="/acerca.html">Qué es</a></nav></div></header>
+<main class="pagina pagina--ancha">
+<nav class="migas migas--oscuro"><a href="/">Inicio</a> › Convocatorias abiertas</nav>
+<h1>Convocatorias con plazo abierto</h1>
+<p>{len(abiertas)} convocatorias de Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas y otros cuerpos con el plazo de solicitud abierto, ordenadas de la que cierra antes a la que cierra después. Última actualización: {fmt(d.isoformat())}. Para filtrar por cuerpo o comunidad, usa el <a href="/#buscador">buscador</a>.</p>
+{tabla_html(convs, d)}
+<p class="info-cuerpo__nota">Servicio informativo automático. Los plazos son estimaciones y pueden contener errores: consulta siempre las bases y el boletín oficial. El seguimiento de cada proceso es responsabilidad del aspirante.</p>
+</main></body></html>
+'''
+    return cuerpo_html
 
 
 def ics(convs: list[dict], d: dt.date) -> str:
@@ -243,7 +285,10 @@ def main() -> None:
         (carpeta / "index.html").write_text(pagina_cuerpo(base, slug, info, convs, d), "utf-8")
         generadas.append(slug)
     (RAIZ / "data" / "plazos.ics").write_text(ics(convs, d), "utf-8")
-    urls = [f"{SITIO}/"] + [f"{SITIO}/{s}/" for s in generadas]
+    (RAIZ / "convocatorias-abiertas").mkdir(exist_ok=True)
+    (RAIZ / "convocatorias-abiertas" / "index.html").write_text(pagina_listado(base, convs, d), "utf-8")
+    generadas.append("convocatorias-abiertas")
+    urls = [f"{SITIO}/", f"{SITIO}/acerca.html"] + [f"{SITIO}/{s}/" for s in generadas]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod><changefreq>weekly</changefreq></url>" for u in urls]
     sm.append("</urlset>")

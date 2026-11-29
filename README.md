@@ -3,14 +3,14 @@
 Buscador de convocatorias de oposiciones de **Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas, Prisiones, Vigilancia Aduanera, agentes forestales y emergencias**: todas las pruebas que suelen llevar psicotécnicos.
 
 - Web estática (HTML + CSS + JS, sin dependencias) publicada con GitHub Pages en https://oposición.com
-- Los datos se recopilan automáticamente **lunes y jueves** desde la API de datos abiertos del BOE (sección II.B), leyendo cada disposición para saber la plaza, el boletín de las bases y el plazo.
+- Los datos se recopilan automáticamente **de lunes a viernes** desde la API de datos abiertos del BOE (sección II.B), leyendo cada disposición para saber la plaza, el boletín de las bases y el plazo.
 
 ## Cómo funciona
 
 | Pieza | Qué hace |
 |---|---|
 | `scripts/actualizar.py` | Recorre los sumarios del BOE, filtra los cuerpos de seguridad y emergencias, calcula el plazo estimado y genera `data/convocatorias.json` y `data/feed.xml`. Envía avisos por Telegram y correo si están configurados. |
-| `.github/workflows/actualizar.yml` | Ejecuta el script los lunes y jueves (y al subir cambios), guarda los datos y publica la web. |
+| `.github/workflows/actualizar.yml` | Ejecuta el script de lunes a viernes (y al subir cambios), guarda los datos y publica la web. |
 | `index.html`, `assets/` | Buscador con filtros por cuerpo, estado del plazo, tipo de publicación, comunidad y fecha; seguimiento con estrella; alta en avisos. |
 | `assets/config.js` | Ajustes editables: enlace del canal de Telegram, frecuencia del anuncio del libro. |
 

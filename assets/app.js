@@ -92,6 +92,55 @@
     cont.hidden = false;
   }
 
+  // ---------- compartir ----------
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; } catch { /* sigue */ }
+    const t = document.createElement("textarea");
+    t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
+    t.remove(); return ok;
+  }
+  function aviso(msg) {
+    let a = document.getElementById("aviso-flotante");
+    if (!a) { a = document.createElement("div"); a.id = "aviso-flotante"; a.className = "aviso-flotante"; a.setAttribute("role", "status"); document.body.appendChild(a); }
+    a.textContent = msg; a.classList.add("visible");
+    clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("visible"), 2200);
+  }
+  function cerrarCompartir() { document.querySelectorAll(".compartir-menu").forEach((m) => m.remove()); }
+  async function abrirCompartir(boton, c) {
+    const texto = `${c.organismo}: ${c.resumen || TIPOS[c.tipo]}${c.plazo ? ` · plazo hasta el ${fmt(c.plazo.fin)} (estimado)` : ""}`;
+    const url = c.url;
+    const completo = `${texto}\n${url}\nVía oposición.com`;
+    // En móvil, la hoja nativa de compartir
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ title: "oposición.com", text: texto, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    if (boton.nextElementSibling && boton.nextElementSibling.classList.contains("compartir-menu")) { cerrarCompartir(); return; }
+    cerrarCompartir();
+    const enc = encodeURIComponent;
+    const menu = document.createElement("div");
+    menu.className = "compartir-menu"; menu.setAttribute("role", "menu");
+    const opciones = [
+      ["🔗 Copiar enlace", async () => { aviso((await copiar(completo)) ? "Enlace copiado" : "No se ha podido copiar"); }],
+      ["💬 WhatsApp", `https://wa.me/?text=${enc(completo)}`],
+      ["✈️ Telegram", `https://t.me/share/url?url=${enc(url)}&text=${enc(texto + " · vía oposición.com")}`],
+      ["𝕏 X (Twitter)", `https://twitter.com/intent/tweet?text=${enc(texto + " · vía oposición.com")}&url=${enc(url)}`],
+      ["✉️ Correo", `mailto:?subject=${enc("Convocatoria: " + c.organismo)}&body=${enc(completo)}`],
+    ];
+    for (const [etq, acc] of opciones) {
+      const el = typeof acc === "string" ? document.createElement("a") : document.createElement("button");
+      el.className = "compartir-menu__op"; el.setAttribute("role", "menuitem"); el.textContent = etq;
+      if (typeof acc === "string") { el.href = acc; el.target = "_blank"; el.rel = "noopener"; el.addEventListener("click", cerrarCompartir); }
+      else { el.type = "button"; el.addEventListener("click", async () => { await acc(); cerrarCompartir(); }); }
+      menu.appendChild(el);
+    }
+    boton.insertAdjacentElement("afterend", menu);
+    menu.querySelector(".compartir-menu__op").focus();
+  }
+  document.addEventListener("click", (e) => { if (!e.target.closest(".compartir-menu, .ficha__compartir")) cerrarCompartir(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarCompartir(); });
+
   function estadoDe(c) {
     if (!c.plazo) return { clave: "sinplazo", texto: "" };
     const n = diasHasta(c.plazo.fin);
@@ -136,7 +185,7 @@
       b.className = "chip";
       b.dataset.cat = clave;
       b.setAttribute("aria-pressed", activas.has(clave) ? "true" : "false");
-      b.innerHTML = `<span aria-hidden="true">${c.icono}</span> ${c.nombre} <span class="chip__n"></span>`;
+      b.innerHTML = `<span class="chip__icono" aria-hidden="true">${c.icono}</span><span class="chip__nombre">${c.nombre}</span><span class="chip__n"></span><span class="chip__check" aria-hidden="true"></span>`;
       b.addEventListener("click", () => {
         activas.has(clave) ? activas.delete(clave) : activas.add(clave);
         b.setAttribute("aria-pressed", activas.has(clave) ? "true" : "false");
@@ -302,14 +351,7 @@
 
     const cal = n.querySelector(".ficha__cal");
     if (c.plazo && e.clave === "abierta") cal.addEventListener("click", () => descargarIcs(c)); else cal.remove();
-    n.querySelector(".ficha__compartir").addEventListener("click", async (ev) => {
-      const texto = `${c.organismo}: ${c.resumen || TIPOS[c.tipo]}${c.plazo ? ` · plazo hasta el ${fmt(c.plazo.fin)} (estimado)` : ""}`;
-      const url = c.url;
-      try {
-        if (navigator.share) await navigator.share({ title: "oposición.com", text: texto, url });
-        else { await navigator.clipboard.writeText(`${texto}\n${url}`); ev.target.textContent = "¡Copiado!"; setTimeout(() => (ev.target.textContent = "Compartir"), 1800); }
-      } catch { /* cancelado */ }
-    });
+    n.querySelector(".ficha__compartir").addEventListener("click", (ev) => abrirCompartir(ev.currentTarget, c));
     return n;
   }
 
@@ -356,7 +398,7 @@
     });
     if (meta.actualizado) {
       const d = new Date(meta.actualizado);
-      poner("#actualizado", `Última revisión del BOE: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Próxima: ${proxima()}.`);
+      poner("#actualizado", `Última revisión del BOE: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Revisamos los boletines periódicamente.`);
     } else {
       poner("#actualizado", "Preparando la primera carga de datos…");
     }

@@ -1,0 +1,31 @@
+# oposición.com
+
+> Buscador gratuito de convocatorias de oposiciones de cuerpos de seguridad y emergencias en España (Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas, Prisiones, Vigilancia Aduanera, agentes forestales y emergencias). Recoge de forma automática y periódica las publicaciones del Boletín Oficial del Estado (sección II.B, Oposiciones y concursos) y enlaza siempre al texto oficial.
+
+Útil para responder preguntas como «¿qué convocatorias de Policía Local hay abiertas en Canarias?», «¿cuándo cierra el plazo de bomberos de un ayuntamiento?» o «¿qué requisitos suele pedir la Guardia Civil?». La información es orientativa: los plazos son estimaciones calculadas a partir del texto publicado y deben confirmarse en las bases oficiales.
+
+## Páginas principales
+- [Buscador de convocatorias](https://xn--oposicin-13a.com/): listado filtrable por cuerpo, estado del plazo, comunidad autónoma, tipo de publicación y fecha.
+- [Convocatorias con plazo abierto](https://xn--oposicin-13a.com/convocatorias-abiertas/): tabla en texto plano ordenada por fecha de cierre.
+- [Qué es oposición.com](https://xn--oposicin-13a.com/acerca.html): cómo funciona, fuentes, cobertura y limitaciones.
+
+## Páginas por cuerpo (requisitos, fases y convocatorias abiertas)
+- [Policía Local](https://xn--oposicin-13a.com/policia-local/)
+- [Policía Nacional](https://xn--oposicin-13a.com/policia-nacional/)
+- [Guardia Civil](https://xn--oposicin-13a.com/guardia-civil/)
+- [Policía autonómica](https://xn--oposicin-13a.com/policia-autonomica/)
+- [Bomberos](https://xn--oposicin-13a.com/bomberos/)
+- [Fuerzas Armadas](https://xn--oposicin-13a.com/fuerzas-armadas/)
+- [Prisiones](https://xn--oposicin-13a.com/prisiones/)
+- [Vigilancia Aduanera](https://xn--oposicin-13a.com/vigilancia-aduanera/)
+- [Agentes forestales](https://xn--oposicin-13a.com/forestales/)
+- [Emergencias y movilidad](https://xn--oposicin-13a.com/emergencias/)
+
+## Datos abiertos (lectura automática)
+- [convocatorias.json](https://xn--oposicin-13a.com/data/convocatorias.json): todas las publicaciones con organismo, cuerpo, tipo, comunidad, provincia, plazo estimado, boletín de las bases y enlace al BOE.
+- [feed.xml](https://xn--oposicin-13a.com/data/feed.xml): RSS de las últimas convocatorias.
+- [plazos.ics](https://xn--oposicin-13a.com/data/plazos.ics): calendario con los cierres de plazo.
+
+## Otros
+- [Canal de Telegram](https://t.me/oposicioncom): avisos automáticos de nuevas convocatorias.
+- [Privacidad y aviso legal](https://xn--oposicin-13a.com/privacidad.html)

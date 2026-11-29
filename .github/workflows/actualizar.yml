@@ -2,8 +2,8 @@ name: Actualizar convocatorias y publicar
 
 on:
   schedule:
-    # Lunes y jueves a las 07:30 (hora peninsular en invierno: 08:30)
-    - cron: "30 7 * * 1,4"
+    # De lunes a viernes a las 07:30 UTC (07:30 en Canarias, 08:30 en la península en invierno)
+    - cron: "30 7 * * 1-5"
   workflow_dispatch:
     inputs:
       dias_atras:
@@ -66,7 +66,7 @@ jobs:
       - name: Preparar web
         run: |
           mkdir -p _site
-          cp -r index.html privacidad.html telegram.html 404.html robots.txt CNAME sitemap.xml assets data _site/
+          cp -r index.html privacidad.html acerca.html llms.txt telegram.html 404.html robots.txt CNAME sitemap.xml assets data _site/
           for d in $(cat data/paginas.txt); do cp -r "$d" _site/; done
 
       - uses: actions/configure-pages@v5
