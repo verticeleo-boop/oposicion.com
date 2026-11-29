@@ -258,9 +258,9 @@
 
   function anuncio() {
     const li = document.createElement("li");
-    li.className = "ficha ficha--anuncio";
+    li.className = "ficha ficha--anuncio"; li.setAttribute("aria-label", "Publicidad");
     li.innerHTML = `<a class="anuncio__foto" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored"><img src="https://psicotecnicosdesdecero.com/assets/portada-ed2027.webp" alt="Cubierta del libro de psicotécnicos" loading="lazy"></a>
-      <div class="anuncio__texto"><p class="portada__antetitulo">Prepara el psicotécnico</p>
+      <div class="anuncio__texto"><p class="publi">Publicidad</p><p class="portada__antetitulo">Prepara el psicotécnico</p>
       <h3>Oposiciones Psicotécnicos. De cero a nivel examen</h3>
       <p>Casi todas estas oposiciones tienen prueba psicotécnica. Empieza desde cero y llega al nivel del examen con explicaciones paso a paso.</p>
       <div class="ficha__acciones"><a class="boton boton--peq" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">Ver en Amazon</a>

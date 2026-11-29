@@ -262,6 +262,10 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .anuncio__foto img { width: 92px; height: auto; display: block; border-radius: 3px 6px 6px 3px; box-shadow: 4px 6px 14px rgba(15,42,74,.25); }
 .anuncio__texto { display: flex; flex-direction: column; gap: 6px; }
 
+/* ===== Publicidad ===== */
+.publi { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin: 0 0 6px; padding: 2px 8px; border-radius: 6px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #7a5a00; background: #fff1c9; border: 1px solid #f3d47a; }
+.publi--oscuro { color: #ffe3a1; background: rgba(242,165,22,.14); border-color: rgba(242,165,22,.45); margin-bottom: 12px; }
+
 /* ===== Telegram ===== */
 .avisos { padding: 56px 0 24px; }
 .telegram { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 28px; background: linear-gradient(135deg, #fff 0%, #eef7fd 100%); }
