@@ -352,16 +352,40 @@ def _dogc_docs(nodo, org=""):
         yield from _dogc_docs(hijo, org)
 
 
+def _post_compatible(url: str, datos: bytes, cab: dict) -> bytes:
+    """POST con un contexto TLS que acepta el intercambio de claves RSA que usa
+    el servidor del DOGC (Python lo excluye por defecto). El certificado se sigue
+    verificando."""
+    import ssl
+    import urllib.request
+    ctx = ssl.create_default_context()
+    ctx.set_ciphers("DEFAULT")
+    ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0)
+    ultimo = None
+    for i in range(2):
+        try:
+            req = urllib.request.Request(url, data=datos, headers={"User-Agent": "oposicion.com (+https://oposición.com)",
+                                                                 "Accept": "application/json", **cab})
+            with urllib.request.urlopen(req, timeout=40, context=ctx) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            ultimo = e
+            time.sleep(2)
+    raise RuntimeError(f"No se pudo descargar {url}: {ultimo}")
+
+
 def _modo_dogc(A, f, hoy, dias):
     import json
     base = f["urls"][0]
     cab = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Referer": "https://dogc.gencat.cat/"}
-    ult = json.loads(A.http(base + "summaryLastPublishedDOGC", data=b"language=es", headers=cab))
+    def post(url, data=None, headers=None):
+        return _post_compatible(url, data, headers or {})
+    ult = json.loads(post(base + "summaryLastPublishedDOGC", data=b"language=es", headers=cab))
     num = int(ult["sumaris"][0]["numDOGC"])
     out = []
     for _ in range(min(dias, 10) + 1):
         try:
-            s = json.loads(A.http(base + "summaryDOGC", data=f"numDOGC={num}&language=es".encode(), headers=cab))["sumaris"][0]
+            s = json.loads(post(base + "summaryDOGC", data=f"numDOGC={num}&language=es".encode(), headers=cab))["sumaris"][0]
         except Exception:  # noqa: BLE001
             break
         fecha = _fecha(s.get("dateDOGC"), hoy)
@@ -436,10 +460,15 @@ def _modo_boib(A, f, hoy, dias):
 
 def _modo_bocant(A, f, hoy, dias):
     out = []
-    cal = A.http(f["urls"][0], accept="text/html").decode("latin-1")
+    base = f["urls"][0]
+    try:
+        cal = A.http(base, accept="text/html", intentos=1).decode("latin-1")
+    except Exception:  # noqa: BLE001  (algunas redes solo responden por http)
+        base = base.replace("https://", "http://")
+        cal = A.http(base, accept="text/html", intentos=1).decode("latin-1")
     ids = sorted({int(x) for x in re.findall(r"verBoletin\.do\?idBolOrd=(\d+)", cal)}, reverse=True)[:min(dias, 10) + 1]
     for ident in ids:
-        t = A.http(f"https://boc.cantabria.es/boces/verBoletin.do?idBolOrd={ident}", accept="text/html").decode("latin-1")
+        t = A.http(f"{base}verBoletin.do?idBolOrd={ident}", accept="text/html").decode("latin-1")
         fecha = _fecha_es(_texto(re.search(r"Oficial de Cantabria:\s*([^<,]+)", t).group(1)) if re.search(r"Oficial de Cantabria:\s*([^<,]+)", t) else "") or hoy
         if (hoy - fecha).days > dias:
             continue
@@ -483,9 +512,9 @@ def _modo_bor(A, f, hoy, dias):
 
 def _modo_bopa(A, f, hoy, dias):
     out = []
-    for fecha in _dias_habiles(hoy, dias):
+    for fecha in _dias_habiles(hoy, dias, tope=4):
         try:
-            t = A.http(f["urls"][0].format(fecha=f"{fecha:%d}%2F{fecha:%m}%2F{fecha:%Y}"), accept="text/html").decode("utf-8", "replace")
+            t = A.http(f["urls"][0].format(fecha=f"{fecha:%d}%2F{fecha:%m}%2F{fecha:%Y}"), accept="text/html", intentos=1).decode("utf-8", "replace")
         except Exception:  # noqa: BLE001
             continue
         i = t.find('id="bopa-boletin"')
