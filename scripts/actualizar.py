@@ -475,19 +475,44 @@ def guardar_feed(convs: list[dict]) -> None:
     F_FEED.write_text(xml, encoding="utf-8")
 
 
+ICONOS = {
+    "policia-local": "🚓", "policia-nacional": "🛡️", "guardia-civil": "🟢", "policia-autonomica": "🚔",
+    "bomberos": "🚒", "forestales": "🌲", "fuerzas-armadas": "🎖️", "prisiones": "🔐",
+    "vigilancia-aduanera": "⚓", "emergencias": "🚨",
+}
+HASHTAGS = {
+    "policia-local": "#PolicíaLocal", "policia-nacional": "#PolicíaNacional", "guardia-civil": "#GuardiaCivil",
+    "policia-autonomica": "#PolicíaAutonómica", "bomberos": "#Bomberos", "forestales": "#AgentesForestales",
+    "fuerzas-armadas": "#FuerzasArmadas", "prisiones": "#Prisiones", "vigilancia-aduanera": "#VigilanciaAduanera",
+    "emergencias": "#Emergencias",
+}
+PIE_AVISO = ("<i>🤖 Aviso automático de oposición.com, con fines informativos. Puede contener errores u omisiones: "
+             "comprueba siempre plazos y requisitos en las bases y el boletín oficial. "
+             "El seguimiento de cada proceso es responsabilidad del aspirante.</i>")
+
+
 def texto_aviso(c: dict) -> str:
-    cats = ", ".join(ETIQUETAS.get(x, x) for x in c["categorias"])
-    lineas = [f"<b>{html.escape(cats)}</b> · {html.escape(TIPOS_ETQ.get(c['tipo'], ''))}",
-              f"🏛 {html.escape(c['organismo'])}" + (f" ({html.escape(c['provincia'])})" if c.get("provincia") else "")]
+    cats = c["categorias"]
+    iconos = " ".join(ICONOS.get(x, "📌") for x in cats)
+    nombres = " · ".join(ETIQUETAS.get(x, x) for x in cats).upper()
+    lineas = [f"{iconos} <b>{html.escape(nombres)}</b>",
+              f"<i>{html.escape(TIPOS_ETQ.get(c['tipo'], ''))}</i>", ""]
+    lugar = f" ({html.escape(c['provincia'])})" if c.get("provincia") else (f" ({html.escape(c['ccaa'])})" if c.get("ccaa") else "")
+    lineas.append(f"🏛 <b>{html.escape(c['organismo'])}</b>{lugar}")
     if c.get("resumen"):
         lineas.append(f"📋 {html.escape(c['resumen'][:220])}")
     if c.get("plazo"):
         fin = dt.date.fromisoformat(c["plazo"]["fin"]).strftime("%d/%m/%Y")
         tipo_dias = "hábiles" if c["plazo"]["tipo"] == "habiles" else "naturales"
-        lineas.append(f"⏳ {c['plazo']['dias']} días {tipo_dias} · fin estimado {fin}")
+        lineas.append(f"⏳ Plazo: {c['plazo']['dias']} días {tipo_dias} · fin estimado {fin}")
     if c.get("bases"):
-        lineas.append(f"📄 {html.escape(c['bases'])}")
-    lineas.append(f"🔗 <a href=\"{html.escape(c['url'])}\">Ver en el BOE ({c['id']})</a>")
+        bases = re.sub(r"\s+", " ", c["bases"])
+        lineas.append(f"📄 {html.escape(bases)}")
+    lineas.append(f"🔗 <a href=\"{html.escape(c['url'])}\">Ver en el BOE</a> · <a href=\"{SITIO}/\">Más en oposición.com</a>")
+    etiquetas = " ".join(HASHTAGS[x] for x in cats if x in HASHTAGS)
+    if c.get("ccaa"):
+        etiquetas += " #" + re.sub(r"[^\wáéíóúñü]", "", c["ccaa"].title().replace(" ", ""), flags=re.I)
+    lineas += ["", etiquetas, "", PIE_AVISO]
     return "\n".join(lineas)
 
 
