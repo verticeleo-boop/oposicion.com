@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oposiciones Guardia Civil 2026: convocatorias abiertas, plazos y requisitos | oposición.com</title>
+  <meta name="description" content="Convocatorias de Guardia Civil publicadas en el BOE: 0 con plazo abierto ahora, plazos de solicitud, boletín de las bases, requisitos y pruebas. Actualizado cada lunes y jueves.">
+  <link rel="canonical" href="https://xn--oposicin-13a.com/guardia-civil/">
+  <meta property="og:title" content="Oposiciones Guardia Civil 2026 · oposición.com">
+  <meta property="og:description" content="Todas las convocatorias de Policía, Guardia Civil, Bomberos y más, con plazo y enlace al BOE. Actualizado lunes y jueves.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://xn--oposicin-13a.com/assets/og.jpg">
+  <meta property="og:url" content="https://xn--oposicin-13a.com/guardia-civil/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="Convocatorias oposición.com" href="data/feed.xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="saltar" href="/guardia-civil/#resultados">Saltar a los resultados</a>
+
+  <header class="cabecera">
+    <div class="envoltorio cabecera__fila">
+      <a class="marca" href="./" aria-label="oposición.com, inicio">
+        <img class="marca__icono" src="assets/favicon.svg" alt="" width="34" height="34">
+        <span class="marca__texto">oposición<span>.com</span></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="/guardia-civil/#buscador">Convocatorias</a>
+        <a href="/guardia-civil/#avisos">Telegram</a>
+        <a href="/guardia-civil/#libro" class="menu__libro">Psicotécnicos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada portada--cuerpo">
+      <div class="envoltorio">
+        <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Guardia Civil</span></nav>
+        <p class="portada__antetitulo">🟢 Oposiciones Guardia Civil 2026</p>
+        <h1>Convocatorias de Guardia Civil</h1>
+        <p class="portada__sub">El Ministerio del Interior convoca el ingreso en los centros docentes de formación de la Escala de Cabos y Guardias. Suele publicarse una convocatoria al año en el BOE.</p>
+        <div class="cifras"><div class="cifra"><strong>0</strong><span>con plazo abierto</span></div><div class="cifra"><strong>–</strong><span>plazas en plazo</span></div><div class="cifra"><strong>–</strong><span>próximo cierre</span></div></div>
+        <p class="actualizado">1 convocatorias y ofertas en los últimos 12 meses · <a href="/data/plazos.ics" class="enlace-claro">Suscribirse al calendario de plazos</a></p>
+        
+      </div>
+    </section>
+
+    <section class="envoltorio buscador" id="buscador" aria-label="Buscador de convocatorias">
+      <div class="buscador__caja">
+        <label for="q" class="oculto">Buscar</label>
+        <svg class="buscador__lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Busca por municipio, provincia, cuerpo o plaza… (ej.: Tenerife, bombero, agente)" autocomplete="off">
+      </div>
+
+      <div class="cierres" id="cierres" hidden>
+        <div class="cierres__cabeza"><p class="cierres__titulo">⏳ Próximos cierres de plazo</p><a class="cierres__ics" href="data/plazos.ics">📅 Suscribirse al calendario</a></div>
+        <div class="cierres__lista" id="cierres-lista"></div>
+      </div>
+
+      <div class="filtros" id="filtros">
+        <div class="estados" role="tablist" aria-label="Estado del plazo" id="f-estado">
+          <button type="button" role="tab" class="estado" data-estado="" aria-selected="true"><span class="estado__punto estado__punto--todas"></span>Todas <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="abierta" aria-selected="false"><span class="estado__punto estado__punto--abierta"></span>Plazo abierto <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="pronto" aria-selected="false"><span class="estado__punto estado__punto--pronto"></span>Cierran pronto <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="cerrada" aria-selected="false"><span class="estado__punto estado__punto--cerrada"></span>Vencidas <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="sinplazo" aria-selected="false"><span class="estado__punto estado__punto--sinplazo"></span>Trámites <b class="estado__n"></b></button>
+        </div>
+
+        <div class="filtros__bloque">
+          <p class="filtros__titulo">Cuerpo <span class="filtros__ayuda">Puedes marcar varios</span></p>
+          <div class="chips chips--scroll" id="f-cat" role="group" aria-label="Cuerpo"></div>
+        </div>
+
+        <div class="filtros__barra">
+          <button type="button" class="boton-filtros" id="toggle-mas" aria-expanded="false" aria-controls="mas-filtros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Más filtros <span class="boton-filtros__n" id="n-mas" hidden></span>
+          </button>
+          <label class="orden">
+            <span>Ordenar</span>
+            <select id="f-orden">
+              <option value="recientes">Más recientes</option>
+              <option value="cierre">Cierra antes</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="mas-filtros" id="mas-filtros" hidden>
+          <label class="filtro">
+            <span>Comunidad autónoma</span>
+            <select id="f-ccaa"><option value="">Toda España</option></select>
+          </label>
+          <label class="filtro">
+            <span>Tipo de publicación</span>
+            <select id="f-tipo">
+              <option value="">Todas</option>
+              <option value="convocatoria">Convocatorias</option>
+              <option value="oep">Ofertas de empleo público</option>
+              <option value="listas">Listas de admitidos</option>
+              <option value="fechas">Fechas, tribunal y exámenes</option>
+              <option value="resultados">Resultados y nombramientos</option>
+              <option value="correccion">Correcciones</option>
+              <option value="otros">Otras</option>
+            </select>
+          </label>
+          <fieldset class="filtro">
+            <legend>Publicado</legend>
+            <div class="segmentos" id="f-fecha" role="radiogroup">
+              <button type="button" role="radio" data-dias="" aria-checked="true">Siempre</button>
+              <button type="button" role="radio" data-dias="7" aria-checked="false">7 días</button>
+              <button type="button" role="radio" data-dias="30" aria-checked="false">30 días</button>
+              <button type="button" role="radio" data-dias="90" aria-checked="false">3 meses</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="resultados__cabecera" id="cabecera-res">
+        <p id="contador" aria-live="polite"></p>
+        <div class="activos" id="activos" aria-label="Filtros activos"></div>
+      </div>
+
+      <ol class="resultados" id="resultados"></ol>
+      <div class="mas"><button type="button" class="boton boton--secundario" id="mas" hidden>Ver más</button></div>
+      <div class="aviso-legal">
+        <p><strong>Un servicio automático, pensado como punto de partida.</strong> Esta web la alimenta un programa que revisa el BOE dos veces por semana y recoge lo que encuentra. Hacemos lo posible por que esté completa y al día, pero puede que alguna convocatoria no aparezca, llegue con retraso o tenga algún dato mal interpretado.</p>
+        <p>Por eso, el seguimiento de tu oposición (plazos, listas de admitidos, fechas de examen) es cosa tuya: consulta siempre las bases y el boletín oficial enlazado en cada ficha. Los plazos que ves son una <strong>estimación</strong> (días hábiles sin sábados, domingos ni festivos nacionales) y pueden variar por festivos autonómicos o locales.</p>
+      </div>
+    </section>
+
+    <section class="envoltorio cuerpos" id="cuerpos">
+      <h2>Oposiciones por cuerpo</h2>
+      <p class="cuerpos__intro">Requisitos, fases del proceso y todas las convocatorias de cada cuerpo en una sola página.</p>
+      <div class="cuerpos__rejilla">
+        <a class="cuerpo" href="/policia-local/" data-cuerpo="policia-local"><span class="cuerpo__icono">🚓</span><span class="cuerpo__nombre">Policía Local</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/policia-nacional/" data-cuerpo="policia-nacional"><span class="cuerpo__icono">🛡️</span><span class="cuerpo__nombre">Policía Nacional</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/guardia-civil/" data-cuerpo="guardia-civil"><span class="cuerpo__icono">🟢</span><span class="cuerpo__nombre">Guardia Civil</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/policia-autonomica/" data-cuerpo="policia-autonomica"><span class="cuerpo__icono">🚔</span><span class="cuerpo__nombre">Policía autonómica</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/bomberos/" data-cuerpo="bomberos"><span class="cuerpo__icono">🚒</span><span class="cuerpo__nombre">Bomberos</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/fuerzas-armadas/" data-cuerpo="fuerzas-armadas"><span class="cuerpo__icono">🎖️</span><span class="cuerpo__nombre">Fuerzas Armadas</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/prisiones/" data-cuerpo="prisiones"><span class="cuerpo__icono">🔐</span><span class="cuerpo__nombre">Prisiones</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/vigilancia-aduanera/" data-cuerpo="vigilancia-aduanera"><span class="cuerpo__icono">⚓</span><span class="cuerpo__nombre">Vigilancia Aduanera</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/forestales/" data-cuerpo="forestales"><span class="cuerpo__icono">🌲</span><span class="cuerpo__nombre">Agentes forestales</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/emergencias/" data-cuerpo="emergencias"><span class="cuerpo__icono">🚨</span><span class="cuerpo__nombre">Emergencias y movilidad</span><span class="cuerpo__n"></span></a>
+      </div>
+    </section>
+
+    <section class="envoltorio info-cuerpo" id="requisitos">
+      <h2>Requisitos y pruebas habituales de Guardia Civil</h2>
+      <p class="info-cuerpo__nota">Información orientativa y general. Los requisitos y pruebas concretos los fija cada convocatoria: consulta siempre sus bases.</p>
+      <div class="info-cuerpo__rejilla">
+        <div class="tarjeta"><h3>Requisitos frecuentes</h3><ul><li>Nacionalidad española y edad mínima de 18 años.</li><li>Titulación de ESO o equivalente.</li><li>Permiso de conducir de clase B.</li><li>Consulta en las bases los límites de edad y requisitos médicos de cada año.</li></ul></div>
+        <div class="tarjeta"><h3>Fases del proceso</h3><ol><li>Conocimientos (test), ortografía e idioma extranjero</li><li>Psicotécnicas</li><li>Pruebas físicas</li><li>Entrevista personal y reconocimiento médico</li></ol></div>
+      </div>
+      <div class="tarjeta psico">
+            <img src="https://psicotecnicosdesdecero.com/assets/portada-ed2027.webp" alt="Cubierta del libro de psicotécnicos" loading="lazy" width="90" height="127">
+            <div>
+              <p class="publi">Publicidad · Libro del autor de oposición.com</p>
+              <h3>Esta oposición suele incluir psicotécnico</h3>
+              <p>Es una de las pruebas que más aspirantes deja fuera y se puede entrenar. «Oposiciones Psicotécnicos. De cero a nivel examen» te lleva paso a paso hasta el nivel real del examen.</p>
+              <a class="boton boton--peq" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">Ver el libro en Amazon</a>
+            </div>
+          </div>
+    </section>
+
+    <section class="libro" id="libro">
+      <div class="envoltorio libro__fila">
+        <a class="libro__foto" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">
+          <img src="https://psicotecnicosdesdecero.com/assets/portada-ed2027.webp" alt="Cubierta del libro «Oposiciones Psicotécnicos. De cero a nivel examen… y más allá», de J. Iván Rodríguez Pacheco" width="900" height="1272" loading="lazy">
+        </a>
+        <div class="libro__texto">
+          <p class="publi publi--oscuro">Publicidad · Libro del autor de oposición.com</p>
+          <p class="portada__antetitulo">Para casi todas estas oposiciones</p>
+          <h2>El psicotécnico no se improvisa.</h2>
+          <p>Policía Local, Nacional, Guardia Civil, Bomberos, Ejército… casi todas incluyen pruebas psicotécnicas. <strong>«Oposiciones Psicotécnicos. De cero a nivel examen… y más allá»</strong> te lleva desde lo más básico hasta el nivel real del examen, con explicaciones paso a paso, trucos de resolución y ejercicios por tipo de prueba.</p>
+          <div class="libro__botones">
+            <a class="boton" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">Ver el libro en Amazon</a>
+            <a class="boton boton--secundario" href="https://psicotecnicosdesdecero.com" target="_blank" rel="noopener">Más información</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="envoltorio avisos" id="avisos">
+      <div class="tarjeta telegram">
+        <div class="telegram__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.2-7.4c.9-.3 1.7.2 1.4 1.4z"/></svg>
+        </div>
+        <div class="telegram__texto">
+          <h2>Entérate antes que nadie, por Telegram</h2>
+          <p>En nuestro canal publicamos cada convocatoria nueva en cuanto la detectamos: cuerpo, plazas, plazo y enlace al BOE. Es un canal de solo lectura: nadie más puede escribir ni ver quién está suscrito.</p>
+        </div>
+        <div class="telegram__accion">
+          <a class="boton boton--telegram" id="b-telegram" href="https://t.me/oposicioncom" target="_blank" rel="noopener">Unirme al canal</a>
+          <span class="pequeno">t.me/oposicioncom</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="envoltorio faq">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿De dónde salen las convocatorias?</summary><p>Del Boletín Oficial del Estado (sección II.B, Oposiciones y concursos). Allí se publican las convocatorias estatales, muchas autonómicas y el extracto de las de ayuntamientos, diputaciones y cabildos, con la referencia al boletín donde están las bases completas (BOP, BOC, DOGC, BOJA…). Cada ficha enlaza al texto oficial.</p></details>
+      <details><summary>¿Cada cuánto se actualiza?</summary><p>Dos veces por semana, los lunes y los jueves por la mañana, revisando todos los boletines publicados desde la anterior revisión.</p></details>
+      <details><summary>¿Cómo se calcula el plazo?</summary><p>A partir del texto oficial («veinte días hábiles a contar desde el siguiente al de la publicación…»). Es una estimación orientativa: confirma siempre la fecha en las bases y en la sede electrónica del organismo.</p></details>
+      <details><summary>¿Por qué no aparece una convocatoria que he visto?</summary><p>Algunas solo se publican en el boletín provincial o autonómico y no llegan al BOE hasta que se abre el plazo. En cuanto aparece el anuncio en el BOE, la verás aquí.</p></details>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltorio pie__fila">
+      <p><strong>oposición.com</strong> · Servicio informativo automático elaborado con datos abiertos del BOE. No es una publicación oficial: la información válida es siempre la del boletín y las bases de cada convocatoria.</p>
+      <p><a href="data/feed.xml">RSS</a> · <a href="data/plazos.ics">Calendario de plazos</a> · <a href="telegram.html">Telegram</a> · <a href="privacidad.html">Privacidad y aviso legal</a> · <a href="https://psicotecnicosdesdecero.com" target="_blank" rel="noopener">Psicotécnicos desde cero</a></p>
+    </div>
+  </footer>
+
+  <template id="tpl-ficha">
+    <li class="ficha">
+      <div class="ficha__cabeza">
+        <div class="ficha__etiquetas"></div>
+      </div>
+      <h3 class="ficha__titulo"></h3>
+      <p class="ficha__lugar"></p>
+      <p class="ficha__resumen"></p>
+      <dl class="ficha__datos"></dl>
+      <details class="ficha__mas"><summary>Texto del BOE</summary><p class="ficha__boe"></p></details>
+      <div class="ficha__acciones">
+        <a class="boton boton--peq ficha__boe-link" target="_blank" rel="noopener">Ver en el BOE</a>
+        <a class="boton boton--peq boton--secundario ficha__pdf" target="_blank" rel="noopener">PDF</a>
+        <button type="button" class="enlace ficha__cal" title="Descarga un recordatorio para tu calendario">📅 Recordatorio</button>
+        <button type="button" class="enlace ficha__compartir">Compartir</button>
+      </div>
+    </li>
+  </template>
+
+  <script>window.OPOSICION_PRESET = { cuerpo: "guardia-civil" };</script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

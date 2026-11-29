@@ -1,0 +1,10 @@
+policia-local
+policia-nacional
+guardia-civil
+policia-autonomica
+bomberos
+fuerzas-armadas
+prisiones
+vigilancia-aduanera
+forestales
+emergencias
