@@ -45,7 +45,7 @@ jobs:
           NOTIFICAR: ${{ github.event_name == 'push' && '0' || github.event.inputs.notificar || '1' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/actualizar.py
+        run: python -u scripts/actualizar.py
 
       - name: Generar páginas por cuerpo, calendario y sitemap
         run: python scripts/paginas.py

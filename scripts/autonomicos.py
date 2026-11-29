@@ -29,6 +29,7 @@ import datetime as dt
 import hashlib
 import html
 import re
+import time
 import xml.etree.ElementTree as ET
 
 FUENTES = [
@@ -543,18 +544,41 @@ MODOS = {"rss": _modo_rss, "bocyl": _modo_bocyl, "bocm": _modo_bocm, "boa": _mod
          "bocant": _modo_bocant, "bor": _modo_bor, "bopa": _modo_bopa, "bon": _modo_bon}
 
 
+class _Agotado(BaseException):
+    """Una fuente ha consumido su tiempo máximo (no la capturan los «except Exception»)."""
+
+
+class _Limitado:
+    """Envuelve el módulo principal: un solo reintento y tiempo máximo por boletín,
+    para que un boletín lento o caído no retrase toda la actualización."""
+
+    def __init__(self, A, segundos: float):
+        self._A, self._fin = A, time.monotonic() + segundos
+
+    def __getattr__(self, nombre):
+        return getattr(self._A, nombre)
+
+    def http(self, url, **k):
+        if time.monotonic() > self._fin:
+            raise _Agotado("tiempo máximo agotado")
+        k.setdefault("intentos", 2)
+        return self._A.http(url, **k)
+
+
 def recorrer(A, hoy: dt.date, dias: int) -> tuple[list[dict], dict]:
     """Devuelve (publicaciones, estado por fuente)."""
     todas, estado = [], {}
     for f in FUENTES:
+        inicio = time.monotonic()
         try:
-            pubs = MODOS[f["modo"]](A, f, hoy, dias)
+            pubs = MODOS[f["modo"]](_Limitado(A, 150), f, hoy, dias)
             vistos = set()
             pubs = [p for p in pubs if not (p["id"] in vistos or vistos.add(p["id"]))]
             todas += pubs
             estado[f["clave"]] = {"ok": True, "n": len(pubs)}
             print(f"  {f['boletin']:6} ({f['ccaa']}): {len(pubs)} publicaciones relevantes")
-        except Exception as e:  # noqa: BLE001
+        except (Exception, _Agotado) as e:  # noqa: BLE001
             estado[f["clave"]] = {"ok": False, "error": str(e)[:200]}
             print(f"  {f['boletin']:6} ({f['ccaa']}): ERROR {e}")
+        print(f"         ({time.monotonic() - inicio:.0f} s)")
     return todas, estado
