@@ -92,7 +92,25 @@ CUERPOS = {
         "pruebas": ["Conocimientos", "Pruebas prácticas o físicas según la plaza", "Psicotécnicas en algunas convocatorias"],
         "psico": True,
     },
+    "justicia": {
+        "nombre": "Justicia", "icono": "⚖️",
+        "intro": "Cuerpos generales de la Administración de Justicia: Gestión Procesal y Administrativa, Tramitación Procesal y Administrativa y Auxilio Judicial. Las convoca el Ministerio y, en algunas comunidades, se oferta por ámbitos territoriales.",
+        "requisitos": ["Nacionalidad española y mayoría de edad.", "Titulación: grado universitario (Gestión), Bachiller o equivalente (Tramitación), ESO o equivalente (Auxilio).", "No haber sido separado del servicio ni estar inhabilitado."],
+        "pruebas": ["Examen tipo test de temario", "Supuesto práctico", "Prueba de ofimática (Tramitación)", "Concurso de méritos en el sistema de concurso-oposición"],
+        "psico": False,
+        "academia": True,
+    },
 }
+
+ACADEMIA = '''<div class="tarjeta academia">
+            <div class="academia__logo" aria-hidden="true">⚖️</div>
+            <div>
+              <p class="publi">Academia recomendada · Publicidad</p>
+              <h3>Prepárate Justicia</h3>
+              <p>Academia online de Tramitación Procesal y Auxilio Judicial: clases en directo que quedan grabadas, temario, tests y supuestos prácticos semanales y tutorías.</p>
+              <a class="boton boton--peq" href="https://preparatejusticia.com/" target="_blank" rel="noopener sponsored">Conocer la academia</a>
+            </div>
+          </div>'''
 
 ESC = html.escape
 
@@ -209,6 +227,7 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
         <div class="tarjeta"><h3>Fases del proceso</h3><ol>{"".join(f"<li>{ESC(p)}</li>" for p in info["pruebas"])}</ol></div>
       </div>
       {psico}
+      {ACADEMIA if info.get("academia") else ""}
       <h2 id="listado">Convocatorias de {ESC(nombre)} con plazo abierto</h2>
       <p class="info-cuerpo__nota">Listado en texto, actualizado periódicamente. El fin de plazo es una estimación: confírmalo en las bases.</p>
       {tabla_html(mias, d, mostrar_cuerpo=False)}
@@ -289,7 +308,7 @@ def main() -> None:
     (RAIZ / "convocatorias-abiertas").mkdir(exist_ok=True)
     (RAIZ / "convocatorias-abiertas" / "index.html").write_text(pagina_listado(base, convs, d), "utf-8")
     generadas.append("convocatorias-abiertas")
-    urls = [f"{SITIO}/", f"{SITIO}/acerca.html"] + [f"{SITIO}/{s}/" for s in generadas]
+    urls = [f"{SITIO}/", f"{SITIO}/acerca.html", f"{SITIO}/academias.html"] + [f"{SITIO}/{s}/" for s in generadas]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod><changefreq>weekly</changefreq></url>" for u in urls]
     sm.append("</urlset>")

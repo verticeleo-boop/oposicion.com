@@ -1,6 +1,6 @@
 # oposición.com
 
-> Buscador gratuito de convocatorias de oposiciones de cuerpos de seguridad y emergencias en España (Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas, Prisiones, Vigilancia Aduanera, agentes forestales y emergencias). Recoge de forma automática y periódica las publicaciones del Boletín Oficial del Estado (sección II.B, Oposiciones y concursos) y de varios boletines autonómicos (BOC, BOJA, BOCM, BOCYL, BORM y BOA), y enlaza siempre al texto oficial.
+> Buscador gratuito de convocatorias de oposiciones de cuerpos de seguridad y emergencias en España (Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas, Prisiones, Vigilancia Aduanera, agentes forestales, emergencias y los cuerpos generales de Justicia). Recoge de forma automática y periódica las publicaciones del Boletín Oficial del Estado (sección II.B, Oposiciones y concursos) y de varios boletines autonómicos (BOC, BOJA, BOCM, BOCYL, BORM y BOA), y enlaza siempre al texto oficial.
 
 Útil para responder preguntas como «¿qué convocatorias de Policía Local hay abiertas en Canarias?», «¿cuándo cierra el plazo de bomberos de un ayuntamiento?» o «¿qué requisitos suele pedir la Guardia Civil?». La información es orientativa: los plazos son estimaciones calculadas a partir del texto publicado y deben confirmarse en las bases oficiales.
 
@@ -19,6 +19,7 @@
 - [Prisiones](https://xn--oposicin-13a.com/prisiones/)
 - [Vigilancia Aduanera](https://xn--oposicin-13a.com/vigilancia-aduanera/)
 - [Agentes forestales](https://xn--oposicin-13a.com/forestales/)
+- [Justicia (Gestión, Tramitación, Auxilio Judicial)](https://xn--oposicin-13a.com/justicia/)
 - [Emergencias y movilidad](https://xn--oposicin-13a.com/emergencias/)
 
 ## Datos abiertos (lectura automática)
@@ -27,5 +28,6 @@
 - [plazos.ics](https://xn--oposicin-13a.com/data/plazos.ics): calendario con los cierres de plazo.
 
 ## Otros
+- [Academias recomendadas](https://xn--oposicin-13a.com/academias.html) (espacio publicitario).
 - [Canal de Telegram](https://t.me/oposicioncom): avisos automáticos de nuevas convocatorias.
 - [Privacidad y aviso legal](https://xn--oposicin-13a.com/privacidad.html)

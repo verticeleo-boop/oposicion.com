@@ -66,7 +66,7 @@ jobs:
       - name: Preparar web
         run: |
           mkdir -p _site
-          cp -r index.html privacidad.html acerca.html llms.txt telegram.html 404.html robots.txt CNAME sitemap.xml assets data _site/
+          cp -r index.html privacidad.html acerca.html academias.html llms.txt telegram.html 404.html robots.txt CNAME sitemap.xml assets data _site/
           for d in $(cat data/paginas.txt); do cp -r "$d" _site/; done
 
       - uses: actions/configure-pages@v5

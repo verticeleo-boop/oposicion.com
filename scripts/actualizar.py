@@ -54,6 +54,9 @@ SUPABASE_ANON = (
 )
 UA = "oposicion.com-bot/1.0 (+https://xn--oposicin-13a.com)"
 CONSERVAR_DIAS = 400
+# Súbelo cuando se añada un cuerpo nuevo: fuerza a releer los últimos 75 días
+# del BOE (sin avisar por Telegram de lo antiguo).
+VERSION_CLASIFICACION = 2
 LIBRO_URL = "https://www.amazon.es/dp/B0HT6R97CM"
 
 # --------------------------------------------------------------------------
@@ -98,6 +101,7 @@ CATEGORIAS = [
     ("fuerzas-armadas", r"fuerzas armadas|tropa y marineria|militar(es)? de complemento|militar(es)? de tropa|guardia real|ejercito de tierra|ejercito del aire|infanteria de marina|escala de suboficiales|academia general militar|reservista|cuerpo de musicas militares|ensenanza militar|centros docentes militares"),
     ("prisiones", r"instituciones penitenciarias|ayudantes? de instituciones|cuerpo de ayudantes de ip"),
     ("vigilancia-aduanera", r"vigilancia aduanera"),
+    ("justicia", r"gestion procesal|tramitacion procesal|auxilio judicial|cuerpos? generales? de la administracion de justicia|letrados de la administracion de justicia|medicos forenses|instituto nacional de toxicologia|cuerpo de gestion procesal|cuerpo de tramitacion|cuerpo de auxilio"),
     ("emergencias", r"agente(s)? de movilidad|proteccion civil|tecnico(s)? de emergencias|operador(es)? de (sala|emergencias|112)|\b112\b|socorrista|salvamento maritimo|salvamento acuatico|vigilante(s)? de seguridad|guardas? de seguridad|agente(s)? de seguridad"),
 ]
 CAT_RE = [(c, re.compile(p)) for c, p in CATEGORIAS]
@@ -107,7 +111,7 @@ CAT_RE = [(c, re.compile(p)) for c, p in CATEGORIAS]
 PISTA_TITULO = re.compile(
     r"polic|bomber|guardia|incendio|seguridad|emergencia|militar|armad|ejercito|tropa|"
     r"penitenciari|aduaner|forestal|medioambiental|medio ambiente|rural|movilidad|"
-    r"proteccion civil|mossos|ertzain|vigilan|salvamento|socorr|agente"
+    r"proteccion civil|mossos|ertzain|vigilan|salvamento|socorr|agente|procesal|judicial|forense|toxicologia"
 )
 # Departamentos donde el título es genérico ("referente a la convocatoria
 # para proveer varias plazas") y hay que leer siempre el texto.
@@ -382,7 +386,7 @@ def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict)
 # Recorrido de días
 # --------------------------------------------------------------------------
 
-def recorrer(desde: dt.date, hasta: dt.date, vistos: dict) -> list[dict]:
+def recorrer(desde: dt.date, hasta: dt.date, vistos: dict, releer: bool = False) -> list[dict]:
     nuevos = []
     d = desde
     while d <= hasta:
@@ -405,7 +409,7 @@ def recorrer(desde: dt.date, hasta: dt.date, vistos: dict) -> list[dict]:
                         for ep_nombre, items in bloques:
                             for it in items:
                                 ident = it.get("identificador")
-                                if not ident or ident in vistos:
+                                if not ident or (ident in vistos and not releer):
                                     continue
                                 n_items += 1
                                 vistos[ident] = d.isoformat()
@@ -439,8 +443,7 @@ ETIQUETAS = {
     "policia-local": "Policía Local", "policia-nacional": "Policía Nacional", "guardia-civil": "Guardia Civil",
     "policia-autonomica": "Policía autonómica", "bomberos": "Bomberos", "forestales": "Agentes forestales",
     "fuerzas-armadas": "Fuerzas Armadas", "prisiones": "Prisiones", "vigilancia-aduanera": "Vigilancia Aduanera",
-    "emergencias": "Emergencias y movilidad",
-}
+    "emergencias": "Emergencias y movilidad", "justicia": "Justicia"}
 TIPOS_ETQ = {"convocatoria": "Convocatoria", "oep": "Oferta de empleo", "listas": "Listas de admitidos",
              "resultados": "Resultados", "fechas": "Fechas y tribunal", "correccion": "Corrección", "otros": "Otros"}
 
@@ -479,14 +482,12 @@ def guardar_feed(convs: list[dict]) -> None:
 ICONOS = {
     "policia-local": "🚓", "policia-nacional": "🛡️", "guardia-civil": "🟢", "policia-autonomica": "🚔",
     "bomberos": "🚒", "forestales": "🌲", "fuerzas-armadas": "🎖️", "prisiones": "🔐",
-    "vigilancia-aduanera": "⚓", "emergencias": "🚨",
-}
+    "vigilancia-aduanera": "⚓", "emergencias": "🚨", "justicia": "⚖️"}
 HASHTAGS = {
     "policia-local": "#PolicíaLocal", "policia-nacional": "#PolicíaNacional", "guardia-civil": "#GuardiaCivil",
     "policia-autonomica": "#PolicíaAutonómica", "bomberos": "#Bomberos", "forestales": "#AgentesForestales",
     "fuerzas-armadas": "#FuerzasArmadas", "prisiones": "#Prisiones", "vigilancia-aduanera": "#VigilanciaAduanera",
-    "emergencias": "#Emergencias",
-}
+    "emergencias": "#Emergencias", "justicia": "#Justicia"}
 PIE_AVISO = ("<i>🤖 Aviso automático de oposición.com, con fines informativos. Puede contener errores u omisiones: "
              "comprueba siempre plazos y requisitos en las bases y el boletín oficial. "
              "El seguimiento de cada proceso es responsabilidad del aspirante.</i>")
@@ -509,7 +510,7 @@ def texto_aviso(c: dict) -> str:
     if c.get("bases"):
         bases = re.sub(r"\s+", " ", c["bases"])
         lineas.append(f"📄 {html.escape(bases)}")
-    lineas.append(f"🔗 <a href=\"{html.escape(c['url'])}\">Ver en el {html.escape(c.get('boletin') or 'BOE')}</a> · <a href=\"{SITIO}/\">Más en oposición.com</a>")
+    lineas.append(f"🔗 <a href=\"{SITIO}/#id={urllib.parse.quote(c['id'])}\">Ver convocatoria, bases y boletín en oposición.com</a>")
     etiquetas = " ".join(HASHTAGS[x] for x in cats if x in HASHTAGS)
     if c.get("ccaa"):
         etiquetas += " #" + re.sub(r"[^\wáéíóúñü]", "", c["ccaa"].title().replace(" ", ""), flags=re.I)
@@ -606,9 +607,10 @@ def main() -> int:
     vistos = json.loads(F_VISTOS.read_text("utf-8")) if F_VISTOS.exists() else {}
     primera = not convs
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
-    dias = int(os.environ.get("DIAS_ATRAS") or (75 if primera else 10))
-    print(f"Revisando BOE desde hace {dias} días (primera carga: {primera})")
-    nuevas = recorrer(hoy - dt.timedelta(days=dias), hoy, vistos)
+    releer = not primera and datos.get("version", 1) < VERSION_CLASIFICACION
+    dias = int(os.environ.get("DIAS_ATRAS") or (75 if (primera or releer) else 10))
+    print(f"Revisando BOE desde hace {dias} días (primera carga: {primera}, relectura por cambio de clasificación: {releer})")
+    nuevas = recorrer(hoy - dt.timedelta(days=dias), hoy, vistos, releer)
 
     por_id = {c["id"]: c for c in convs}
     for c in nuevas:
@@ -644,6 +646,7 @@ def main() -> int:
     salida = {
         "actualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "fuente": "BOE (sección II.B) y boletines autonómicos: BOC, BOJA, BOCM, BOCYL, BORM, BOA",
+        "version": VERSION_CLASIFICACION,
         "total": len(convs),
         "convocatorias": convs,
     }
@@ -652,7 +655,7 @@ def main() -> int:
     guardar_feed(convs)
     print(f"Total: {len(convs)} publicaciones guardadas, {len(nuevas)} nuevas.")
 
-    if not primera and os.environ.get("NOTIFICAR", "1") == "1":
+    if not primera and not releer and os.environ.get("NOTIFICAR", "1") == "1":
         telegram(nuevas)
     return 0
 

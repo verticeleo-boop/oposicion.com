@@ -13,7 +13,8 @@
     "prisiones": { nombre: "Prisiones", icono: "🔐" },
     "vigilancia-aduanera": { nombre: "Vigilancia Aduanera", icono: "⚓" },
     "forestales": { nombre: "Agentes forestales", icono: "🌲" },
-    "emergencias": { nombre: "Emergencias y movilidad", icono: "🚨" }
+    "emergencias": { nombre: "Emergencias y movilidad", icono: "🚨" },
+    "justicia": { nombre: "Justicia", icono: "⚖️" }
   };
   const TIPOS = {
     convocatoria: "Convocatoria", oep: "Oferta de empleo", listas: "Listas de admitidos",
@@ -30,7 +31,7 @@
     toggleMas: $("#toggle-mas"), masFiltros: $("#mas-filtros"), nMas: $("#n-mas"), activos: $("#activos"),
     lista: $("#resultados"), mas: $("#mas"), contador: $("#contador"), tpl: $("#tpl-ficha")
   };
-  const filtro = { estado: "", dias: "" };
+  const filtro = { id: "", estado: "", dias: "" };
 
   let datos = [];
   let filtradas = [];
@@ -110,7 +111,7 @@
   function cerrarCompartir() { document.querySelectorAll(".compartir-menu").forEach((m) => m.remove()); }
   async function abrirCompartir(boton, c) {
     const texto = `${c.organismo}: ${c.resumen || TIPOS[c.tipo]}${c.plazo ? ` · plazo hasta el ${fmt(c.plazo.fin)} (estimado)` : ""}`;
-    const url = c.url;
+    const url = `${location.origin}/#id=${encodeURIComponent(c.id)}`;
     const completo = `${texto}\n${url}\nVía oposición.com`;
     // En móvil, la hoja nativa de compartir
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
@@ -155,6 +156,7 @@
     const p = new URLSearchParams(location.hash.slice(1));
     el.q.value = p.get("q") || "";
     filtro.estado = p.get("estado") || "";
+    filtro.id = p.get("id") || "";
     el.tipo.value = p.get("tipo") || "";
     el.ccaa.value = p.get("ccaa") || "";
     filtro.dias = p.get("dias") || "";
@@ -165,6 +167,7 @@
   }
   function escribirHash() {
     const p = new URLSearchParams();
+    if (filtro.id) p.set("id", filtro.id);
     if (el.q.value.trim()) p.set("q", el.q.value.trim());
     if (catsActivas.size) p.set("cuerpo", [...catsActivas].join(","));
     if (filtro.estado) p.set("estado", filtro.estado);
@@ -209,6 +212,7 @@
   function filtrar(excepto) {
     const q = norm(el.q.value).split(/\s+/).filter(Boolean);
     const lim = filtro.dias ? new Date(hoy() - Number(filtro.dias) * 86400000) : null;
+    if (filtro.id) return datos.filter((c) => c.id === filtro.id);
     return datos.filter((c) => {
       if (excepto !== "cat" && catsActivas.size && !c.categorias.some((x) => catsActivas.has(x))) return false;
       if (el.tipo.value && c.tipo !== el.tipo.value) return false;
@@ -247,6 +251,7 @@
   function pintarActivos() {
     const pills = [];
     const add = (texto, quitar) => pills.push({ texto, quitar });
+    if (filtro.id) add("Convocatoria enlazada", () => { filtro.id = ""; });
     if (el.q.value.trim()) add(`«${el.q.value.trim()}»`, () => { el.q.value = ""; });
     const etqEstado = { abierta: "Plazo abierto", pronto: "Cierran pronto", cerrada: "Vencidas", sinplazo: "Trámites" };
     if (filtro.estado) add(etqEstado[filtro.estado], () => { filtro.estado = ""; });
@@ -273,7 +278,7 @@
 
   function limpiar() {
     el.q.value = ""; el.tipo.value = ""; el.ccaa.value = ""; el.orden.value = "recientes";
-    filtro.estado = ""; filtro.dias = ""; catsActivas.clear();
+    filtro.estado = ""; filtro.dias = ""; filtro.id = ""; catsActivas.clear();
     aplicar();
   }
 
@@ -350,6 +355,12 @@
     if (c.pdf) pdf.href = c.pdf; else pdf.remove();
 
 
+    if (c.categorias.includes("justicia")) {
+      const ac = document.createElement("a");
+      ac.className = "ficha__academia"; ac.href = "https://preparatejusticia.com/"; ac.target = "_blank"; ac.rel = "noopener sponsored";
+      ac.innerHTML = `<span class="ficha__academia-etq">Academia recomendada · Publicidad</span><strong>Prepárate Justicia</strong><span>Preparación de las oposiciones de Justicia →</span>`;
+      n.querySelector(".ficha__acciones").before(ac);
+    }
     n.querySelector(".ficha__compartir").addEventListener("click", (ev) => abrirCompartir(ev.currentTarget, c));
     return n;
   }

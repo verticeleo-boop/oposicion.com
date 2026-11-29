@@ -543,3 +543,29 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 .cierres__ics { background: var(--azul-ui-f); color: var(--azul-ui); padding: 7px 14px; border-radius: 999px; font-weight: 600; }
 .cierres__ics:hover { text-decoration: none; background: #d9e9fc; }
 @media (max-width: 760px) { .calendario__botones { justify-content: center; } }
+
+/* ===== Rejilla de 3 columnas: el anuncio siempre en la central ===== */
+@media (min-width: 1081px) {
+  .resultados { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; }
+  .resultados > .ficha--anuncio { grid-column: 2; }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .resultados { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
+  .resultados > .ficha--anuncio { grid-column: 1 / -1; max-width: 560px; justify-self: center; width: 100%; }
+}
+
+/* ===== Academia recomendada ===== */
+.ficha__academia { display: grid; gap: 2px; margin-top: 4px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #f3f0ff, #fff); border: 1px solid #e3dcff; color: var(--texto); text-decoration: none; transition: box-shadow .18s, transform .18s; }
+.ficha__academia:hover { box-shadow: var(--sombra); transform: translateY(-1px); }
+.ficha__academia strong { font-size: .98rem; }
+.ficha__academia span:last-child { font-size: .85rem; color: #5b3fd1; font-weight: 500; }
+.ficha__academia-etq { font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #6e6e73; }
+.academia { display: flex; gap: 18px; align-items: flex-start; background: linear-gradient(135deg, #f6f3ff, #fff); }
+.academia__logo { flex: none; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font-size: 2rem; background: #fff; box-shadow: var(--sombra); }
+.academia h3, .academia h2 { margin: 0 0 6px; }
+.academia p { margin: 0 0 10px; color: var(--suave); }
+.academia ul { margin: 0 0 14px; padding-left: 18px; color: var(--texto); }
+.academia li { margin: 4px 0; }
+.academia__lema { font-style: italic; }
+.academias { display: grid; gap: 16px; margin: 20px 0; }
+@media (max-width: 760px) { .academia { flex-direction: column; } }
