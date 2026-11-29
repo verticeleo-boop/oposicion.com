@@ -183,7 +183,7 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
         <h1>Convocatorias de {ESC(nombre)}</h1>
         <p class="portada__sub">{ESC(info["intro"])}</p>
         <div class="cifras">{"".join(f'<div class="cifra"><strong>{ESC(v)}</strong><span>{ESC(t)}</span></div>' for v, t in stats)}</div>
-        <p class="actualizado">{len(ult12)} convocatorias y ofertas en los últimos 12 meses · <a href="/data/plazos.ics" class="enlace-claro">Suscribirse al calendario de plazos</a></p>
+        <p class="actualizado">{len(ult12)} convocatorias y ofertas en los últimos 12 meses · <a href="/{slug}/#calendario" class="enlace-claro">Añadir los plazos a mi calendario</a></p>
         {f'<div class="ccaa-top"><span>Comunidades con más convocatorias:</span>{ccaa_html}</div>' if ccaa_html else ""}
       </div>
     </section>'''
@@ -258,7 +258,8 @@ def ics(convs: list[dict], d: dt.date) -> str:
                    f"DTSTART;VALUE=DATE:{fin:%Y%m%d}", f"DTEND;VALUE=DATE:{fin + dt.timedelta(days=1):%Y%m%d}",
                    f"SUMMARY:{esc('Cierre (estimado): ' + c['organismo'] + ' · ' + cats)}",
                    f"DESCRIPTION:{esc((c.get('resumen') or '') + '. Plazo estimado: confirma en las bases. ' + c['url'])}",
-                   f"URL:{c['url']}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+                   f"URL:{c['url']}", "TRANSP:TRANSPARENT",
+                   "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Cierra el plazo en 3 días", "TRIGGER:-P3D", "END:VALARM", "END:VEVENT"]
     lineas.append("END:VCALENDAR")
     # Plegado de líneas a 75 octetos (RFC 5545)
     out = []

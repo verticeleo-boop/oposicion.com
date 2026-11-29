@@ -33,6 +33,7 @@
       <nav class="menu" aria-label="Principal">
         <a href="#buscador">Convocatorias</a>
         <a href="#avisos">Telegram</a>
+        <a href="#calendario">Calendario</a>
         <a href="#libro" class="menu__libro">Psicotécnicos</a>
       </nav>
     </div>
@@ -61,7 +62,7 @@
       </div>
 
       <div class="cierres" id="cierres" hidden>
-        <div class="cierres__cabeza"><p class="cierres__titulo">⏳ Próximos cierres de plazo</p><a class="cierres__ics" href="data/plazos.ics">📅 Suscribirse al calendario</a></div>
+        <div class="cierres__cabeza"><p class="cierres__titulo">⏳ Próximos cierres de plazo</p><a class="cierres__ics" href="#calendario">📅 Añadir los plazos a mi calendario</a></div>
         <div class="cierres__lista" id="cierres-lista"></div>
       </div>
 
@@ -185,7 +186,19 @@
           <span class="pequeno">t.me/oposicioncom</span>
         </div>
       </div>
-    </section>
+          <div class="tarjeta telegram calendario" id="calendario">
+        <div class="telegram__icono calendario__icono" aria-hidden="true">📅</div>
+        <div class="telegram__texto">
+          <h2>Los cierres de plazo, en tu calendario</h2>
+          <p>Suscríbete una vez y verás en tu calendario el último día de cada convocatoria abierta, con aviso tres días antes. Se actualiza solo y no nos das ningún dato: es tu propia aplicación de calendario la que lo consulta.</p>
+          <div class="calendario__botones">
+            <a class="boton" href="webcal://xn--oposicin-13a.com/data/plazos.ics">Apple / iPhone / Outlook</a>
+            <a class="boton boton--blanco" href="https://calendar.google.com/calendar/r?cid=webcal://xn--oposicin-13a.com/data/plazos.ics" target="_blank" rel="noopener">Google Calendar</a>
+            <a class="boton boton--secundario" href="data/plazos.ics" download>Descargar .ics</a>
+          </div>
+        </div>
+      </div>
+</section>
 
     <section class="envoltorio faq">
       <h2>Preguntas frecuentes</h2>
@@ -216,7 +229,6 @@
       <div class="ficha__acciones">
         <a class="boton boton--peq ficha__boe-link" target="_blank" rel="noopener">Ver en el BOE</a>
         <a class="boton boton--peq boton--secundario ficha__pdf" target="_blank" rel="noopener">PDF</a>
-        <button type="button" class="enlace ficha__cal" title="Descarga un recordatorio para tu calendario">📅 Recordatorio</button>
         <button type="button" class="enlace ficha__compartir">Compartir</button>
       </div>
     </li>

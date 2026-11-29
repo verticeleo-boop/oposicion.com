@@ -6,7 +6,7 @@
   const CATEGORIAS = {
     "policia-local": { nombre: "Policía Local", icono: "🚓" },
     "policia-nacional": { nombre: "Policía Nacional", icono: "🛡️" },
-    "guardia-civil": { nombre: "Guardia Civil", icono: "🇪🇸" },
+    "guardia-civil": { nombre: "Guardia Civil", icono: "🟢" },
     "policia-autonomica": { nombre: "Policía autonómica", icono: "🚔" },
     "bomberos": { nombre: "Bomberos", icono: "🚒" },
     "fuerzas-armadas": { nombre: "Fuerzas Armadas", icono: "🎖️" },
@@ -349,8 +349,6 @@
     if (c.pdf) pdf.href = c.pdf; else pdf.remove();
 
 
-    const cal = n.querySelector(".ficha__cal");
-    if (c.plazo && e.clave === "abierta") cal.addEventListener("click", () => descargarIcs(c)); else cal.remove();
     n.querySelector(".ficha__compartir").addEventListener("click", (ev) => abrirCompartir(ev.currentTarget, c));
     return n;
   }
