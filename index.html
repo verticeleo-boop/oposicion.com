@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>oposición.com · Convocatorias de Policía, Guardia Civil y Bomberos al día</title>
-  <meta name="description" content="Buscador gratuito de convocatorias de oposiciones de Policía Local, Policía Nacional, Guardia Civil, Bomberos, Fuerzas Armadas y otros cuerpos con psicotécnicos. Enlace directo al BOE y al boletín de las bases, plazos y avisos por correo o Telegram.">
+  <meta name="description" content="Buscador gratuito de convocatorias de oposiciones de Policía Local, Policía Nacional, Guardia Civil, Bomberos, Fuerzas Armadas y otros cuerpos con psicotécnicos. Enlace directo al BOE y al boletín de las bases, plazos y canal de Telegram.">
   <link rel="canonical" href="https://xn--oposicin-13a.com/">
   <meta property="og:title" content="oposición.com · Convocatorias de seguridad y emergencias">
   <meta property="og:description" content="Todas las convocatorias de Policía, Guardia Civil, Bomberos y más, con plazo y enlace al BOE. Actualizado lunes y jueves.">
@@ -30,7 +30,7 @@
       </a>
       <nav class="menu" aria-label="Principal">
         <a href="#buscador">Convocatorias</a>
-        <a href="#avisos">Avisos</a>
+        <a href="#avisos">Telegram</a>
         <a href="#libro" class="menu__libro">Psicotécnicos</a>
       </nav>
     </div>
@@ -58,22 +58,39 @@
         <input id="q" type="search" placeholder="Busca por municipio, provincia, cuerpo o plaza… (ej.: Tenerife, bombero, agente)" autocomplete="off">
       </div>
 
-      <div class="filtros">
-        <fieldset class="filtro filtro--chips">
-          <legend>Cuerpo</legend>
-          <div class="chips" id="f-cat" role="group"></div>
-        </fieldset>
+      <div class="filtros" id="filtros">
+        <div class="estados" role="tablist" aria-label="Estado del plazo" id="f-estado">
+          <button type="button" role="tab" class="estado" data-estado="" aria-selected="true"><span class="estado__punto estado__punto--todas"></span>Todas <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="abierta" aria-selected="false"><span class="estado__punto estado__punto--abierta"></span>Plazo abierto <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="pronto" aria-selected="false"><span class="estado__punto estado__punto--pronto"></span>Cierran pronto <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="cerrada" aria-selected="false"><span class="estado__punto estado__punto--cerrada"></span>Vencidas <b class="estado__n"></b></button>
+          <button type="button" role="tab" class="estado" data-estado="sinplazo" aria-selected="false"><span class="estado__punto estado__punto--sinplazo"></span>Trámites <b class="estado__n"></b></button>
+        </div>
 
-        <div class="filtros__fila">
-          <label class="filtro">
-            <span>Estado del plazo</span>
-            <select id="f-estado">
-              <option value="">Todos</option>
-              <option value="abierta">Plazo abierto</option>
-              <option value="pronto">Cierra en 5 días o menos</option>
-              <option value="cerrada">Plazo vencido</option>
-              <option value="sinplazo">Trámites sin plazo (listas, fechas…)</option>
+        <div class="filtros__bloque">
+          <p class="filtros__titulo">Cuerpo <span class="filtros__ayuda">Puedes marcar varios</span></p>
+          <div class="chips chips--scroll" id="f-cat" role="group" aria-label="Cuerpo"></div>
+        </div>
+
+        <div class="filtros__barra">
+          <button type="button" class="boton-filtros" id="toggle-mas" aria-expanded="false" aria-controls="mas-filtros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Más filtros <span class="boton-filtros__n" id="n-mas" hidden></span>
+          </button>
+          <label class="interruptor"><input type="checkbox" id="f-siguiendo"> <span class="interruptor__pista" aria-hidden="true"></span> <span>Solo las que sigo ★</span></label>
+          <label class="orden">
+            <span>Ordenar</span>
+            <select id="f-orden">
+              <option value="recientes">Más recientes</option>
+              <option value="cierre">Cierra antes</option>
             </select>
+          </label>
+        </div>
+
+        <div class="mas-filtros" id="mas-filtros" hidden>
+          <label class="filtro">
+            <span>Comunidad autónoma</span>
+            <select id="f-ccaa"><option value="">Toda España</option></select>
           </label>
           <label class="filtro">
             <span>Tipo de publicación</span>
@@ -88,36 +105,21 @@
               <option value="otros">Otras</option>
             </select>
           </label>
-          <label class="filtro">
-            <span>Comunidad</span>
-            <select id="f-ccaa"><option value="">Toda España</option></select>
-          </label>
-          <label class="filtro">
-            <span>Publicado</span>
-            <select id="f-fecha">
-              <option value="">Cualquier fecha</option>
-              <option value="7">Últimos 7 días</option>
-              <option value="30">Últimos 30 días</option>
-              <option value="90">Últimos 3 meses</option>
-            </select>
-          </label>
-          <label class="filtro">
-            <span>Ordenar</span>
-            <select id="f-orden">
-              <option value="recientes">Más recientes</option>
-              <option value="cierre">Cierra antes</option>
-            </select>
-          </label>
-        </div>
-        <div class="filtros__pie">
-          <label class="interruptor"><input type="checkbox" id="f-siguiendo"> <span>Solo las que sigo ★</span></label>
-          <button type="button" class="enlace" id="limpiar">Quitar filtros</button>
+          <fieldset class="filtro">
+            <legend>Publicado</legend>
+            <div class="segmentos" id="f-fecha" role="radiogroup">
+              <button type="button" role="radio" data-dias="" aria-checked="true">Siempre</button>
+              <button type="button" role="radio" data-dias="7" aria-checked="false">7 días</button>
+              <button type="button" role="radio" data-dias="30" aria-checked="false">30 días</button>
+              <button type="button" role="radio" data-dias="90" aria-checked="false">3 meses</button>
+            </div>
+          </fieldset>
         </div>
       </div>
 
-      <div class="resultados__cabecera">
+      <div class="resultados__cabecera" id="cabecera-res">
         <p id="contador" aria-live="polite"></p>
-        <a class="enlace" href="data/feed.xml">RSS</a>
+        <div class="activos" id="activos" aria-label="Filtros activos"></div>
       </div>
 
       <ol class="resultados" id="resultados"></ol>
@@ -130,19 +132,13 @@
 
     <section class="libro" id="libro">
       <div class="envoltorio libro__fila">
-        <div class="libro__portada" aria-hidden="true">
-          <div class="libro__lomo"></div>
-          <div class="libro__tapa">
-            <small>Edición 2027</small>
-            <strong>Psicotécnicos</strong>
-            <span>De cero a nivel examen</span>
-            <em>J. Iván Rodríguez Pacheco</em>
-          </div>
-        </div>
+        <a class="libro__foto" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">
+          <img src="https://psicotecnicosdesdecero.com/assets/portada-ed2027.webp" alt="Cubierta del libro «Oposiciones Psicotécnicos. De cero a nivel examen… y más allá», de J. Iván Rodríguez Pacheco" width="900" height="1272" loading="lazy">
+        </a>
         <div class="libro__texto">
           <p class="portada__antetitulo">Para casi todas estas oposiciones</p>
           <h2>El psicotécnico no se improvisa.</h2>
-          <p>Policía Local, Nacional, Guardia Civil, Bomberos, Ejército… casi todas incluyen pruebas psicotécnicas. <strong>«Psicotécnicos · De cero a nivel examen»</strong> te lleva desde lo más básico hasta el nivel real del examen, con explicaciones paso a paso, trucos de resolución y ejercicios por tipo de prueba.</p>
+          <p>Policía Local, Nacional, Guardia Civil, Bomberos, Ejército… casi todas incluyen pruebas psicotécnicas. <strong>«Oposiciones Psicotécnicos. De cero a nivel examen… y más allá»</strong> te lleva desde lo más básico hasta el nivel real del examen, con explicaciones paso a paso, trucos de resolución y ejercicios por tipo de prueba.</p>
           <div class="libro__botones">
             <a class="boton" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">Ver el libro en Amazon</a>
             <a class="boton boton--secundario" href="https://psicotecnicosdesdecero.com" target="_blank" rel="noopener">Más información</a>
@@ -152,39 +148,17 @@
     </section>
 
     <section class="envoltorio avisos" id="avisos">
-      <h2>Recibe las nuevas convocatorias</h2>
-      <p class="avisos__intro">Te avisamos cuando salga algo de tu cuerpo y tu comunidad. Gratis y sin spam: como mucho, dos correos a la semana.</p>
-      <div class="avisos__rejilla">
-        <form class="tarjeta form-avisos" id="form-avisos" novalidate>
-          <h3>Por correo electrónico</h3>
-          <label class="campo">
-            <span>Tu correo</span>
-            <input type="email" id="a-email" required placeholder="nombre@correo.com" autocomplete="email">
-          </label>
-          <fieldset class="campo">
-            <legend>¿Qué cuerpos te interesan? <small>(ninguno = todos)</small></legend>
-            <div class="chips chips--peq" id="a-cat"></div>
-          </fieldset>
-          <label class="campo">
-            <span>Comunidad <small>(las estatales te llegan siempre)</small></span>
-            <select id="a-ccaa"><option value="">Toda España</option></select>
-          </label>
-          <label class="casilla">
-            <input type="checkbox" id="a-acepto" required>
-            <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Puedo darme de baja con un clic en cualquier correo.</span>
-          </label>
-          <input type="text" id="a-web" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="boton" type="submit">Quiero los avisos</button>
-          <p class="form-avisos__estado" id="a-estado" role="status"></p>
-        </form>
-        <div class="tarjeta otros-avisos">
-          <h3>Por Telegram</h3>
-          <p>Un canal con cada convocatoria nueva en cuanto la detectamos. Lo abres desde el móvil y listo.</p>
-          <a class="boton boton--telegram" id="b-telegram" href="#" target="_blank" rel="noopener">Unirme al canal</a>
-          <p class="pequeno" id="telegram-pronto" hidden>El canal de Telegram se abre muy pronto. Mientras tanto, apúntate por correo.</p>
-          <h3>Por RSS</h3>
-          <p>Si usas un lector de noticias (Feedly, Inoreader…), añade este enlace:</p>
-          <a class="enlace" href="data/feed.xml">oposición.com/data/feed.xml</a>
+      <div class="tarjeta telegram">
+        <div class="telegram__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.2-7.4c.9-.3 1.7.2 1.4 1.4z"/></svg>
+        </div>
+        <div class="telegram__texto">
+          <h2>Entérate antes que nadie, por Telegram</h2>
+          <p>En nuestro canal publicamos cada convocatoria nueva en cuanto la detectamos: cuerpo, plazas, plazo y enlace al BOE. Es un canal de solo lectura: nadie más puede escribir ni ver quién está suscrito.</p>
+        </div>
+        <div class="telegram__accion">
+          <a class="boton boton--telegram" id="b-telegram" href="https://t.me/oposicioncom" target="_blank" rel="noopener">Unirme al canal</a>
+          <span class="pequeno">t.me/oposicioncom</span>
         </div>
       </div>
     </section>
@@ -202,7 +176,7 @@
   <footer class="pie">
     <div class="envoltorio pie__fila">
       <p><strong>oposición.com</strong> · Servicio informativo automático elaborado con datos abiertos del BOE. No es una publicación oficial: la información válida es siempre la del boletín y las bases de cada convocatoria.</p>
-      <p><a href="privacidad.html">Privacidad y aviso legal</a> · <a href="https://psicotecnicosdesdecero.com" target="_blank" rel="noopener">Psicotécnicos desde cero</a></p>
+      <p><a href="data/feed.xml">RSS</a> · <a href="telegram.html">Telegram</a> · <a href="privacidad.html">Privacidad y aviso legal</a> · <a href="https://psicotecnicosdesdecero.com" target="_blank" rel="noopener">Psicotécnicos desde cero</a></p>
     </div>
   </footer>
 

@@ -605,7 +605,6 @@ def main() -> int:
 
     if not primera and os.environ.get("NOTIFICAR", "1") == "1":
         telegram(nuevas)
-        correo(nuevas)
     return 0
 
 

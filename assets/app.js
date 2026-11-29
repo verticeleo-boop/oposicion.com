@@ -25,10 +25,12 @@
 
   const $ = (s, el = document) => el.querySelector(s);
   const el = {
-    q: $("#q"), cat: $("#f-cat"), estado: $("#f-estado"), tipo: $("#f-tipo"), ccaa: $("#f-ccaa"),
-    fecha: $("#f-fecha"), orden: $("#f-orden"), siguiendo: $("#f-siguiendo"), limpiar: $("#limpiar"),
+    q: $("#q"), cat: $("#f-cat"), estados: $("#f-estado"), tipo: $("#f-tipo"), ccaa: $("#f-ccaa"),
+    fecha: $("#f-fecha"), orden: $("#f-orden"), siguiendo: $("#f-siguiendo"),
+    toggleMas: $("#toggle-mas"), masFiltros: $("#mas-filtros"), nMas: $("#n-mas"), activos: $("#activos"),
     lista: $("#resultados"), mas: $("#mas"), contador: $("#contador"), tpl: $("#tpl-ficha")
   };
+  const filtro = { estado: "", dias: "" };
 
   let datos = [];
   let filtradas = [];
@@ -61,10 +63,10 @@
   function leerHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     el.q.value = p.get("q") || "";
-    el.estado.value = p.get("estado") || "";
+    filtro.estado = p.get("estado") || "";
     el.tipo.value = p.get("tipo") || "";
     el.ccaa.value = p.get("ccaa") || "";
-    el.fecha.value = p.get("dias") || "";
+    filtro.dias = p.get("dias") || "";
     el.orden.value = p.get("orden") || "recientes";
     el.siguiendo.checked = p.get("sigo") === "1";
     catsActivas.clear();
@@ -74,10 +76,10 @@
     const p = new URLSearchParams();
     if (el.q.value.trim()) p.set("q", el.q.value.trim());
     if (catsActivas.size) p.set("cuerpo", [...catsActivas].join(","));
-    if (el.estado.value) p.set("estado", el.estado.value);
+    if (filtro.estado) p.set("estado", filtro.estado);
     if (el.tipo.value) p.set("tipo", el.tipo.value);
     if (el.ccaa.value) p.set("ccaa", el.ccaa.value);
-    if (el.fecha.value) p.set("dias", el.fecha.value);
+    if (filtro.dias) p.set("dias", filtro.dias);
     if (el.orden.value !== "recientes") p.set("orden", el.orden.value);
     if (el.siguiendo.checked) p.set("sigo", "1");
     const h = p.toString();
@@ -93,7 +95,7 @@
       b.className = "chip";
       b.dataset.cat = clave;
       b.setAttribute("aria-pressed", activas.has(clave) ? "true" : "false");
-      b.innerHTML = `<span aria-hidden="true">${c.icono}</span> ${c.nombre}<span class="chip__n"></span>`;
+      b.innerHTML = `<span aria-hidden="true">${c.icono}</span> ${c.nombre} <span class="chip__n"></span>`;
       b.addEventListener("click", () => {
         activas.has(clave) ? activas.delete(clave) : activas.add(clave);
         b.setAttribute("aria-pressed", activas.has(clave) ? "true" : "false");
@@ -103,24 +105,92 @@
     }
   }
 
-  function aplicar() {
+  const pasaEstado = (e, v) => {
+    switch (v) {
+      case "abierta": return e.clave === "abierta";
+      case "pronto": return !!e.pronto;
+      case "cerrada": return e.clave === "cerrada";
+      case "sinplazo": return e.clave === "sinplazo";
+      default: return true;
+    }
+  };
+
+  // Filtra con todo salvo la dimensión indicada (para que los contadores enseñen qué pasaría al pulsar)
+  function filtrar(excepto) {
     const q = norm(el.q.value).split(/\s+/).filter(Boolean);
-    const lim = el.fecha.value ? new Date(hoy() - Number(el.fecha.value) * 86400000) : null;
-    filtradas = datos.filter((c) => {
-      if (catsActivas.size && !c.categorias.some((x) => catsActivas.has(x))) return false;
+    const lim = filtro.dias ? new Date(hoy() - Number(filtro.dias) * 86400000) : null;
+    return datos.filter((c) => {
+      if (excepto !== "cat" && catsActivas.size && !c.categorias.some((x) => catsActivas.has(x))) return false;
       if (el.tipo.value && c.tipo !== el.tipo.value) return false;
-      if (el.ccaa.value && c.ccaa !== el.ccaa.value && !(c.ambito === "Estatal")) return false;
+      if (el.ccaa.value && c.ccaa !== el.ccaa.value && c.ambito !== "Estatal") return false;
       if (lim && fechaLocal(c.fecha) < lim) return false;
       if (el.siguiendo.checked && !siguiendo.has(c.id)) return false;
-      const e = c._estado;
-      switch (el.estado.value) {
-        case "abierta": if (e.clave !== "abierta") return false; break;
-        case "pronto": if (!e.pronto) return false; break;
-        case "cerrada": if (e.clave !== "cerrada") return false; break;
-        case "sinplazo": if (e.clave !== "sinplazo") return false; break;
-      }
+      if (excepto !== "estado" && !pasaEstado(c._estado, filtro.estado)) return false;
       return q.every((t) => c._texto.includes(t));
     });
+  }
+
+  function pintarControles() {
+    // Pestañas de estado con contador
+    const base = filtrar("estado");
+    el.estados.querySelectorAll(".estado").forEach((b) => {
+      const v = b.dataset.estado;
+      b.setAttribute("aria-selected", v === filtro.estado ? "true" : "false");
+      b.querySelector(".estado__n").textContent = base.filter((c) => pasaEstado(c._estado, v)).length;
+    });
+    // Chips de cuerpo con contador y apagados si no hay nada
+    const baseCat = filtrar("cat");
+    const cuenta = {};
+    for (const c of baseCat) for (const k of c.categorias) cuenta[k] = (cuenta[k] || 0) + 1;
+    el.cat.querySelectorAll(".chip").forEach((b) => {
+      const n = cuenta[b.dataset.cat] || 0;
+      b.querySelector(".chip__n").textContent = n;
+      b.setAttribute("aria-pressed", catsActivas.has(b.dataset.cat) ? "true" : "false");
+      b.classList.toggle("chip--vacio", !n && !catsActivas.has(b.dataset.cat));
+    });
+    el.fecha.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", b.dataset.dias === filtro.dias ? "true" : "false"));
+    // Insignia de «Más filtros»
+    const nMas = [el.ccaa.value, el.tipo.value, filtro.dias].filter(Boolean).length;
+    el.nMas.hidden = !nMas; el.nMas.textContent = nMas;
+    pintarActivos();
+  }
+
+  function pintarActivos() {
+    const pills = [];
+    const add = (texto, quitar) => pills.push({ texto, quitar });
+    if (el.q.value.trim()) add(`«${el.q.value.trim()}»`, () => { el.q.value = ""; });
+    const etqEstado = { abierta: "Plazo abierto", pronto: "Cierran pronto", cerrada: "Vencidas", sinplazo: "Trámites" };
+    if (filtro.estado) add(etqEstado[filtro.estado], () => { filtro.estado = ""; });
+    for (const k of catsActivas) add(`${CATEGORIAS[k].icono} ${CATEGORIAS[k].nombre}`, () => catsActivas.delete(k));
+    if (el.ccaa.value) add(el.ccaa.value, () => { el.ccaa.value = ""; });
+    if (el.tipo.value) add(TIPOS[el.tipo.value], () => { el.tipo.value = ""; });
+    if (filtro.dias) add(`Últimos ${filtro.dias} días`, () => { filtro.dias = ""; });
+    if (el.siguiendo.checked) add("★ Las que sigo", () => { el.siguiendo.checked = false; });
+    el.activos.innerHTML = "";
+    for (const p of pills) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "activo"; b.setAttribute("aria-label", `Quitar filtro ${p.texto}`);
+      b.innerHTML = `<span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+      b.firstChild.textContent = p.texto;
+      b.addEventListener("click", () => { p.quitar(); aplicar(); });
+      el.activos.appendChild(b);
+    }
+    if (pills.length > 1) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "enlace activos__limpiar"; b.textContent = "Quitar todos";
+      b.addEventListener("click", limpiar);
+      el.activos.appendChild(b);
+    }
+  }
+
+  function limpiar() {
+    el.q.value = ""; el.tipo.value = ""; el.ccaa.value = ""; el.orden.value = "recientes"; el.siguiendo.checked = false;
+    filtro.estado = ""; filtro.dias = ""; catsActivas.clear();
+    aplicar();
+  }
+
+  function aplicar() {
+    filtradas = filtrar();
     if (el.orden.value === "cierre") {
       filtradas.sort((a, b) => {
         const fa = a._estado.clave === "abierta" ? a.plazo.fin : "9999";
@@ -128,12 +198,11 @@
         return fa.localeCompare(fb) || b.fecha.localeCompare(a.fecha);
       });
     }
-    // Recuento por cuerpo con el resto de filtros
-    const cuenta = {};
-    for (const c of filtradas) for (const k of c.categorias) cuenta[k] = (cuenta[k] || 0) + 1;
-    el.cat.querySelectorAll(".chip").forEach((b) => { b.querySelector(".chip__n").textContent = cuenta[b.dataset.cat] ? ` ${cuenta[b.dataset.cat]}` : ""; });
-
+    pintarControles();
     escribirHash();
+    el.lista.classList.remove("resultados--entra");
+    void el.lista.offsetWidth;
+    el.lista.classList.add("resultados--entra");
     el.lista.innerHTML = "";
     mostradas = 0;
     pintarMas();
@@ -203,11 +272,12 @@
   function anuncio() {
     const li = document.createElement("li");
     li.className = "ficha ficha--anuncio";
-    li.innerHTML = `<p class="portada__antetitulo">Prepara el psicotécnico</p>
-      <h3>«Psicotécnicos · De cero a nivel examen»</h3>
+    li.innerHTML = `<a class="anuncio__foto" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored"><img src="https://psicotecnicosdesdecero.com/assets/portada-ed2027.webp" alt="Cubierta del libro de psicotécnicos" loading="lazy"></a>
+      <div class="anuncio__texto"><p class="portada__antetitulo">Prepara el psicotécnico</p>
+      <h3>Oposiciones Psicotécnicos. De cero a nivel examen</h3>
       <p>Casi todas estas oposiciones tienen prueba psicotécnica. Empieza desde cero y llega al nivel del examen con explicaciones paso a paso.</p>
       <div class="ficha__acciones"><a class="boton boton--peq" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">Ver en Amazon</a>
-      <a class="enlace" href="#libro">Saber más</a></div>`;
+      <a class="enlace" href="#libro">Saber más</a></div></div>`;
     return li;
   }
 
@@ -222,9 +292,10 @@
     el.lista.appendChild(frag);
     el.mas.hidden = mostradas >= filtradas.length;
     if (!filtradas.length) {
-      el.lista.innerHTML = `<li class="vacio"><strong>No hay resultados con estos filtros.</strong><br>Prueba a quitar alguno o a buscar otra palabra.${datos.length ? "" : "<br>Los datos se están cargando por primera vez; vuelve en unos minutos."}</li>`;
+      el.lista.innerHTML = `<li class="vacio"><div class="vacio__icono" aria-hidden="true">🔎</div><strong>No hay convocatorias con estos filtros.</strong><p>Prueba a quitar alguno de los filtros de arriba o a buscar otra palabra.</p>${datos.length ? '<button type="button" class="boton boton--peq" id="vacio-limpiar">Ver todas</button>' : "<p>Los datos se están cargando por primera vez; vuelve en unos minutos.</p>"}</li>`;
+      el.lista.querySelector("#vacio-limpiar")?.addEventListener("click", limpiar);
     }
-    el.contador.textContent = `${filtradas.length.toLocaleString("es-ES")} ${filtradas.length === 1 ? "publicación" : "publicaciones"}`;
+    el.contador.innerHTML = `<strong>${filtradas.length.toLocaleString("es-ES")}</strong> ${filtradas.length === 1 ? "publicación" : "publicaciones"}`;
   }
 
   // ---------- cifras ----------
@@ -248,51 +319,11 @@
     return "";
   }
 
-  // ---------- avisos ----------
-  function prepararAvisos() {
-    const catsAviso = new Set();
-    pintarChips($("#a-cat"), catsAviso);
-    const sel = $("#a-ccaa");
-    CCAA.forEach((c) => sel.add(new Option(c, c)));
-
-    const tg = $("#b-telegram");
-    if (CFG.telegramUrl) tg.href = CFG.telegramUrl;
-    else { tg.remove(); $("#telegram-pronto").hidden = false; }
-
-    const form = $("#form-avisos");
-    const estado = $("#a-estado");
-    form.addEventListener("submit", async (ev) => {
-      ev.preventDefault();
-      estado.className = "form-avisos__estado";
-      const email = $("#a-email").value.trim();
-      if ($("#a-web").value) return; // bot
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { estado.textContent = "Revisa el correo: parece que no está bien escrito."; estado.classList.add("error"); return; }
-      if (!$("#a-acepto").checked) { estado.textContent = "Necesitamos que aceptes la política de privacidad."; estado.classList.add("error"); return; }
-      const boton = form.querySelector("button[type=submit]");
-      boton.disabled = true; estado.textContent = "Guardando…";
-      try {
-        const r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/oposicion_alta`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", apikey: CFG.supabaseAnon, Authorization: `Bearer ${CFG.supabaseAnon}` },
-          body: JSON.stringify({ p_email: email, p_categorias: [...catsAviso], p_ccaa: sel.value ? [sel.value] : [] })
-        });
-        if (!r.ok || (await r.json()) !== true) throw new Error();
-        estado.textContent = "¡Listo! Te escribiremos cuando salgan convocatorias que encajen contigo.";
-        estado.classList.add("ok");
-        form.reset(); catsAviso.clear(); $("#a-cat").querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
-      } catch {
-        estado.textContent = "No hemos podido guardar tu alta. Inténtalo de nuevo en un momento.";
-        estado.classList.add("error");
-      } finally { boton.disabled = false; }
-    });
-  }
-
   // ---------- arranque ----------
   async function iniciar() {
     CCAA.forEach((c) => el.ccaa.add(new Option(c, c)));
     leerHash();
     pintarChips(el.cat, catsActivas, aplicar);
-    prepararAvisos();
     let meta = {};
     try {
       const r = await fetch("data/convocatorias.json", { cache: "no-cache" });
@@ -311,14 +342,23 @@
 
     let t;
     el.q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(aplicar, 160); });
-    [el.estado, el.tipo, el.ccaa, el.fecha, el.orden, el.siguiendo].forEach((x) => x.addEventListener("change", aplicar));
-    el.mas.addEventListener("click", pintarMas);
-    el.limpiar.addEventListener("click", () => {
-      el.q.value = ""; el.estado.value = ""; el.tipo.value = ""; el.ccaa.value = ""; el.fecha.value = ""; el.orden.value = "recientes"; el.siguiendo.checked = false;
-      catsActivas.clear(); el.cat.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
-      aplicar();
+    [el.tipo, el.ccaa, el.orden, el.siguiendo].forEach((x) => x.addEventListener("change", aplicar));
+    el.estados.addEventListener("click", (e) => { const b = e.target.closest(".estado"); if (!b) return; filtro.estado = b.dataset.estado; aplicar(); });
+    el.estados.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+      const tabs = [...el.estados.querySelectorAll(".estado")]; const i = tabs.indexOf(document.activeElement);
+      const sig = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; sig.focus(); sig.click();
     });
-    window.addEventListener("hashchange", () => { leerHash(); el.cat.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", catsActivas.has(b.dataset.cat))); aplicar(); });
+    el.fecha.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filtro.dias = b.dataset.dias; aplicar(); });
+    el.toggleMas.addEventListener("click", () => {
+      const abrir = el.masFiltros.hidden; el.masFiltros.hidden = !abrir; el.toggleMas.setAttribute("aria-expanded", abrir);
+    });
+    if (el.ccaa.value || el.tipo.value || filtro.dias) { el.masFiltros.hidden = false; el.toggleMas.setAttribute("aria-expanded", "true"); }
+    el.mas.addEventListener("click", pintarMas);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); el.q.focus(); }
+    });
+    window.addEventListener("hashchange", () => { leerHash(); aplicar(); });
   }
   iniciar();
 })();

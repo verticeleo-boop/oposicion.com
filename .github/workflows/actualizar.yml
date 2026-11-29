@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       notificar:
-        description: "Enviar avisos por Telegram y correo (1 = sí, 0 = no)"
+        description: "Publicar en el canal de Telegram (1 = sí, 0 = no)"
         required: false
         default: "1"
   push:
@@ -45,12 +45,6 @@ jobs:
           NOTIFICAR: ${{ github.event_name == 'push' && '0' || github.event.inputs.notificar || '1' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          OPOSICION_CLAVE: ${{ secrets.OPOSICION_CLAVE }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          SMTP_FROM: ${{ secrets.SMTP_FROM }}
         run: python scripts/actualizar.py
 
       - name: Guardar datos en el repositorio
@@ -69,7 +63,7 @@ jobs:
       - name: Preparar web
         run: |
           mkdir -p _site
-          cp -r index.html privacidad.html baja.html telegram.html 404.html robots.txt CNAME assets data _site/
+          cp -r index.html privacidad.html telegram.html 404.html robots.txt CNAME assets data _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
