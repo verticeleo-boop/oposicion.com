@@ -36,7 +36,7 @@ img { max-width: 100%; }
 .cabecera { background: var(--azul); color: #fff; position: sticky; top: 0; z-index: 5; }
 .cabecera__fila { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; }
 .marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
-.marca__icono { width: 30px; height: 30px; color: var(--acento); display: inline-flex; }
+.marca__icono { width: 34px; height: 34px; display: block; border-radius: 8px; }
 .marca__texto span { color: var(--acento); font-weight: 600; }
 .menu { display: flex; gap: 4px; flex-wrap: wrap; }
 .menu a { color: #dbe6f5; text-decoration: none; padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: .95rem; }
