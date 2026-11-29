@@ -26,7 +26,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const el = {
     q: $("#q"), cat: $("#f-cat"), estados: $("#f-estado"), tipo: $("#f-tipo"), ccaa: $("#f-ccaa"),
-    fecha: $("#f-fecha"), orden: $("#f-orden"), siguiendo: $("#f-siguiendo"),
+    fecha: $("#f-fecha"), orden: $("#f-orden"),
     toggleMas: $("#toggle-mas"), masFiltros: $("#mas-filtros"), nMas: $("#n-mas"), activos: $("#activos"),
     lista: $("#resultados"), mas: $("#mas"), contador: $("#contador"), tpl: $("#tpl-ficha")
   };
@@ -44,11 +44,6 @@
   const fmt = (iso) => fechaLocal(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
   const diasHasta = (iso) => Math.round((fechaLocal(iso) - hoy()) / 86400000);
 
-  const almacen = {
-    leer() { try { return JSON.parse(localStorage.getItem("op_siguiendo") || "[]"); } catch { return []; } },
-    guardar(v) { try { localStorage.setItem("op_siguiendo", JSON.stringify(v)); } catch { /* sin almacenamiento */ } }
-  };
-  let siguiendo = new Set(almacen.leer());
 
   function estadoDe(c) {
     if (!c.plazo) return { clave: "sinplazo", texto: "" };
@@ -68,7 +63,6 @@
     el.ccaa.value = p.get("ccaa") || "";
     filtro.dias = p.get("dias") || "";
     el.orden.value = p.get("orden") || "recientes";
-    el.siguiendo.checked = p.get("sigo") === "1";
     catsActivas.clear();
     (p.get("cuerpo") || "").split(",").filter(Boolean).forEach((c) => catsActivas.add(c));
   }
@@ -81,7 +75,6 @@
     if (el.ccaa.value) p.set("ccaa", el.ccaa.value);
     if (filtro.dias) p.set("dias", filtro.dias);
     if (el.orden.value !== "recientes") p.set("orden", el.orden.value);
-    if (el.siguiendo.checked) p.set("sigo", "1");
     const h = p.toString();
     history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
   }
@@ -124,7 +117,6 @@
       if (el.tipo.value && c.tipo !== el.tipo.value) return false;
       if (el.ccaa.value && c.ccaa !== el.ccaa.value && c.ambito !== "Estatal") return false;
       if (lim && fechaLocal(c.fecha) < lim) return false;
-      if (el.siguiendo.checked && !siguiendo.has(c.id)) return false;
       if (excepto !== "estado" && !pasaEstado(c._estado, filtro.estado)) return false;
       return q.every((t) => c._texto.includes(t));
     });
@@ -165,7 +157,6 @@
     if (el.ccaa.value) add(el.ccaa.value, () => { el.ccaa.value = ""; });
     if (el.tipo.value) add(TIPOS[el.tipo.value], () => { el.tipo.value = ""; });
     if (filtro.dias) add(`Últimos ${filtro.dias} días`, () => { filtro.dias = ""; });
-    if (el.siguiendo.checked) add("★ Las que sigo", () => { el.siguiendo.checked = false; });
     el.activos.innerHTML = "";
     for (const p of pills) {
       const b = document.createElement("button");
@@ -184,7 +175,7 @@
   }
 
   function limpiar() {
-    el.q.value = ""; el.tipo.value = ""; el.ccaa.value = ""; el.orden.value = "recientes"; el.siguiendo.checked = false;
+    el.q.value = ""; el.tipo.value = ""; el.ccaa.value = ""; el.orden.value = "recientes";
     filtro.estado = ""; filtro.dias = ""; catsActivas.clear();
     aplicar();
   }
@@ -253,10 +244,6 @@
     const pdf = n.querySelector(".ficha__pdf");
     if (c.pdf) pdf.href = c.pdf; else pdf.remove();
 
-    const seg = n.querySelector(".ficha__seguir");
-    const pintarSeg = () => { const on = siguiendo.has(c.id); seg.textContent = on ? "★" : "☆"; seg.setAttribute("aria-pressed", on); seg.title = on ? "Dejar de seguir" : "Seguir esta convocatoria"; seg.classList.toggle("activo", on); };
-    pintarSeg();
-    seg.addEventListener("click", () => { siguiendo.has(c.id) ? siguiendo.delete(c.id) : siguiendo.add(c.id); almacen.guardar([...siguiendo]); pintarSeg(); });
 
     n.querySelector(".ficha__compartir").addEventListener("click", async (ev) => {
       const texto = `${c.organismo}: ${c.resumen || TIPOS[c.tipo]}${c.plazo ? ` · plazo hasta el ${fmt(c.plazo.fin)} (estimado)` : ""}`;
@@ -342,7 +329,7 @@
 
     let t;
     el.q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(aplicar, 160); });
-    [el.tipo, el.ccaa, el.orden, el.siguiendo].forEach((x) => x.addEventListener("change", aplicar));
+    [el.tipo, el.ccaa, el.orden].forEach((x) => x.addEventListener("change", aplicar));
     el.estados.addEventListener("click", (e) => { const b = e.target.closest(".estado"); if (!b) return; filtro.estado = b.dataset.estado; aplicar(); });
     el.estados.addEventListener("keydown", (e) => {
       if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
