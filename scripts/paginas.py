@@ -255,7 +255,7 @@ def pagina_listado(base: str, convs: list[dict], d: dt.date) -> str:
 <p>{len(abiertas)} convocatorias de Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas y otros cuerpos con el plazo de solicitud abierto, ordenadas de la que cierra antes a la que cierra después. Última actualización: {fmt(d.isoformat())}. Para filtrar por cuerpo o comunidad, usa el <a href="/#buscador">buscador</a>.</p>
 {tabla_html(convs, d)}
 <p class="info-cuerpo__nota">Servicio informativo automático. Los plazos son estimaciones y pueden contener errores: consulta siempre las bases y el boletín oficial. El seguimiento de cada proceso es responsabilidad del aspirante.</p>
-</main></body></html>
+</main><script src="/assets/medir.js" defer></script></body></html>
 '''
     return cuerpo_html
 

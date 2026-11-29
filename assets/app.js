@@ -355,6 +355,7 @@
     if (c.pdf) pdf.href = c.pdf; else pdf.remove();
 
 
+    n.dataset.cats = c.categorias.join(",");
     if (c.categorias.includes("justicia")) {
       const ac = document.createElement("a");
       ac.className = "ficha__academia"; ac.href = "https://preparatejusticia.com/"; ac.target = "_blank"; ac.rel = "noopener sponsored";

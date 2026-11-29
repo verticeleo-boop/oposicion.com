@@ -510,7 +510,7 @@ def texto_aviso(c: dict) -> str:
     if c.get("bases"):
         bases = re.sub(r"\s+", " ", c["bases"])
         lineas.append(f"📄 {html.escape(bases)}")
-    lineas.append(f"🔗 <a href=\"{SITIO}/#id={urllib.parse.quote(c['id'])}\">Ver convocatoria, bases y boletín en oposición.com</a>")
+    lineas.append(f"🔗 <a href=\"{SITIO}/?utm_source=telegram#id={urllib.parse.quote(c['id'])}\">Ver convocatoria, bases y boletín en oposición.com</a>")
     etiquetas = " ".join(HASHTAGS[x] for x in cats if x in HASHTAGS)
     if c.get("ccaa"):
         etiquetas += " #" + re.sub(r"[^\wáéíóúñü]", "", c["ccaa"].title().replace(" ", ""), flags=re.I)
@@ -634,7 +634,7 @@ def main() -> int:
         if c["id"] in por_id:
             continue
         por_id[c["id"]] = c
-        clave = c["boletin"].lower()
+        clave = {f["boletin"]: f["clave"] for f in autonomicos.FUENTES}.get(c["boletin"], c["boletin"].lower())
         if fuentes.get(clave, {}).get("desde"):
             nuevas.append(c)
     F_FUENTES.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -645,7 +645,7 @@ def main() -> int:
 
     salida = {
         "actualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "fuente": "BOE (sección II.B) y boletines autonómicos: BOC, BOJA, BOCM, BOCYL, BORM, BOA",
+        "fuente": "BOE (sección II.B) y los boletines oficiales de las 17 comunidades autónomas",
         "version": VERSION_CLASIFICACION,
         "total": len(convs),
         "convocatorias": convs,

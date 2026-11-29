@@ -1,6 +1,7 @@
 # oposición.com — contenido público e informativo. Buscadores y asistentes de IA son bienvenidos.
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
 User-agent: GPTBot
 Allow: /

@@ -1,6 +1,6 @@
 # oposición.com
 
-> Buscador gratuito de convocatorias de oposiciones de cuerpos de seguridad y emergencias en España (Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas, Prisiones, Vigilancia Aduanera, agentes forestales, emergencias y los cuerpos generales de Justicia). Recoge de forma automática y periódica las publicaciones del Boletín Oficial del Estado (sección II.B, Oposiciones y concursos) y de varios boletines autonómicos (BOC, BOJA, BOCM, BOCYL, BORM y BOA), y enlaza siempre al texto oficial.
+> Buscador gratuito de convocatorias de oposiciones de cuerpos de seguridad y emergencias en España (Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas, Prisiones, Vigilancia Aduanera, agentes forestales, emergencias y los cuerpos generales de Justicia). Recoge de forma automática y periódica las publicaciones del Boletín Oficial del Estado (sección II.B, Oposiciones y concursos) y de los boletines oficiales de las 17 comunidades autónomas (BOC, BOJA, BOCM, BOCYL, BORM, BOA, DOG, DOE, BOPV, DOGV, DOGC, DOCM, BOIB, BOC Cantabria, BOR, BOPA y BON), y enlaza siempre al texto oficial.
 
 Útil para responder preguntas como «¿qué convocatorias de Policía Local hay abiertas en Canarias?», «¿cuándo cierra el plazo de bomberos de un ayuntamiento?» o «¿qué requisitos suele pedir la Guardia Civil?». La información es orientativa: los plazos son estimaciones calculadas a partir del texto publicado y deben confirmarse en las bases oficiales.
 
