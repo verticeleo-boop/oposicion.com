@@ -345,6 +345,7 @@
     n.querySelector(".ficha__boe").textContent = `${c.titulo} (${c.id})`;
 
     n.querySelector(".ficha__boe-link").href = c.url;
+    n.querySelector(".ficha__boe-link").textContent = `Ver en el ${c.boletin || "BOE"}`;
     const pdf = n.querySelector(".ficha__pdf");
     if (c.pdf) pdf.href = c.pdf; else pdf.remove();
 
@@ -396,7 +397,7 @@
     });
     if (meta.actualizado) {
       const d = new Date(meta.actualizado);
-      poner("#actualizado", `Última revisión del BOE: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Revisamos los boletines periódicamente.`);
+      poner("#actualizado", `Última revisión de los boletines: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Revisamos los boletines periódicamente.`);
     } else {
       poner("#actualizado", "Preparando la primera carga de datos…");
     }

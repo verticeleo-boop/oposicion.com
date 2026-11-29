@@ -172,7 +172,7 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
     b = s.index("</section>", a) + len("</section>")
     stats = [
         (str(len(abiertas)), "con plazo abierto"),
-        (f"{n_plazas:,}".replace(",", ".") if n_plazas else "–", "plazas en plazo"),
+        (f"{n_plazas:,}".replace(",", ".") if n_plazas else "–", "plazas en periodo de solicitud"),
         (fmt(proximo) if proximo else "–", "próximo cierre"),
     ]
     ccaa_html = "".join(f'<a class="ccaa-chip" href="/#ccaa={ESC(n)}&cuerpo={slug}">{ESC(n)} <b>{k}</b></a>' for n, k in ccaa)

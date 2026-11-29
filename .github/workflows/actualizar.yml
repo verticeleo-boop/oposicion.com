@@ -2,8 +2,8 @@ name: Actualizar convocatorias y publicar
 
 on:
   schedule:
-    # De lunes a viernes a las 07:30 UTC (07:30 en Canarias, 08:30 en la península en invierno)
-    - cron: "30 7 * * 1-5"
+    # Todos los días a las 07:30 UTC (07:30 en Canarias, 08:30 en la península en invierno)
+    - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
       dias_atras:

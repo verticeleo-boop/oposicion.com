@@ -43,6 +43,7 @@ DATOS = RAIZ / "data"
 F_CONV = DATOS / "convocatorias.json"
 F_VISTOS = DATOS / "vistos.json"
 F_FEED = DATOS / "feed.xml"
+F_FUENTES = DATOS / "fuentes.json"
 
 SITIO = "https://xn--oposicin-13a.com"
 SITIO_VISIBLE = "oposición.com"
@@ -468,7 +469,7 @@ def guardar_feed(convs: list[dict]) -> None:
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
         f"<title>{SITIO_VISIBLE} · Convocatorias de seguridad y emergencias</title>"
         f"<link>{SITIO}/</link>"
-        "<description>Últimas convocatorias de Policía, Guardia Civil, Bomberos y otros cuerpos publicadas en el BOE.</description>"
+        "<description>Últimas convocatorias de Policía, Guardia Civil, Bomberos y otros cuerpos publicadas en el BOE y en los boletines autonómicos.</description>"
         "<language>es-es</language>"
         f"<lastBuildDate>{ahora}</lastBuildDate>" + "".join(items) + "</channel></rss>\n"
     )
@@ -508,7 +509,7 @@ def texto_aviso(c: dict) -> str:
     if c.get("bases"):
         bases = re.sub(r"\s+", " ", c["bases"])
         lineas.append(f"📄 {html.escape(bases)}")
-    lineas.append(f"🔗 <a href=\"{html.escape(c['url'])}\">Ver en el BOE</a> · <a href=\"{SITIO}/\">Más en oposición.com</a>")
+    lineas.append(f"🔗 <a href=\"{html.escape(c['url'])}\">Ver en el {html.escape(c.get('boletin') or 'BOE')}</a> · <a href=\"{SITIO}/\">Más en oposición.com</a>")
     etiquetas = " ".join(HASHTAGS[x] for x in cats if x in HASHTAGS)
     if c.get("ccaa"):
         etiquetas += " #" + re.sub(r"[^\wáéíóúñü]", "", c["ccaa"].title().replace(" ", ""), flags=re.I)
@@ -612,6 +613,29 @@ def main() -> int:
     por_id = {c["id"]: c for c in convs}
     for c in nuevas:
         por_id[c["id"]] = c
+
+    # Boletines autonómicos: una fuente nueva no avisa por Telegram la
+    # primera vez (sería una avalancha de atrasados), solo se guarda.
+    import autonomicos
+    print("Revisando boletines autonómicos")
+    regionales, estado = autonomicos.recorrer(sys.modules[__name__], hoy, min(dias, 10))
+    fuentes = json.loads(F_FUENTES.read_text("utf-8")) if F_FUENTES.exists() else {}
+    for clave, st in estado.items():
+        previo = fuentes.get(clave, {})
+        st["desde"] = previo.get("desde") or (hoy.isoformat() if st.get("ok") else None)
+        st["revisado"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        if not st.get("ok") and previo.get("ultimo_ok"):
+            st["ultimo_ok"] = previo["ultimo_ok"]
+        elif st.get("ok"):
+            st["ultimo_ok"] = st["revisado"]
+    for c in regionales:
+        if c["id"] in por_id:
+            continue
+        por_id[c["id"]] = c
+        clave = c["boletin"].lower()
+        if fuentes.get(clave, {}).get("desde"):
+            nuevas.append(c)
+    F_FUENTES.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
     limite = (hoy - dt.timedelta(days=CONSERVAR_DIAS)).isoformat()
     convs = sorted((c for c in por_id.values() if c["fecha"] >= limite), key=lambda c: (c["fecha"], c["id"]), reverse=True)
     lim_vistos = (hoy - dt.timedelta(days=150)).isoformat()
@@ -619,7 +643,7 @@ def main() -> int:
 
     salida = {
         "actualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "fuente": "BOE · Datos abiertos (sección II.B Oposiciones y concursos)",
+        "fuente": "BOE (sección II.B) y boletines autonómicos: BOC, BOJA, BOCM, BOCYL, BORM, BOA",
         "total": len(convs),
         "convocatorias": convs,
     }
