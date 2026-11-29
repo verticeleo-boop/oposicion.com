@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""
+Genera, a partir de index.html y data/convocatorias.json:
+  - una página por cuerpo (/policia-local/, /bomberos/...) con datos clave,
+    requisitos y pruebas orientativos y el buscador ya filtrado;
+  - data/plazos.ics (calendario suscribible con los cierres de plazo);
+  - sitemap.xml.
+Solo usa la biblioteca estándar.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+SITIO = "https://xn--oposicin-13a.com"
+LIBRO = "https://www.amazon.es/dp/B0HT6R97CM"
+PORTADA = "https://psicotecnicosdesdecero.com/assets/portada-ed2027.webp"
+
+CUERPOS = {
+    "policia-local": {
+        "nombre": "Policía Local", "icono": "🚓",
+        "intro": "Los cuerpos de Policía Local dependen de cada ayuntamiento, pero las reglas del proceso las marca la ley de coordinación de policías locales de cada comunidad autónoma. Por eso hay convocatorias casi todas las semanas en algún municipio de España.",
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación de Bachiller o equivalente en la mayoría de comunidades (grupo C1).", "Permisos de conducir (habitualmente B y, en muchas comunidades, A2).", "En algunas comunidades, estatura mínima y compromiso de portar armas."],
+        "pruebas": ["Pruebas físicas", "Conocimientos (test y/o temas)", "Psicotécnicas: aptitudes y personalidad", "Entrevista y reconocimiento médico", "Curso selectivo en la academia autonómica"],
+        "psico": True,
+    },
+    "policia-nacional": {
+        "nombre": "Policía Nacional", "icono": "🛡️",
+        "intro": "La Dirección General de la Policía convoca cada año el acceso a la Escala Básica (agente). Es una convocatoria estatal única, con miles de plazas y un proceso muy estandarizado.",
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación de Bachiller o equivalente (grupo C1).", "Permiso de conducir de clase B.", "Revisa en la convocatoria los requisitos físicos y médicos vigentes."],
+        "pruebas": ["Conocimientos (test) y ortografía", "Pruebas físicas", "Psicotécnicas: aptitudes y personalidad", "Entrevista personal", "Reconocimiento médico"],
+        "psico": True,
+    },
+    "guardia-civil": {
+        "nombre": "Guardia Civil", "icono": "🟢",
+        "intro": "El Ministerio del Interior convoca el ingreso en los centros docentes de formación de la Escala de Cabos y Guardias. Suele publicarse una convocatoria al año en el BOE.",
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación de ESO o equivalente.", "Permiso de conducir de clase B.", "Consulta en las bases los límites de edad y requisitos médicos de cada año."],
+        "pruebas": ["Conocimientos (test), ortografía e idioma extranjero", "Psicotécnicas", "Pruebas físicas", "Entrevista personal y reconocimiento médico"],
+        "psico": True,
+    },
+    "policia-autonomica": {
+        "nombre": "Policía autonómica", "icono": "🚔",
+        "intro": "Mossos d'Esquadra, Ertzaintza, Policía Foral de Navarra o Policía Canaria: cada cuerpo autonómico tiene su propia normativa y sus propias convocatorias.",
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación que fije cada comunidad (normalmente Bachiller o equivalente).", "En varias comunidades, conocimiento del idioma cooficial.", "Permisos de conducir según la convocatoria."],
+        "pruebas": ["Conocimientos", "Pruebas físicas", "Psicotécnicas y de personalidad", "Entrevista y reconocimiento médico"],
+        "psico": True,
+    },
+    "bomberos": {
+        "nombre": "Bomberos", "icono": "🚒",
+        "intro": "Convocan plazas de bombero ayuntamientos, diputaciones, cabildos, consells y consorcios de emergencias. Hay también bomberos forestales y aeroportuarios.",
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación de Bachiller o técnico en muchas convocatorias (a veces ESO).", "Permiso de conducir de clase C (y en ocasiones C+E).", "Aptitud médica y física según las bases."],
+        "pruebas": ["Pruebas físicas exigentes (natación, carrera, trepa…)", "Conocimientos teóricos y callejero", "Pruebas prácticas", "Psicotécnicas en muchas convocatorias", "Reconocimiento médico"],
+        "psico": True,
+    },
+    "fuerzas-armadas": {
+        "nombre": "Fuerzas Armadas", "icono": "🎖️",
+        "intro": "El Ministerio de Defensa convoca plazas de tropa y marinería, suboficiales y oficiales, así como el acceso a los centros docentes militares.",
+        "requisitos": ["Nacionalidad española (o de los países previstos para tropa y marinería).", "Límites de edad según la escala.", "Titulación según la escala a la que se accede.", "Aptitud médica y física."],
+        "pruebas": ["Psicotécnicas: aptitudes y personalidad", "Pruebas físicas", "Reconocimiento médico", "Valoración de méritos en algunas escalas"],
+        "psico": True,
+    },
+    "prisiones": {
+        "nombre": "Prisiones", "icono": "🔐",
+        "intro": "El Cuerpo de Ayudantes de Instituciones Penitenciarias se convoca desde el Ministerio del Interior, normalmente con una oferta anual numerosa.",
+        "requisitos": ["Nacionalidad española y edad mínima de 16 años según el EBEP (consulta las bases).", "Titulación de ESO o equivalente.", "No haber sido separado del servicio público."],
+        "pruebas": ["Cuestionario de conocimientos", "Supuestos prácticos", "Reconocimiento médico", "Revisa en las bases si incluye pruebas de personalidad"],
+        "psico": False,
+    },
+    "vigilancia-aduanera": {
+        "nombre": "Vigilancia Aduanera", "icono": "⚓",
+        "intro": "La Agencia Tributaria convoca las plazas del Servicio de Vigilancia Aduanera (agentes, marítimos, investigación…).",
+        "requisitos": ["Nacionalidad española.", "Titulación según la escala.", "Requisitos específicos para la especialidad marítima."],
+        "pruebas": ["Conocimientos", "Pruebas físicas", "Idioma", "Reconocimiento médico"],
+        "psico": False,
+    },
+    "forestales": {
+        "nombre": "Agentes forestales", "icono": "🌲",
+        "intro": "Agentes forestales, medioambientales o rurales: los convocan las comunidades autónomas y algunos cabildos y diputaciones.",
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación según la comunidad (técnico o Bachiller, habitualmente).", "Permiso de conducir B."],
+        "pruebas": ["Conocimientos (medio natural, legislación)", "Pruebas físicas", "Supuestos prácticos", "Reconocimiento médico"],
+        "psico": False,
+    },
+    "emergencias": {
+        "nombre": "Emergencias y movilidad", "icono": "🚨",
+        "intro": "Agentes de movilidad, protección civil, operadores del 112, técnicos de emergencias o socorristas: plazas muy variadas convocadas sobre todo por administraciones locales y autonómicas.",
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación según la plaza.", "Permisos de conducir según la plaza."],
+        "pruebas": ["Conocimientos", "Pruebas prácticas o físicas según la plaza", "Psicotécnicas en algunas convocatorias"],
+        "psico": True,
+    },
+}
+
+ESC = html.escape
+
+
+def hoy() -> dt.date:
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
+
+
+def abierta(c: dict, d: dt.date) -> bool:
+    return bool(c.get("plazo")) and c["plazo"]["fin"] >= d.isoformat()
+
+
+NUM = {"un": 1, "una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8,
+       "nueve": 9, "diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15, "dieciséis": 16,
+       "diecisiete": 17, "dieciocho": 18, "diecinueve": 19, "veinte": 20, "veinticinco": 25, "treinta": 30}
+
+
+def plazas(c: dict) -> int:
+    m = re.match(r"\s*(\d{1,4}|[a-záéíóúñ]+)\s+(plazas?|puestos?)\b", (c.get("resumen") or "").lower())
+    if not m:
+        return 0
+    return int(m.group(1)) if m.group(1).isdigit() else NUM.get(m.group(1), 0)
+
+
+def fmt(iso: str) -> str:
+    meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {meses[d.month - 1]} {d.year}"
+
+
+def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.date) -> str:
+    mias = [c for c in convs if slug in c["categorias"]]
+    abiertas = [c for c in mias if abierta(c, d)]
+    proximo = min((c["plazo"]["fin"] for c in abiertas), default=None)
+    hace_un_ano = (d - dt.timedelta(days=365)).isoformat()
+    ult12 = [c for c in mias if c["fecha"] >= hace_un_ano and c["tipo"] in ("convocatoria", "oep")]
+    n_plazas = sum(plazas(c) for c in abiertas)
+    ccaa = Counter(c["ccaa"] for c in ult12 if c.get("ccaa")).most_common(6)
+    anio = d.year
+    nombre = info["nombre"]
+    titulo = f"Oposiciones {nombre} {anio}: convocatorias abiertas, plazos y requisitos | oposición.com"
+    desc = (f"Convocatorias de {nombre} publicadas en el BOE: {len(abiertas)} con plazo abierto ahora, plazos de solicitud, "
+            f"boletín de las bases, requisitos y pruebas. Actualizado cada lunes y jueves.")
+    url = f"{SITIO}/{slug}/"
+
+    s = base
+    s = re.sub(r"<title>.*?</title>", f"<title>{ESC(titulo)}</title>", s, flags=re.S)
+    s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{ESC(desc)}">', s)
+    s = s.replace(f'<link rel="canonical" href="{SITIO}/">', f'<link rel="canonical" href="{url}">')
+    s = s.replace(f'<meta property="og:url" content="{SITIO}/">', f'<meta property="og:url" content="{url}">')
+    s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="Oposiciones {ESC(nombre)} {anio} · oposición.com">', s)
+    s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
+    s = s.replace('href="#', f'href="/{slug}/#')
+    s = s.replace('<script src="assets/config.js"></script>',
+                  f'<script>window.OPOSICION_PRESET = {{ cuerpo: "{slug}" }};</script>\n  <script src="assets/config.js"></script>')
+
+    # Portada propia del cuerpo
+    a = s.index('<section class="portada">')
+    b = s.index("</section>", a) + len("</section>")
+    stats = [
+        (str(len(abiertas)), "con plazo abierto"),
+        (f"{n_plazas:,}".replace(",", ".") if n_plazas else "–", "plazas en plazo"),
+        (fmt(proximo) if proximo else "–", "próximo cierre"),
+    ]
+    ccaa_html = "".join(f'<a class="ccaa-chip" href="/#ccaa={ESC(n)}&cuerpo={slug}">{ESC(n)} <b>{k}</b></a>' for n, k in ccaa)
+    portada = f'''<section class="portada portada--cuerpo">
+      <div class="envoltorio">
+        <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>{ESC(nombre)}</span></nav>
+        <p class="portada__antetitulo">{info["icono"]} Oposiciones {ESC(nombre)} {anio}</p>
+        <h1>Convocatorias de {ESC(nombre)}</h1>
+        <p class="portada__sub">{ESC(info["intro"])}</p>
+        <div class="cifras">{"".join(f'<div class="cifra"><strong>{ESC(v)}</strong><span>{ESC(t)}</span></div>' for v, t in stats)}</div>
+        <p class="actualizado">{len(ult12)} convocatorias y ofertas en los últimos 12 meses · <a href="/data/plazos.ics" class="enlace-claro">Suscribirse al calendario de plazos</a></p>
+        {f'<div class="ccaa-top"><span>Comunidades con más convocatorias:</span>{ccaa_html}</div>' if ccaa_html else ""}
+      </div>
+    </section>'''
+    s = s[:a] + portada + s[b:]
+
+    # Requisitos, pruebas y psicotécnico, antes del bloque del libro
+    psico = ""
+    if info["psico"]:
+        psico = f'''<div class="tarjeta psico">
+            <img src="{PORTADA}" alt="Cubierta del libro de psicotécnicos" loading="lazy" width="90" height="127">
+            <div>
+              <p class="publi">Publicidad · Libro del autor de oposición.com</p>
+              <h3>Esta oposición suele incluir psicotécnico</h3>
+              <p>Es una de las pruebas que más aspirantes deja fuera y se puede entrenar. «Oposiciones Psicotécnicos. De cero a nivel examen» te lleva paso a paso hasta el nivel real del examen.</p>
+              <a class="boton boton--peq" href="{LIBRO}" target="_blank" rel="noopener sponsored">Ver el libro en Amazon</a>
+            </div>
+          </div>'''
+    info_html = f'''<section class="envoltorio info-cuerpo" id="requisitos">
+      <h2>Requisitos y pruebas habituales de {ESC(nombre)}</h2>
+      <p class="info-cuerpo__nota">Información orientativa y general. Los requisitos y pruebas concretos los fija cada convocatoria: consulta siempre sus bases.</p>
+      <div class="info-cuerpo__rejilla">
+        <div class="tarjeta"><h3>Requisitos frecuentes</h3><ul>{"".join(f"<li>{ESC(r)}</li>" for r in info["requisitos"])}</ul></div>
+        <div class="tarjeta"><h3>Fases del proceso</h3><ol>{"".join(f"<li>{ESC(p)}</li>" for p in info["pruebas"])}</ol></div>
+      </div>
+      {psico}
+    </section>
+
+    '''
+    i = s.index('<section class="libro" id="libro">')
+    s = s[:i] + info_html + s[i:]
+    return s
+
+
+def ics(convs: list[dict], d: dt.date) -> str:
+    ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oposicion.com//plazos//ES", "CALSCALE:GREGORIAN",
+              "X-WR-CALNAME:Plazos de oposiciones · oposición.com", "X-WR-TIMEZONE:Europe/Madrid", "REFRESH-INTERVAL;VALUE=DURATION:P1D"]
+
+    def esc(t: str) -> str:
+        return t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+    for c in convs:
+        if not c.get("plazo") or c["plazo"]["fin"] < (d - dt.timedelta(days=30)).isoformat():
+            continue
+        fin = dt.date.fromisoformat(c["plazo"]["fin"])
+        cats = ", ".join(CUERPOS.get(k, {}).get("nombre", k) for k in c["categorias"])
+        lineas += ["BEGIN:VEVENT", f"UID:{c['id']}@oposicion.com", f"DTSTAMP:{ahora}",
+                   f"DTSTART;VALUE=DATE:{fin:%Y%m%d}", f"DTEND;VALUE=DATE:{fin + dt.timedelta(days=1):%Y%m%d}",
+                   f"SUMMARY:{esc('Cierre (estimado): ' + c['organismo'] + ' · ' + cats)}",
+                   f"DESCRIPTION:{esc((c.get('resumen') or '') + '. Plazo estimado: confirma en las bases. ' + c['url'])}",
+                   f"URL:{c['url']}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+    lineas.append("END:VCALENDAR")
+    # Plegado de líneas a 75 octetos (RFC 5545)
+    out = []
+    for l in lineas:
+        b = l.encode("utf-8")
+        while len(b) > 74:
+            corte = 74
+            while (b[corte] & 0xC0) == 0x80:
+                corte -= 1
+            out.append(b[:corte].decode("utf-8"))
+            b = b" " + b[corte:]
+        out.append(b.decode("utf-8"))
+    return "\r\n".join(out) + "\r\n"
+
+
+def main() -> None:
+    d = hoy()
+    base = (RAIZ / "index.html").read_text("utf-8")
+    convs = json.loads((RAIZ / "data" / "convocatorias.json").read_text("utf-8")).get("convocatorias", [])
+    generadas = []
+    for slug, info in CUERPOS.items():
+        carpeta = RAIZ / slug
+        carpeta.mkdir(exist_ok=True)
+        (carpeta / "index.html").write_text(pagina_cuerpo(base, slug, info, convs, d), "utf-8")
+        generadas.append(slug)
+    (RAIZ / "data" / "plazos.ics").write_text(ics(convs, d), "utf-8")
+    urls = [f"{SITIO}/"] + [f"{SITIO}/{s}/" for s in generadas]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"  <url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod><changefreq>weekly</changefreq></url>" for u in urls]
+    sm.append("</urlset>")
+    (RAIZ / "sitemap.xml").write_text("\n".join(sm) + "\n", "utf-8")
+    (RAIZ / "data" / "paginas.txt").write_text("\n".join(generadas) + "\n", "utf-8")
+    print(f"Generadas {len(generadas)} páginas de cuerpo, plazos.ics y sitemap.xml")
+
+
+if __name__ == "__main__":
+    main()

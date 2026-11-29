@@ -45,7 +45,7 @@
         <div class="cifras" aria-live="polite">
           <div class="cifra"><strong id="c-abiertas">–</strong><span>con plazo abierto</span></div>
           <div class="cifra"><strong id="c-semana">–</strong><span>publicadas esta semana</span></div>
-          <div class="cifra"><strong id="c-total">–</strong><span>publicaciones en seguimiento</span></div>
+          <div class="cifra"><strong id="c-total">–</strong><span>plazas en plazo de solicitud</span></div>
         </div>
         <p class="actualizado" id="actualizado">Cargando datos…</p>
       </div>
@@ -56,6 +56,11 @@
         <label for="q" class="oculto">Buscar</label>
         <svg class="buscador__lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="q" type="search" placeholder="Busca por municipio, provincia, cuerpo o plaza… (ej.: Tenerife, bombero, agente)" autocomplete="off">
+      </div>
+
+      <div class="cierres" id="cierres" hidden>
+        <div class="cierres__cabeza"><p class="cierres__titulo">⏳ Próximos cierres de plazo</p><a class="cierres__ics" href="data/plazos.ics">📅 Suscribirse al calendario</a></div>
+        <div class="cierres__lista" id="cierres-lista"></div>
       </div>
 
       <div class="filtros" id="filtros">
@@ -129,6 +134,23 @@
       </div>
     </section>
 
+    <section class="envoltorio cuerpos" id="cuerpos">
+      <h2>Oposiciones por cuerpo</h2>
+      <p class="cuerpos__intro">Requisitos, fases del proceso y todas las convocatorias de cada cuerpo en una sola página.</p>
+      <div class="cuerpos__rejilla">
+        <a class="cuerpo" href="/policia-local/" data-cuerpo="policia-local"><span class="cuerpo__icono">🚓</span><span class="cuerpo__nombre">Policía Local</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/policia-nacional/" data-cuerpo="policia-nacional"><span class="cuerpo__icono">🛡️</span><span class="cuerpo__nombre">Policía Nacional</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/guardia-civil/" data-cuerpo="guardia-civil"><span class="cuerpo__icono">🟢</span><span class="cuerpo__nombre">Guardia Civil</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/policia-autonomica/" data-cuerpo="policia-autonomica"><span class="cuerpo__icono">🚔</span><span class="cuerpo__nombre">Policía autonómica</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/bomberos/" data-cuerpo="bomberos"><span class="cuerpo__icono">🚒</span><span class="cuerpo__nombre">Bomberos</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/fuerzas-armadas/" data-cuerpo="fuerzas-armadas"><span class="cuerpo__icono">🎖️</span><span class="cuerpo__nombre">Fuerzas Armadas</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/prisiones/" data-cuerpo="prisiones"><span class="cuerpo__icono">🔐</span><span class="cuerpo__nombre">Prisiones</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/vigilancia-aduanera/" data-cuerpo="vigilancia-aduanera"><span class="cuerpo__icono">⚓</span><span class="cuerpo__nombre">Vigilancia Aduanera</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/forestales/" data-cuerpo="forestales"><span class="cuerpo__icono">🌲</span><span class="cuerpo__nombre">Agentes forestales</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/emergencias/" data-cuerpo="emergencias"><span class="cuerpo__icono">🚨</span><span class="cuerpo__nombre">Emergencias y movilidad</span><span class="cuerpo__n"></span></a>
+      </div>
+    </section>
+
     <section class="libro" id="libro">
       <div class="envoltorio libro__fila">
         <a class="libro__foto" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">
@@ -175,7 +197,7 @@
   <footer class="pie">
     <div class="envoltorio pie__fila">
       <p><strong>oposición.com</strong> · Servicio informativo automático elaborado con datos abiertos del BOE. No es una publicación oficial: la información válida es siempre la del boletín y las bases de cada convocatoria.</p>
-      <p><a href="data/feed.xml">RSS</a> · <a href="telegram.html">Telegram</a> · <a href="privacidad.html">Privacidad y aviso legal</a> · <a href="https://psicotecnicosdesdecero.com" target="_blank" rel="noopener">Psicotécnicos desde cero</a></p>
+      <p><a href="data/feed.xml">RSS</a> · <a href="data/plazos.ics">Calendario de plazos</a> · <a href="telegram.html">Telegram</a> · <a href="privacidad.html">Privacidad y aviso legal</a> · <a href="https://psicotecnicosdesdecero.com" target="_blank" rel="noopener">Psicotécnicos desde cero</a></p>
     </div>
   </footer>
 
@@ -192,6 +214,7 @@
       <div class="ficha__acciones">
         <a class="boton boton--peq ficha__boe-link" target="_blank" rel="noopener">Ver en el BOE</a>
         <a class="boton boton--peq boton--secundario ficha__pdf" target="_blank" rel="noopener">PDF</a>
+        <button type="button" class="enlace ficha__cal" title="Descarga un recordatorio para tu calendario">📅 Recordatorio</button>
         <button type="button" class="enlace ficha__compartir">Compartir</button>
       </div>
     </li>

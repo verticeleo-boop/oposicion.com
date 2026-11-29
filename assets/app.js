@@ -45,6 +45,53 @@
   const diasHasta = (iso) => Math.round((fechaLocal(iso) - hoy()) / 86400000);
 
 
+  const NUMS = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, "dieciséis": 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veinticinco: 25, treinta: 30 };
+  function plazasDe(c) {
+    const m = (c.resumen || "").toLowerCase().match(/^\s*(\d{1,4}|[a-záéíóúñ]+)\s+(plazas?|puestos?)\b/);
+    if (!m) return 0;
+    return /^\d+$/.test(m[1]) ? Number(m[1]) : (NUMS[m[1]] || 0);
+  }
+  const fmtCorta = (iso) => fechaLocal(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+
+  function descargarIcs(c) {
+    const fin = c.plazo.fin.replaceAll("-", "");
+    const sig = new Date(fechaLocal(c.plazo.fin).getTime() + 86400000);
+    const finSig = `${sig.getFullYear()}${String(sig.getMonth() + 1).padStart(2, "0")}${String(sig.getDate()).padStart(2, "0")}`;
+    const e = (t) => String(t).replace(/[\\;,]/g, (x) => "\\" + x).replace(/\n/g, "\\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oposicion.com//recordatorio//ES", "BEGIN:VEVENT",
+      `UID:${c.id}@oposicion.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+      `DTSTART;VALUE=DATE:${fin}`, `DTEND;VALUE=DATE:${finSig}`,
+      `SUMMARY:${e("Cierre (estimado): " + c.organismo)}`,
+      `DESCRIPTION:${e((c.resumen || "") + ". Plazo estimado: confirma en las bases. " + c.url)}`,
+      "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY", `DESCRIPTION:${e("Quedan 3 días: " + c.organismo)}`, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = `plazo-${c.id}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function pintarCierres() {
+    const prox = datos.filter((c) => c._estado.clave === "abierta").sort((a, b) => a.plazo.fin.localeCompare(b.plazo.fin)).slice(0, 10);
+    const cont = $("#cierres"); const lista = $("#cierres-lista");
+    if (!cont || !prox.length) return;
+    lista.innerHTML = "";
+    for (const c of prox) {
+      const a = document.createElement("a");
+      a.className = "cierre" + (c._estado.pronto ? " cierre--pronto" : "");
+      a.href = c.url; a.target = "_blank"; a.rel = "noopener";
+      const n = c._estado.n;
+      a.innerHTML = `<span class="cierre__fecha"></span><span class="cierre__org"></span><span class="cierre__meta"></span>`;
+      a.querySelector(".cierre__fecha").textContent = n === 0 ? "Hoy" : n === 1 ? "Mañana" : fmtCorta(c.plazo.fin);
+      a.querySelector(".cierre__org").textContent = c.organismo;
+      const p = plazasDe(c);
+      a.querySelector(".cierre__meta").textContent = `${c.categorias.map((k) => CATEGORIAS[k]?.icono || "").join(" ")} ${p ? p + (p === 1 ? " plaza" : " plazas") : (CATEGORIAS[c.categorias[0]]?.nombre || "")}`;
+      lista.appendChild(a);
+    }
+    cont.hidden = false;
+  }
+
   function estadoDe(c) {
     if (!c.plazo) return { clave: "sinplazo", texto: "" };
     const n = diasHasta(c.plazo.fin);
@@ -65,6 +112,7 @@
     el.orden.value = p.get("orden") || "recientes";
     catsActivas.clear();
     (p.get("cuerpo") || "").split(",").filter(Boolean).forEach((c) => catsActivas.add(c));
+    if (!location.hash && window.OPOSICION_PRESET && window.OPOSICION_PRESET.cuerpo) catsActivas.add(window.OPOSICION_PRESET.cuerpo);
   }
   function escribirHash() {
     const p = new URLSearchParams();
@@ -76,7 +124,7 @@
     if (filtro.dias) p.set("dias", filtro.dias);
     if (el.orden.value !== "recientes") p.set("orden", el.orden.value);
     const h = p.toString();
-    history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+    history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
   }
 
   // ---------- filtros ----------
@@ -228,6 +276,13 @@
     }
 
     n.querySelector(".ficha__titulo").textContent = c.organismo;
+    const np = plazasDe(c);
+    if (np) {
+      const b = document.createElement("span");
+      b.className = "ficha__plazas";
+      b.innerHTML = `<strong>${np}</strong> ${np === 1 ? "plaza" : "plazas"}`;
+      n.querySelector(".ficha__cabeza").appendChild(b);
+    }
     const lugar = [c.provincia, c.ccaa && c.ccaa !== c.provincia ? c.ccaa : "", c.ambito === "Estatal" ? "Ámbito estatal" : ""].filter(Boolean).join(" · ");
     n.querySelector(".ficha__lugar").textContent = lugar;
     const res = n.querySelector(".ficha__resumen");
@@ -245,6 +300,8 @@
     if (c.pdf) pdf.href = c.pdf; else pdf.remove();
 
 
+    const cal = n.querySelector(".ficha__cal");
+    if (c.plazo && e.clave === "abierta") cal.addEventListener("click", () => descargarIcs(c)); else cal.remove();
     n.querySelector(".ficha__compartir").addEventListener("click", async (ev) => {
       const texto = `${c.organismo}: ${c.resumen || TIPOS[c.tipo]}${c.plazo ? ` · plazo hasta el ${fmt(c.plazo.fin)} (estimado)` : ""}`;
       const url = c.url;
@@ -287,17 +344,21 @@
 
   // ---------- cifras ----------
   function cifras(meta) {
-    const abiertas = datos.filter((c) => c._estado.clave === "abierta").length;
-    const semana = datos.filter((c) => diasHasta(c.fecha) >= -7).length;
-    $("#c-abiertas").textContent = abiertas.toLocaleString("es-ES");
-    $("#c-semana").textContent = semana.toLocaleString("es-ES");
-    $("#c-total").textContent = datos.length.toLocaleString("es-ES");
-    const act = $("#actualizado");
+    const poner = (sel, v) => { const x = $(sel); if (x) x.textContent = v; };
+    const abiertasL = datos.filter((c) => c._estado.clave === "abierta");
+    poner("#c-abiertas", abiertasL.length.toLocaleString("es-ES"));
+    poner("#c-semana", datos.filter((c) => diasHasta(c.fecha) >= -7).length.toLocaleString("es-ES"));
+    poner("#c-total", abiertasL.reduce((s, c) => s + plazasDe(c), 0).toLocaleString("es-ES"));
+    document.querySelectorAll(".cuerpo[data-cuerpo]").forEach((a) => {
+      const k = a.dataset.cuerpo;
+      const n = abiertasL.filter((c) => c.categorias.includes(k)).length;
+      a.querySelector(".cuerpo__n").textContent = n ? `${n} con plazo abierto` : "Ver convocatorias";
+    });
     if (meta.actualizado) {
       const d = new Date(meta.actualizado);
-      act.textContent = `Última revisión del BOE: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Próxima: ${proxima()}.`;
+      poner("#actualizado", `Última revisión del BOE: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Próxima: ${proxima()}.`);
     } else {
-      act.textContent = "Preparando la primera carga de datos…";
+      poner("#actualizado", "Preparando la primera carga de datos…");
     }
   }
   function proxima() {
@@ -322,9 +383,10 @@
           c.categorias.map((k) => CATEGORIAS[k]?.nombre).join(" "), TIPOS[c.tipo], c.id].join(" "))
       }));
     } catch {
-      $("#actualizado").textContent = "No se han podido cargar los datos. Recarga la página.";
+      const x = $("#actualizado"); if (x) x.textContent = "No se han podido cargar los datos. Recarga la página.";
     }
     cifras(meta);
+    pintarCierres();
     aplicar();
 
     let t;

@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://xn--oposicin-13a.com/sitemap.xml
