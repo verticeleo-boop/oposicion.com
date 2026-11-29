@@ -26,7 +26,7 @@ Ejecución manual: pestaña **Actions → Actualizar convocatorias y publicar �
 
 ### Correo
 Las altas se guardan en Supabase (tabla `oposicion_suscriptores`, solo accesible mediante las funciones `oposicion_alta` y `oposicion_baja`). Para enviar los correos crea estos secretos con los datos de tu proveedor SMTP (Gmail con contraseña de aplicación, Brevo, Resend…):
-`SMTP_HOST`, `SMTP_PORT` (465 o 587), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`. El secreto `OPOSICION_CLAVE` ya está creado.
+`SMTP_HOST`, `SMTP_PORT` (465 o 587), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, y además `OPOSICION_CLAVE` (la clave que permite al robot leer la lista de suscriptores; está guardada en la tabla `oposicion_config` de Supabase).
 
 ## Desarrollo local
 
@@ -37,3 +37,7 @@ python3 tests/test_actualizar.py   # pruebas del analizador
 ```
 
 Los plazos son estimaciones; la información oficial está siempre en el boletín enlazado.
+
+## Enlaces del libro
+
+Las rutas que el libro imprime (`/erratas`, `/guias/...`, `/descargas`) se redirigen automáticamente a psicotecnicosdesdecero.com desde `404.html`.
