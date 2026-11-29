@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css"><title>Darse de baja · oposición.com</title><meta name="robots" content="noindex"></head><body><header class="cabecera"><div class="envoltorio cabecera__fila"><a class="marca" href="./"><span class="marca__texto">oposición<span>.com</span></span></a><nav class="menu"><a href="./#buscador">Convocatorias</a><a href="./#avisos">Avisos</a></nav></div></header>
+<main class="pagina"><h1>Baja de los avisos</h1><p id="msg">Procesando…</p><p><a href="./">← Volver a las convocatorias</a></p></main>
+<script src="assets/config.js"></script>
+<script>
+(async () => {
+  const msg = document.getElementById("msg");
+  const t = new URLSearchParams(location.search).get("t");
+  if (!t || !/^[0-9a-f-]{36}$/i.test(t)) { msg.textContent = "El enlace de baja no es válido. Usa el enlace que aparece al final de cualquiera de nuestros correos."; return; }
+  const C = window.OPOSICION_CONFIG;
+  try {
+    const r = await fetch(C.supabaseUrl + "/rest/v1/rpc/oposicion_baja", { method: "POST", headers: { "Content-Type": "application/json", apikey: C.supabaseAnon, Authorization: "Bearer " + C.supabaseAnon }, body: JSON.stringify({ p_token: t }) });
+    const ok = r.ok && (await r.json()) === true;
+    msg.textContent = ok ? "Hecho: te hemos dado de baja y hemos borrado tu correo. No recibirás más avisos." : "Este enlace ya se usó o la suscripción no existe. No recibirás más avisos.";
+  } catch { msg.textContent = "No hemos podido procesar la baja ahora mismo. Inténtalo de nuevo en unos minutos."; }
+})();
+</script></body></html>

@@ -1,0 +1,39 @@
+# oposición.com
+
+Buscador de convocatorias de oposiciones de **Policía Local, Policía Nacional, Guardia Civil, policías autonómicas, Bomberos, Fuerzas Armadas, Prisiones, Vigilancia Aduanera, agentes forestales y emergencias**: todas las pruebas que suelen llevar psicotécnicos.
+
+- Web estática (HTML + CSS + JS, sin dependencias) publicada con GitHub Pages en https://oposición.com
+- Los datos se recopilan automáticamente **lunes y jueves** desde la API de datos abiertos del BOE (sección II.B), leyendo cada disposición para saber la plaza, el boletín de las bases y el plazo.
+
+## Cómo funciona
+
+| Pieza | Qué hace |
+|---|---|
+| `scripts/actualizar.py` | Recorre los sumarios del BOE, filtra los cuerpos de seguridad y emergencias, calcula el plazo estimado y genera `data/convocatorias.json` y `data/feed.xml`. Envía avisos por Telegram y correo si están configurados. |
+| `.github/workflows/actualizar.yml` | Ejecuta el script los lunes y jueves (y al subir cambios), guarda los datos y publica la web. |
+| `index.html`, `assets/` | Buscador con filtros por cuerpo, estado del plazo, tipo de publicación, comunidad y fecha; seguimiento con estrella; alta en avisos. |
+| `assets/config.js` | Ajustes editables: enlace del canal de Telegram, frecuencia del anuncio del libro. |
+
+Ejecución manual: pestaña **Actions → Actualizar convocatorias y publicar → Run workflow** (se puede indicar cuántos días revisar).
+
+## Avisos
+
+### Telegram
+1. En Telegram, habla con **@BotFather** → `/newbot` y guarda el token.
+2. Crea un canal público (p. ej. `@oposicioncom`) y añade el bot como administrador.
+3. En GitHub: **Settings → Secrets and variables → Actions** y crea `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` (`@oposicioncom`).
+4. Pon el enlace del canal en `assets/config.js` (`telegramUrl`).
+
+### Correo
+Las altas se guardan en Supabase (tabla `oposicion_suscriptores`, solo accesible mediante las funciones `oposicion_alta` y `oposicion_baja`). Para enviar los correos crea estos secretos con los datos de tu proveedor SMTP (Gmail con contraseña de aplicación, Brevo, Resend…):
+`SMTP_HOST`, `SMTP_PORT` (465 o 587), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`. El secreto `OPOSICION_CLAVE` ya está creado.
+
+## Desarrollo local
+
+```bash
+python3 scripts/actualizar.py      # descarga datos (DIAS_ATRAS=10 por defecto)
+python3 -m http.server 8000        # abre http://localhost:8000
+python3 tests/test_actualizar.py   # pruebas del analizador
+```
+
+Los plazos son estimaciones; la información oficial está siempre en el boletín enlazado.
