@@ -121,7 +121,9 @@ select, input[type=email], input[type=text] { font: inherit; width: 100%; paddin
 .boton--telegram { background: #229ed9; border-color: #229ed9; }
 .boton--telegram:hover { background: #1b87bb; }
 .mas { text-align: center; margin: 20px 0 6px; }
-.aviso-legal { color: var(--suave); font-size: .85rem; max-width: 80ch; margin: 18px auto 0; text-align: center; }
+.aviso-legal { color: var(--suave); font-size: .88rem; max-width: 80ch; margin: 22px auto 0; background: #fff; border: 1px solid var(--linea); border-left: 4px solid var(--acento); border-radius: 12px; padding: 14px 18px; }
+.aviso-legal p { margin: 0 0 8px; }
+.aviso-legal p:last-child { margin: 0; }
 
 /* Libro */
 .libro { background: var(--azul); color: #fff; padding: 56px 0; }
