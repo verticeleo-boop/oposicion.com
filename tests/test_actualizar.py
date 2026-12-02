@@ -47,4 +47,27 @@ muchas = [dict(base, id=f"BOE-{i}", organismo=f"Ayuntamiento {i}", ccaa=f"Comuni
 largos = a.resumen_telegram(muchas, dt.date(2026, 12, 2))
 assert len(largos) > 1 and all(len(m) <= 4096 for m in largos)
 assert a.resumen_telegram([dict(base, tipo="listas")], dt.date(2026, 12, 2)) == []
+assert "responsabilidad del aspirante" in msgs[0] and "errores u omisiones" in msgs[0]
+# Publicidad del libro: viernes alternos
+assert a.toca_publicidad(dt.date(2026, 12, 4), None)              # primer viernes
+assert not a.toca_publicidad(dt.date(2026, 12, 3), None)          # jueves
+assert not a.toca_publicidad(dt.date(2026, 12, 11), "2026-12-04") # el viernes siguiente no
+assert a.toca_publicidad(dt.date(2026, 12, 18), "2026-12-04")     # dos semanas después sí
+assert not a.toca_publicidad(dt.date(2026, 12, 4), "2026-12-04")  # nunca dos veces el mismo día
+assert len(a.TEXTO_LIBRO) < 4096 and "Publicidad" in a.TEXTO_LIBRO
+# Fin de semana: no se publica, se guarda para el lunes
+import pathlib, os, tempfile
+a.F_TELEGRAM = pathlib.Path(tempfile.mkdtemp()) / "telegram.json"
+enviados = []
+a.http = lambda url, **k: enviados.append(k["data"]) or b"{}"
+os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"] = "x", "@x"
+a.telegram([base], dt.date(2026, 12, 5))                 # sábado
+assert enviados == [] and len(json.loads(a.F_TELEGRAM.read_text())["pendientes"]) == 1
+a.telegram([dict(base, id="BOE-2", organismo="Ayuntamiento de Vic")], dt.date(2026, 12, 7))  # lunes
+assert len(enviados) == 1 and b"Torell" in enviados[0] and b"Vic" in enviados[0]
+assert "pendientes" not in json.loads(a.F_TELEGRAM.read_text())
+# Viernes: resumen y después la publicidad
+enviados.clear()
+a.telegram([base], dt.date(2026, 12, 4)); a.publicidad_libro(dt.date(2026, 12, 4))
+assert len(enviados) == 2 and b"Publicidad" in enviados[1]
 print("OK Telegram")
