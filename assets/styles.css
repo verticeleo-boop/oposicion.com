@@ -644,7 +644,8 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 .glosario dt { font-weight: 700; margin-bottom: 6px; }
 .glosario dd { margin: 0; color: var(--suave); line-height: 1.55; }
 .anatomia { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin: 18px 0; }
-.anatomia__ficha { margin: 0; padding: 0; pointer-events: none; }
+.anatomia__ficha { display: block !important; margin: 0; padding: 0; pointer-events: none; }
+.anatomia__ficha .ficha { width: 100%; }
 .anatomia__ficha .ficha { grid-column: auto !important; }
 .anatomia__claves { margin: 0; padding-left: 0; list-style: none; counter-reset: clave; display: grid; gap: 10px; }
 .anatomia__claves li { counter-increment: clave; position: relative; padding-left: 36px; color: var(--suave); line-height: 1.5; }
