@@ -348,7 +348,8 @@ def ics(convs: list[dict], d: dt.date) -> str:
 NO_PUBLICABLE = re.compile(
     r"modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|"
     r"correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
-    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica"
+    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica|"
+    r"correccion|tribunal|listas? (provisional|definitiva)|admitid|excluid|aprobados|nombramiento|nombra a|calificacion|resultado|relacion (provisional|definitiva)|relacion de aspirantes|fecha (de|del) (celebracion|realizacion|examen)|toma de posesion|\bcese\b"
 )
 
 
@@ -363,14 +364,20 @@ def publicable(c: dict) -> bool:
     if NO_PUBLICABLE.search(_norm(c.get("titulo", "") + " " + c.get("resumen", ""))):
         return False
     turno = c.get("turno") or {}
-    if turno and not ({"libre", "promocion"} & set(turno)):
-        return False  # solo movilidad
-    return True
+    if turno:
+        return bool({"libre", "promocion"} & set(turno))  # fuera si solo es movilidad
+    # Sin turno detectado: solo si el anuncio habla de plazas.
+    return bool(re.search(r"\bplazas?\b", _norm(c.get("titulo", "") + " " + c.get("resumen", ""))))
 
 
 def main() -> None:
     d = hoy()
     base = (RAIZ / "index.html").read_text("utf-8")
+    # El índice de arriba es solo para la portada; las páginas de cada cuerpo conservan el de abajo.
+    if '<section class="envoltorio cuerpos cuerpos--arriba"' in base:
+        a = base.index('<section class="envoltorio cuerpos cuerpos--arriba"')
+        b = base.index("</section>", a) + len("</section>")
+        base = base[:a] + base[b:].lstrip()
     convs = json.loads((RAIZ / "data" / "convocatorias.json").read_text("utf-8")).get("convocatorias", [])
     convs = [c for c in convs if publicable(c)]
     generadas = []

@@ -24,7 +24,7 @@
   // Solo convocatorias nuevas de turno libre o promoción interna: fuera listas, tribunales,
   // resultados, correcciones, modificaciones, ofertas de empleo y provisión de puestos o movilidad.
   // La misma regla está en scripts/paginas.py (publicable): si cambias una, cambia la otra.
-  const NO_PUBLICABLE = /modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica/;
+  const NO_PUBLICABLE = /modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica|correccion|tribunal|listas? (provisional|definitiva)|admitid|excluid|aprobados|nombramiento|nombra a|calificacion|resultado|relacion (provisional|definitiva)|relacion de aspirantes|fecha (de|del) (celebracion|realizacion|examen)|toma de posesion|\bcese\b/;
   const CCAA = ["Andalucía", "Aragón", "Canarias", "Cantabria", "Castilla y León", "Castilla-La Mancha", "Cataluña",
     "Ceuta", "Comunidad de Madrid", "Comunidad Foral de Navarra", "Comunitat Valenciana", "Extremadura", "Galicia",
     "Illes Balears", "La Rioja", "Melilla", "País Vasco", "Principado de Asturias", "Región de Murcia"];
@@ -419,26 +419,26 @@
     }
   }
   function pintarRegiones(abiertasL) {
-    const cont = $("#regiones");
-    if (!cont) return;
-    cont.innerHTML = "";
-    for (const r of CCAA) {
-      const n = abiertasL.filter((c) => c.ccaa === r && c.ambito !== "Estatal").length;
-      const a = document.createElement("a");
-      a.className = "region" + (n ? "" : " region--vacia");
-      a.href = "#" + new URLSearchParams({ ccaa: r }).toString();
-      a.innerHTML = `<span></span><b></b>`;
-      a.firstChild.textContent = `Oposiciones en ${r}`;
-      a.lastChild.textContent = n;
-      a.title = `${n} con plazo abierto`;
-      a.addEventListener("click", (e) => {
-        if (!$("#resultados")) return;  // páginas sin buscador: sigue el enlace
-        e.preventDefault();
-        el.ccaa.value = r; filtro.id = "";
-        aplicar(); irAResultados();
-      });
-      cont.appendChild(a);
-    }
+    document.querySelectorAll(".regiones").forEach((cont) => {
+      cont.innerHTML = "";
+      for (const r of CCAA) {
+        const n = abiertasL.filter((c) => c.ccaa === r && c.ambito !== "Estatal").length;
+        const a = document.createElement("a");
+        a.className = "region" + (n ? "" : " region--vacia");
+        a.href = "#" + new URLSearchParams({ ccaa: r }).toString();
+        a.innerHTML = `<span></span><b></b>`;
+        a.firstChild.textContent = `Oposiciones en ${r}`;
+        a.lastChild.textContent = n;
+        a.title = `${n} con plazo abierto`;
+        a.addEventListener("click", (e) => {
+          if (!$("#resultados")) return;  // páginas sin buscador: sigue el enlace
+          e.preventDefault();
+          el.ccaa.value = r; filtro.id = "";
+          aplicar(); irAResultados();
+        });
+        cont.appendChild(a);
+      }
+    });
   }
   function irAResultados() {
     const c = $("#cabecera-res");
@@ -454,8 +454,9 @@
     if (c.tipo !== "convocatoria") return false;
     if (NO_PUBLICABLE.test(norm(`${c.titulo || ""} ${c.resumen || ""}`))) return false;
     const t = Object.keys(c.turno || {});
-    if (t.length && !t.some((k) => k === "libre" || k === "promocion")) return false;
-    return true;
+    if (t.length) return t.some((k) => k === "libre" || k === "promocion");
+    // Sin turno detectado: solo si el anuncio habla de plazas.
+    return /\bplazas?\b/.test(norm(`${c.titulo || ""} ${c.resumen || ""}`));
   }
 
   // ---------- arranque ----------

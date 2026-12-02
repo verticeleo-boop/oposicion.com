@@ -500,7 +500,8 @@ TIPOS_ETQ = {"convocatoria": "Convocatoria", "oep": "Oferta de empleo", "listas"
 NO_PUBLICABLE = re.compile(
     r"modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|"
     r"correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
-    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica"
+    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica|"
+    r"correccion|tribunal|listas? (provisional|definitiva)|admitid|excluid|aprobados|nombramiento|nombra a|calificacion|resultado|relacion (provisional|definitiva)|relacion de aspirantes|fecha (de|del) (celebracion|realizacion|examen)|toma de posesion|\bcese\b"
 )
 
 
@@ -508,7 +509,10 @@ def para_web(c: dict) -> bool:
     if c.get("tipo") != "convocatoria" or NO_PUBLICABLE.search(norm(c.get("titulo", "") + " " + c.get("resumen", ""))):
         return False
     turno = c.get("turno") or {}
-    return not turno or bool({"libre", "promocion"} & set(turno))
+    if turno:
+        return bool({"libre", "promocion"} & set(turno))
+    # Sin turno detectado: solo si el anuncio habla de plazas.
+    return bool(re.search(r"\bplazas?\b", norm(c.get("titulo", "") + " " + c.get("resumen", ""))))
 
 
 def guardar_feed(convs: list[dict]) -> None:
@@ -612,6 +616,8 @@ TG_MAX = 3900  # Telegram admite 4096 caracteres por mensaje; dejamos margen.
 
 def para_telegram(c: dict) -> bool:
     if c.get("tipo") != "convocatoria" or not (set(c["categorias"]) & CATS_TELEGRAM):
+        return False
+    if not para_web(c):  # misma regla que la web: solo convocatorias nuevas con plazas
         return False
     titulo_n, resumen_n = norm(c.get("titulo", "")), norm(c.get("resumen", ""))
     if TG_NO_NUEVA.search(titulo_n + " " + resumen_n):

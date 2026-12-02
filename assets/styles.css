@@ -674,3 +674,8 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 .filtros__explorar:hover { text-decoration: underline; }
 @media (max-width: 960px) { .cuerpos__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .regiones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .cuerpos__rejilla, .regiones { grid-template-columns: 1fr; } .filtros__explorar { display: none; } }
+
+/* Índice de cuerpos y comunidades también arriba, antes del buscador */
+.cuerpos--arriba { padding: 8px 0 32px !important; }
+.cuerpos--arriba .cuerpos__titulo:first-child { margin-top: 0; }
+.cuerpos--arriba + .buscador { margin-top: 0 !important; }
