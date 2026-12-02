@@ -348,6 +348,52 @@ def plazo_de(texto: str, pub: dt.date) -> dict | None:
     return {"dias": dias, "tipo": tipo, "fin": fin.isoformat(), "estimado": True}
 
 
+TURNOS = [
+    ("libre", r"turno libre|acceso libre|turno de acceso libre|oposicion libre|turno ordinario"),
+    ("promocion", r"promocion interna"),
+    ("movilidad", r"turno de movilidad|por movilidad|en movilidad|sistema de movilidad|movilidad (?:horizontal|interadministrativa|vertical|entre)|reserv\w* (?:a|para) (?:la )?movilidad"),
+]
+TURNO_RE = [(k, re.compile(p)) for k, p in TURNOS]
+_TURNO_ALT = "|".join(p for _, p in TURNOS)
+TURNO_TERM = re.compile("(" + _TURNO_ALT + ")")
+NUM_PLAZAS = re.compile(r"\b" + NUM_RE + r"\s+(?:plazas?|puestos?)\b")
+TURNO_NUM_DESPUES = re.compile(r"(" + _TURNO_ALT + r")[^.;\d]{0,40}?(?:\(\s*" + NUM_RE + r"\s*\)|" + NUM_RE + r"\s+(?:plazas?|puestos?)\b)")
+
+
+def _clave_turno(t: str) -> str:
+    return next(k for k, rx in TURNO_RE if rx.search(t))
+
+
+def turnos_de(texto: str) -> dict:
+    """Turnos de acceso de las plazas que nos interesan: {"libre": 3, "movilidad": None...}.
+
+    Solo mira las frases que hablan de un cuerpo de los nuestros, para que el
+    «turno libre» de unas plazas de administrativo no se atribuya a la policía.
+    El número es None cuando el texto dice el turno pero no cuántas plazas.
+    """
+    frases = [f for f in re.split(r"(?<=[.;])\s+|\n", norm(texto)) if f]
+    utiles = [f for f in frases if clasificar(f)] or frases[:1]
+    turnos: dict = {}
+    for f in utiles:
+        for k, rx in TURNO_RE:
+            if rx.search(f):
+                turnos.setdefault(k, None)
+        for m in TURNO_TERM.finditer(f):
+            # el «N plazas» más cercano antes del turno, sin cruzar otro turno
+            previo = f[max(0, m.start() - 250):m.start()]
+            previo = TURNO_TERM.split(previo)[-1]
+            cifras = list(NUM_PLAZAS.finditer(previo))
+            n = a_numero(cifras[-1].group(1)) if cifras else None
+            if n:
+                turnos[_clave_turno(m.group(1))] = n
+        for m in TURNO_NUM_DESPUES.finditer(f):
+            n = a_numero(m.group(2) or m.group(3))
+            k = _clave_turno(m.group(1))
+            if n and turnos.get(k) is None:
+                turnos[k] = n
+    return turnos
+
+
 def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict) -> dict | None:
     titulo = item.get("titulo", "").strip()
     blob = " ".join([titulo, epigrafe, dep, " ".join(detalle["notas"]), detalle["texto"][:3000]])
@@ -377,6 +423,7 @@ def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict)
         "ccaa": ccaa,
         "provincia": prov,
         "plazo": plazo,
+        "turno": turnos_de(titulo + ".\n" + detalle["texto"][:6000]),
         "bases": bases,
         "url": item.get("url_html") or f"https://www.boe.es/diario_boe/txt.php?id={item['identificador']}",
         "pdf": pdf or "",
@@ -518,21 +565,163 @@ def texto_aviso(c: dict) -> str:
     return "\n".join(lineas)
 
 
-def telegram(nuevas: list[dict]) -> None:
+# --- Resumen diario del canal de Telegram ----------------------------------
+# El canal solo anuncia convocatorias NUEVAS (apertura de plazo). Todo lo demás
+# (listas, tribunales, fechas, correcciones, modificaciones de bases, ofertas de
+# empleo público, provisión de puestos) sigue en la web, pero no en el canal.
+
+# Cuerpos que salen en el canal. Quita los que no quieras anunciar.
+CATS_TELEGRAM = set(ETIQUETAS)
+# Trámites de un proceso ya convocado o que no son una convocatoria nueva.
+TG_NO_NUEVA = re.compile(
+    r"modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|"
+    r"provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
+    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica"
+)
+# Puestos de esos organismos que no son de escala operativa.
+TG_NO_OPERATIVO = re.compile(
+    r"servicios generales|administrativ|conserje|ordenanza|limpieza|informatic|agente civico|telefonist|"
+    r"mantenimiento|archiv|psicolog|medico|enfermer|jurista|economista|arquitect|ingenier"
+)
+# Entidades locales: su convocatoria solo abre plazo cuando sale el extracto en
+# el BOE (RD 896/1991, art. 6). Lo que publica antes el boletín autonómico o
+# provincial son las bases, así que en el canal esperamos al BOE y evitamos
+# anunciar dos veces la misma plaza.
+TG_LOCAL = re.compile(r"ayuntamiento|ajuntament|concello|udala|cabildo|diputacion|diputacio|consell|consorci|mancomun|comarca|patronato|organismo autonomo")
+DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+         "octubre", "noviembre", "diciembre"]
+TG_MAX = 3900  # Telegram admite 4096 caracteres por mensaje; dejamos margen.
+
+
+def para_telegram(c: dict) -> bool:
+    if c.get("tipo") != "convocatoria" or not (set(c["categorias"]) & CATS_TELEGRAM):
+        return False
+    titulo_n, resumen_n = norm(c.get("titulo", "")), norm(c.get("resumen", ""))
+    if TG_NO_NUEVA.search(titulo_n + " " + resumen_n):
+        return False
+    if TG_NO_OPERATIVO.search(resumen_n or titulo_n):
+        return False
+    if c.get("boletin") != "BOE" and (c.get("ambito") == "Local" or TG_LOCAL.search(norm(c.get("organismo", "")))):
+        return False
+    return True
+
+
+def _plazas_y_puesto(resumen: str) -> tuple[int | None, str]:
+    """«Tres plazas de Agente de la Policía Local (y 1 más)» -> (3, "Agente de la Policía Local")."""
+    r = re.sub(r"\s*\(y \d+ más\)$", "", resumen or "").strip()
+    m = re.match(r"(\w+)\s+(?:plazas?|puestos?)\s+de\s+(.+)", r, re.I)
+    if not m:
+        return None, r
+    puesto = m.group(2).strip().rstrip(".")
+    puesto = re.split(r",\s*(?:pertenecientes?|encuadrad|de la escala|escala|subescala|grupo|clase|vacantes?)", puesto, maxsplit=1)[0]
+    return a_numero(m.group(1)), puesto[:1].upper() + puesto[1:]
+
+
+def _texto_turno(turno: dict | None, total: int | None) -> str:
+    nombres = {"libre": "turno libre", "promocion": "promoción interna", "movilidad": "movilidad"}
+    if not turno:
+        return "Turno: ver bases"
+    if len(turno) == 1:
+        k = next(iter(turno))
+        return nombres[k][0].upper() + nombres[k][1:]
+    if all(turno.values()):
+        cortos = {"libre": "libre", "promocion": "promoción interna", "movilidad": "movilidad"}
+        return " + ".join(f"{n} {cortos[k]}" for k, n in turno.items())
+    return " y ".join(nombres[k] for k in turno).capitalize()
+
+
+def _organismo_corto(org: str) -> str:
+    return re.sub(r"^Ayuntamiento de ", "Ayto. de ", org.strip())
+
+
+def linea_telegram(c: dict) -> str:
+    cat = next((x for x in c["categorias"] if x in CATS_TELEGRAM), c["categorias"][0])
+    icono = ICONOS.get(cat, "📌")
+    lugar = c.get("provincia") or ""
+    org = _organismo_corto(c["organismo"])
+    cab = f"{icono} <b>{html.escape(org)}</b>"
+    if lugar and norm(lugar) not in norm(org):
+        cab += f" ({html.escape(lugar)})"
+    cab += f" · {html.escape(ETIQUETAS.get(cat, cat))}"
+    n, puesto = _plazas_y_puesto(c.get("resumen", ""))
+    turno = c.get("turno") or {}
+    if n is None and turno and all(turno.values()):
+        n = sum(turno.values())
+    partes = []
+    if n:
+        partes.append(f"{n} {'plaza' if n == 1 else 'plazas'}" + (f" de {html.escape(puesto)}" if puesto else ""))
+    elif puesto:
+        partes.append(html.escape(puesto[:90]))
+    partes.append(html.escape(_texto_turno(turno, n)))
+    if c.get("plazo"):
+        partes.append("hasta el " + dt.date.fromisoformat(c["plazo"]["fin"]).strftime("%d/%m") + "*")
+    enlace = f"{SITIO}/?utm_source=telegram#id={urllib.parse.quote(c['id'])}"
+    partes.append(f"<a href=\"{enlace}\">Ver</a>")
+    return cab + "\n" + " · ".join(partes)
+
+
+def resumen_telegram(nuevas: list[dict], hoy: dt.date) -> list[str]:
+    """Mensajes (normalmente uno) con las convocatorias nuevas agrupadas por comunidad."""
+    vistas, elegidas = set(), []
+    for c in nuevas:
+        if not para_telegram(c):
+            continue
+        n, _ = _plazas_y_puesto(c.get("resumen", ""))
+        clave = (norm(c["organismo"]), tuple(sorted(c["categorias"])), n)
+        if clave in vistas:
+            continue
+        vistas.add(clave)
+        elegidas.append(c)
+    if not elegidas:
+        return []
+    grupos: dict[str, list[dict]] = {}
+    for c in elegidas:
+        g = "Toda España" if c.get("ambito") == "Estatal" or not c.get("ccaa") else c["ccaa"]
+        grupos.setdefault(g, []).append(c)
+    orden = sorted(grupos, key=lambda g: (g != "Toda España", norm(g)))
+    plazas = sum((_plazas_y_puesto(c.get("resumen", ""))[0] or 0) for c in elegidas)
+    fecha = f"{DIAS_SEMANA[hoy.weekday()]} {hoy.day} de {MESES[hoy.month - 1]}"
+    cifras = f"{len(elegidas)} {'convocatoria' if len(elegidas) == 1 else 'convocatorias'}"
+    if plazas:
+        cifras += f" · {plazas} {'plaza' if plazas == 1 else 'plazas'}"
+    cabecera = f"📋 <b>Nuevas convocatorias · {fecha}</b>\n{cifras}"
+    hay_plazo = any(c.get("plazo") for c in elegidas)
+    pie = (f"🔎 Todas las vigentes, con filtros, en <a href=\"{SITIO}/?utm_source=telegram\">{SITIO_VISIBLE}</a>\n"
+           "<i>" + ("* Fin de plazo estimado. " if hay_plazo else "") +
+           "Aviso automático: confirma siempre plazos y requisitos en las bases oficiales.</i>")
+    mensajes, actual = [], cabecera
+    for g in orden:
+        bloque = f"\n\n<b>{html.escape(g)}</b>\n" + "\n\n".join(linea_telegram(c) for c in grupos[g])
+        if len(actual) + len(bloque) > TG_MAX:
+            mensajes.append(actual)
+            actual = f"📋 <b>Nuevas convocatorias · {fecha}</b> (continuación)"
+        actual += bloque
+    if len(actual) + len(pie) + 2 > TG_MAX:
+        mensajes.append(actual)
+        actual = ""
+    mensajes.append((actual + "\n\n" + pie).strip())
+    return mensajes
+
+
+def telegram(nuevas: list[dict], hoy: dt.date) -> None:
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("Telegram sin configurar; se omite.")
         return
-    enviables = [c for c in nuevas if c["tipo"] in ("convocatoria", "oep")][:40]
-    for c in enviables:
-        data = urllib.parse.urlencode({"chat_id": chat, "text": texto_aviso(c), "parse_mode": "HTML",
+    mensajes = resumen_telegram(nuevas, hoy)
+    if not mensajes:
+        print("Telegram: hoy no hay convocatorias nuevas; no se publica nada.")
+        return
+    for texto in mensajes:
+        data = urllib.parse.urlencode({"chat_id": chat, "text": texto, "parse_mode": "HTML",
                                        "disable_web_page_preview": "true"}).encode()
         try:
             http(f"https://api.telegram.org/bot{token}/sendMessage", data=data, intentos=2)
         except Exception as e:  # noqa: BLE001
             print(f"[aviso] Telegram: {e}", file=sys.stderr)
         time.sleep(1.2)
-    print(f"Telegram: {len(enviables)} avisos enviados.")
+    print(f"Telegram: resumen enviado en {len(mensajes)} mensaje(s).")
 
 
 def correo(nuevas: list[dict]) -> None:
@@ -656,7 +845,7 @@ def main() -> int:
     print(f"Total: {len(convs)} publicaciones guardadas, {len(nuevas)} nuevas.")
 
     if not primera and not releer and os.environ.get("NOTIFICAR", "1") == "1":
-        telegram(nuevas)
+        telegram(nuevas, hoy)
     return 0
 
 

@@ -199,6 +199,7 @@ def _publicacion(A, fuente: dict, titulo: str, enlace: str, extra: str, fecha: d
         "ccaa": fuente["ccaa"],
         "provincia": prov,
         "plazo": plazo,
+        "turno": A.turnos_de(titulo + ".\n" + extra),
         "bases": "",
         "url": enlace,
         "pdf": enlace if enlace.lower().endswith(".pdf") or "/pdf" in enlace.lower() else "",
