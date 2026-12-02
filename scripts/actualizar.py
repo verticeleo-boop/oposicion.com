@@ -689,7 +689,9 @@ def resumen_telegram(nuevas: list[dict], hoy: dt.date) -> list[str]:
     hay_plazo = any(c.get("plazo") for c in elegidas)
     pie = (f"🔎 Todas las vigentes, con filtros, en <a href=\"{SITIO}/?utm_source=telegram\">{SITIO_VISIBLE}</a>\n"
            "<i>" + ("* Fin de plazo estimado. " if hay_plazo else "") +
-           "Aviso automático: confirma siempre plazos y requisitos en las bases oficiales.</i>")
+           "Aviso automático con fines informativos: puede contener errores u omisiones. "
+           "Comprueba siempre plazos y requisitos en las bases y el boletín oficial. "
+           "El seguimiento de cada proceso es responsabilidad del aspirante.</i>")
     mensajes, actual = [], cabecera
     for g in orden:
         bloque = f"\n\n<b>{html.escape(g)}</b>\n" + "\n\n".join(linea_telegram(c) for c in grupos[g])
@@ -704,12 +706,67 @@ def resumen_telegram(nuevas: list[dict], hoy: dt.date) -> list[str]:
     return mensajes
 
 
+# --- Publicidad del libro: un viernes sí y otro no -------------------------
+F_TELEGRAM = DATOS / "telegram.json"
+LIBRO_WEB = "https://psicotecnicosdesdecero.com"
+TEXTO_LIBRO = (
+    "📢 <b>Publicidad</b>\n\n"
+    "📘 <b>«Psicotécnicos · De cero a nivel examen»</b>\n\n"
+    "¿Tu oposición tiene prueba psicotécnica? Este libro te lleva desde cero hasta el nivel de examen, "
+    "con explicaciones paso a paso y ejercicios tipo examen.\n\n"
+    "✅ Sirve para el psicotécnico de cualquier oposición\n\n"
+    f"👉 Descúbrelo en <a href=\"{LIBRO_WEB}/?utm_source=telegram\">psicotecnicosdesdecero.com</a>"
+)
+
+
+def toca_publicidad(hoy: dt.date, ultima: str | None) -> bool:
+    """Viernes, y al menos 13 días desde la última vez (así sale cada dos viernes)."""
+    if hoy.weekday() != 4:
+        return False
+    return not ultima or (hoy - dt.date.fromisoformat(ultima)).days >= 13
+
+
+def publicidad_libro(hoy: dt.date) -> None:
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    estado = json.loads(F_TELEGRAM.read_text("utf-8")) if F_TELEGRAM.exists() else {}
+    if not token or not chat or not toca_publicidad(hoy, estado.get("publicidad_libro")):
+        return
+    data = urllib.parse.urlencode({"chat_id": chat, "text": TEXTO_LIBRO, "parse_mode": "HTML",
+                                   "link_preview_options": json.dumps({"url": LIBRO_WEB + "/?utm_source=telegram", "prefer_large_media": True})}).encode()
+    try:
+        http(f"https://api.telegram.org/bot{token}/sendMessage", data=data, intentos=2)
+    except Exception as e:  # noqa: BLE001
+        print(f"[aviso] Telegram (publicidad del libro): {e}", file=sys.stderr)
+        return
+    estado["publicidad_libro"] = hoy.isoformat()
+    F_TELEGRAM.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Telegram: publicidad del libro enviada.")
+
+
 def telegram(nuevas: list[dict], hoy: dt.date) -> None:
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("Telegram sin configurar; se omite.")
         return
+    # El canal publica de lunes a viernes. Lo que sale el sábado o el domingo
+    # (el BOE también publica en sábado) espera al resumen del lunes, para que
+    # el último mensaje del viernes se quede arriba todo el fin de semana.
+    estado = json.loads(F_TELEGRAM.read_text("utf-8")) if F_TELEGRAM.exists() else {}
+    pendientes = estado.get("pendientes", [])
+    if hoy.weekday() >= 5:
+        ids = {c["id"] for c in pendientes}
+        pendientes += [c for c in nuevas if para_telegram(c) and c["id"] not in ids]
+        estado["pendientes"] = pendientes
+        F_TELEGRAM.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Telegram: fin de semana, {len(pendientes)} convocatoria(s) guardadas para el lunes.")
+        return
+    if pendientes:
+        ids = {c["id"] for c in nuevas}
+        nuevas = [c for c in pendientes if c["id"] not in ids] + nuevas
     mensajes = resumen_telegram(nuevas, hoy)
+    if pendientes:
+        estado.pop("pendientes", None)
+        F_TELEGRAM.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
     if not mensajes:
         print("Telegram: hoy no hay convocatorias nuevas; no se publica nada.")
         return
@@ -846,6 +903,7 @@ def main() -> int:
 
     if not primera and not releer and os.environ.get("NOTIFICAR", "1") == "1":
         telegram(nuevas, hoy)
+        publicidad_libro(hoy)
     return 0
 
 
