@@ -35,6 +35,7 @@
         <a href="/guardia-civil/#buscador">Convocatorias</a>
         <a href="/guardia-civil/#avisos">Telegram</a>
         <a href="/guardia-civil/#calendario">Calendario</a>
+        <a href="guia/">Guía</a>
         <a href="academias.html">Academias</a>
         <a href="/guardia-civil/#libro" class="menu__libro">Psicotécnicos</a>
       </nav>
@@ -61,29 +62,24 @@
         <input id="q" type="search" placeholder="Busca por municipio, provincia, cuerpo o plaza… (ej.: Tenerife, bombero, agente)" autocomplete="off">
       </div>
 
-      <div class="cierres" id="cierres" hidden>
-        <div class="cierres__cabeza"><p class="cierres__titulo">⏳ Próximos cierres de plazo</p><a class="cierres__ics" href="/guardia-civil/#calendario">📅 Añadir los plazos a mi calendario</a></div>
-        <div class="cierres__lista" id="cierres-lista"></div>
+      <div class="buscador__fila">
+        <label class="selector"><span class="oculto">Cuerpo</span>
+          <select id="f-cuerpo"><option value="">Todos los cuerpos</option></select>
+        </label>
+        <label class="selector"><span class="oculto">Comunidad autónoma</span>
+          <select id="f-ccaa"><option value="">Toda España</option></select>
+        </label>
+        <button type="button" class="boton buscador__boton" id="buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Buscar
+        </button>
       </div>
 
       <div class="filtros" id="filtros">
-        <div class="estados" role="tablist" aria-label="Estado del plazo" id="f-estado">
-          <button type="button" role="tab" class="estado" data-estado="" aria-selected="true"><span class="estado__punto estado__punto--todas"></span>Todas <b class="estado__n"></b></button>
-          <button type="button" role="tab" class="estado" data-estado="abierta" aria-selected="false"><span class="estado__punto estado__punto--abierta"></span>Plazo abierto <b class="estado__n"></b></button>
-          <button type="button" role="tab" class="estado" data-estado="pronto" aria-selected="false"><span class="estado__punto estado__punto--pronto"></span>Cierran pronto <b class="estado__n"></b></button>
-          <button type="button" role="tab" class="estado" data-estado="cerrada" aria-selected="false"><span class="estado__punto estado__punto--cerrada"></span>Vencidas <b class="estado__n"></b></button>
-          <button type="button" role="tab" class="estado" data-estado="sinplazo" aria-selected="false"><span class="estado__punto estado__punto--sinplazo"></span>Trámites <b class="estado__n"></b></button>
-        </div>
-
-        <div class="filtros__bloque">
-          <p class="filtros__titulo">Elige cuerpo <span class="filtros__ayuda">Puedes marcar varios</span></p>
-          <div class="chips chips--scroll" id="f-cat" role="group" aria-label="Cuerpo"></div>
-        </div>
-
         <div class="filtros__barra">
           <button type="button" class="boton-filtros" id="toggle-mas" aria-expanded="false" aria-controls="mas-filtros">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            Más filtros <span class="boton-filtros__n" id="n-mas" hidden></span>
+            <span id="toggle-mas-texto">Mostrar filtros</span> <span class="boton-filtros__n" id="n-mas" hidden></span>
           </button>
           <label class="orden">
             <span>Ordenar</span>
@@ -94,34 +90,40 @@
           </label>
         </div>
 
-        <div class="mas-filtros" id="mas-filtros" hidden>
-          <label class="filtro">
-            <span>Comunidad autónoma</span>
-            <select id="f-ccaa"><option value="">Toda España</option></select>
-          </label>
-          <label class="filtro">
-            <span>Tipo de publicación</span>
-            <select id="f-tipo">
-              <option value="">Todas</option>
-              <option value="convocatoria">Convocatorias</option>
-              <option value="oep">Ofertas de empleo público</option>
-              <option value="listas">Listas de admitidos</option>
-              <option value="fechas">Fechas, tribunal y exámenes</option>
-              <option value="resultados">Resultados y nombramientos</option>
-              <option value="correccion">Correcciones</option>
-              <option value="otros">Otras</option>
-            </select>
-          </label>
-          <fieldset class="filtro">
-            <legend>Publicado</legend>
-            <div class="segmentos" id="f-fecha" role="radiogroup">
-              <button type="button" role="radio" data-dias="" aria-checked="true">Siempre</button>
-              <button type="button" role="radio" data-dias="7" aria-checked="false">7 días</button>
-              <button type="button" role="radio" data-dias="30" aria-checked="false">30 días</button>
-              <button type="button" role="radio" data-dias="90" aria-checked="false">3 meses</button>
+        <div class="panel-filtros" id="mas-filtros" hidden>
+          <fieldset class="panel-filtros__grupo">
+            <legend>Plazo de solicitud</legend>
+            <div class="opciones" id="f-estado" role="radiogroup" aria-label="Plazo de solicitud">
+              <button type="button" role="radio" class="opcion" data-estado="" aria-checked="true">Todas <b class="opcion__n"></b></button>
+              <button type="button" role="radio" class="opcion" data-estado="abierta" aria-checked="false">Plazo abierto <b class="opcion__n"></b></button>
+              <button type="button" role="radio" class="opcion" data-estado="pronto" aria-checked="false">Cierran pronto <b class="opcion__n"></b></button>
+              <button type="button" role="radio" class="opcion" data-estado="cerrada" aria-checked="false">Vencidas <b class="opcion__n"></b></button>
             </div>
           </fieldset>
+          <fieldset class="panel-filtros__grupo">
+            <legend>Fecha de publicación</legend>
+            <div class="opciones" id="f-fecha" role="radiogroup" aria-label="Fecha de publicación">
+              <button type="button" role="radio" class="opcion" data-dias="" aria-checked="true">Cualquiera</button>
+              <button type="button" role="radio" class="opcion" data-dias="7" aria-checked="false">Últimos 7 días</button>
+              <button type="button" role="radio" class="opcion" data-dias="30" aria-checked="false">Últimos 30 días</button>
+              <button type="button" role="radio" class="opcion" data-dias="90" aria-checked="false">Últimos 3 meses</button>
+            </div>
+          </fieldset>
+          <fieldset class="panel-filtros__grupo" id="grupo-turno" hidden>
+            <legend>Turno de acceso</legend>
+            <div class="opciones" id="f-turno" role="radiogroup" aria-label="Turno de acceso">
+              <button type="button" role="radio" class="opcion" data-turno="" aria-checked="true">Todos</button>
+              <button type="button" role="radio" class="opcion" data-turno="libre" aria-checked="false">Turno libre</button>
+              <button type="button" role="radio" class="opcion" data-turno="promocion" aria-checked="false">Promoción interna</button>
+            </div>
+          </fieldset>
+          <p class="panel-filtros__pie"><button type="button" class="enlace" id="limpiar-filtros">Quitar todos los filtros</button></p>
         </div>
+      </div>
+
+      <div class="cierres" id="cierres" hidden>
+        <div class="cierres__cabeza"><p class="cierres__titulo">⏳ Próximos cierres de plazo</p><a class="cierres__ics" href="/guardia-civil/#calendario">📅 Añadir los plazos a mi calendario</a></div>
+        <div class="cierres__lista" id="cierres-lista"></div>
       </div>
 
       <div class="resultados__cabecera" id="cabecera-res">
