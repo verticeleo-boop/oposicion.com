@@ -44,7 +44,7 @@
   <main>
     <section class="portada">
       <div class="envoltorio">
-        <p class="portada__antetitulo">Policía · Guardia Civil · Bomberos · Fuerzas Armadas · Justicia</p>
+        <p class="portada__antetitulo">Seguridad, emergencias y justicia · 11 cuerpos · Estado y 17 comunidades</p>
         <h1>Las convocatorias de tu oposición,<br>en cuanto salen en el boletín.</h1>
         <p class="portada__sub">Revisamos periódicamente los boletines oficiales y te dejamos solo lo que importa: qué plazas salen, dónde están las bases y hasta cuándo puedes presentar la solicitud.</p>
         <div class="cifras" aria-live="polite">
@@ -82,6 +82,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <span id="toggle-mas-texto">Mostrar filtros</span> <span class="boton-filtros__n" id="n-mas" hidden></span>
           </button>
+          <a class="filtros__explorar" href="#cuerpos">Por cuerpo o comunidad ↓</a>
           <label class="orden">
             <span>Ordenar</span>
             <select id="f-orden">
@@ -141,21 +142,22 @@
     </section>
 
     <section class="envoltorio cuerpos" id="cuerpos">
-      <h2>Oposiciones por cuerpo</h2>
-      <p class="cuerpos__intro">Requisitos, fases del proceso y todas las convocatorias de cada cuerpo en una sola página.</p>
+      <h2 class="cuerpos__titulo">Oposiciones por cuerpo</h2>
       <div class="cuerpos__rejilla">
-        <a class="cuerpo" href="/policia-local/" data-cuerpo="policia-local"><span class="cuerpo__icono">🚓</span><span class="cuerpo__nombre">Policía Local</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/policia-nacional/" data-cuerpo="policia-nacional"><span class="cuerpo__icono">🛡️</span><span class="cuerpo__nombre">Policía Nacional</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/guardia-civil/" data-cuerpo="guardia-civil"><span class="cuerpo__icono">🟢</span><span class="cuerpo__nombre">Guardia Civil</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/policia-autonomica/" data-cuerpo="policia-autonomica"><span class="cuerpo__icono">🚔</span><span class="cuerpo__nombre">Policía autonómica</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/bomberos/" data-cuerpo="bomberos"><span class="cuerpo__icono">🚒</span><span class="cuerpo__nombre">Bomberos</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/fuerzas-armadas/" data-cuerpo="fuerzas-armadas"><span class="cuerpo__icono">🎖️</span><span class="cuerpo__nombre">Fuerzas Armadas</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/prisiones/" data-cuerpo="prisiones"><span class="cuerpo__icono">🔐</span><span class="cuerpo__nombre">Prisiones</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/vigilancia-aduanera/" data-cuerpo="vigilancia-aduanera"><span class="cuerpo__icono">⚓</span><span class="cuerpo__nombre">Vigilancia Aduanera</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/forestales/" data-cuerpo="forestales"><span class="cuerpo__icono">🌲</span><span class="cuerpo__nombre">Agentes forestales</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/emergencias/" data-cuerpo="emergencias"><span class="cuerpo__icono">🚨</span><span class="cuerpo__nombre">Emergencias y movilidad</span><span class="cuerpo__n"></span></a>
-        <a class="cuerpo" href="/justicia/" data-cuerpo="justicia"><span class="cuerpo__icono">⚖️</span><span class="cuerpo__nombre">Justicia</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/policia-local/" data-cuerpo="policia-local"><span class="cuerpo__icono" aria-hidden="true">🚓</span><span class="cuerpo__nombre">Oposiciones Policía Local</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/policia-nacional/" data-cuerpo="policia-nacional"><span class="cuerpo__icono" aria-hidden="true">🛡️</span><span class="cuerpo__nombre">Oposiciones Policía Nacional</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/guardia-civil/" data-cuerpo="guardia-civil"><span class="cuerpo__icono" aria-hidden="true">🟢</span><span class="cuerpo__nombre">Oposiciones Guardia Civil</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/policia-autonomica/" data-cuerpo="policia-autonomica"><span class="cuerpo__icono" aria-hidden="true">🚔</span><span class="cuerpo__nombre">Oposiciones Policía autonómica</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/bomberos/" data-cuerpo="bomberos"><span class="cuerpo__icono" aria-hidden="true">🚒</span><span class="cuerpo__nombre">Oposiciones Bomberos</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/fuerzas-armadas/" data-cuerpo="fuerzas-armadas"><span class="cuerpo__icono" aria-hidden="true">🎖️</span><span class="cuerpo__nombre">Oposiciones Fuerzas Armadas</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/prisiones/" data-cuerpo="prisiones"><span class="cuerpo__icono" aria-hidden="true">🔐</span><span class="cuerpo__nombre">Oposiciones Prisiones</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/vigilancia-aduanera/" data-cuerpo="vigilancia-aduanera"><span class="cuerpo__icono" aria-hidden="true">⚓</span><span class="cuerpo__nombre">Oposiciones Vigilancia Aduanera</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/forestales/" data-cuerpo="forestales"><span class="cuerpo__icono" aria-hidden="true">🌲</span><span class="cuerpo__nombre">Oposiciones Agentes forestales</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/emergencias/" data-cuerpo="emergencias"><span class="cuerpo__icono" aria-hidden="true">🚨</span><span class="cuerpo__nombre">Oposiciones Emergencias y movilidad</span><span class="cuerpo__n"></span></a>
+        <a class="cuerpo" href="/justicia/" data-cuerpo="justicia"><span class="cuerpo__icono" aria-hidden="true">⚖️</span><span class="cuerpo__nombre">Oposiciones Justicia</span><span class="cuerpo__n"></span></a>
       </div>
+      <h2 class="cuerpos__titulo">Oposiciones por comunidad autónoma</h2>
+      <div class="regiones" id="regiones"></div>
     </section>
 
     <section class="libro" id="libro">

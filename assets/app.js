@@ -407,13 +407,37 @@
     document.querySelectorAll(".cuerpo[data-cuerpo]").forEach((a) => {
       const k = a.dataset.cuerpo;
       const n = abiertasL.filter((c) => c.categorias.includes(k)).length;
-      a.querySelector(".cuerpo__n").textContent = n ? `${n} con plazo abierto` : "Ver convocatorias";
+      const x = a.querySelector(".cuerpo__n");
+      x.textContent = n || ""; x.title = n ? `${n} con plazo abierto` : "";
     });
+    pintarRegiones(abiertasL);
     if (meta.actualizado) {
       const d = new Date(meta.actualizado);
       poner("#actualizado", `Última revisión de los boletines: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Revisamos los boletines periódicamente.`);
     } else {
       poner("#actualizado", "Preparando la primera carga de datos…");
+    }
+  }
+  function pintarRegiones(abiertasL) {
+    const cont = $("#regiones");
+    if (!cont) return;
+    cont.innerHTML = "";
+    for (const r of CCAA) {
+      const n = abiertasL.filter((c) => c.ccaa === r && c.ambito !== "Estatal").length;
+      const a = document.createElement("a");
+      a.className = "region" + (n ? "" : " region--vacia");
+      a.href = "#" + new URLSearchParams({ ccaa: r }).toString();
+      a.innerHTML = `<span></span><b></b>`;
+      a.firstChild.textContent = `Oposiciones en ${r}`;
+      a.lastChild.textContent = n;
+      a.title = `${n} con plazo abierto`;
+      a.addEventListener("click", (e) => {
+        if (!$("#resultados")) return;  // páginas sin buscador: sigue el enlace
+        e.preventDefault();
+        el.ccaa.value = r; filtro.id = "";
+        aplicar(); irAResultados();
+      });
+      cont.appendChild(a);
     }
   }
   function irAResultados() {
