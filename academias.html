@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://xn--oposicin-13a.com/academias.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css">
 </head><body>
-<header class="cabecera"><div class="envoltorio cabecera__fila"><a class="marca" href="./"><img class="marca__icono" src="assets/favicon.svg" alt="" width="34" height="34"><span class="marca__texto">oposición<span>.com</span></span></a><nav class="menu"><a href="./#buscador">Buscador</a><a href="academias.html">Academias</a></nav></div></header>
+<header class="cabecera"><div class="envoltorio cabecera__fila"><a class="marca" href="./"><img class="marca__icono" src="assets/favicon.svg" alt="" width="34" height="34"><span class="marca__texto">oposición<span>.com</span></span></a><nav class="menu"><a href="./#buscador">Convocatorias</a><a href="guia/">Guía</a><a href="academias.html">Academias</a></nav></div></header>
 <main class="pagina pagina--ancha">
 <nav class="migas migas--oscuro" aria-label="Estás en"><a href="./">Inicio</a> › <span>Academias</span></nav>
 <h1>Academias recomendadas</h1>
@@ -28,8 +28,53 @@
   </article>
 </div>
 
-<p class="info-cuerpo__nota">¿Tienes una academia y quieres aparecer aquí? Escríbenos por el canal de Telegram <a href="https://t.me/oposicioncom">@oposicioncom</a>.</p>
+<section class="tarjeta contacto-academia" id="contacto" aria-labelledby="contacto-titulo">
+  <h2 id="contacto-titulo">¿Tienes una academia y quieres aparecer aquí?</h2>
+  <p class="contacto-academia__intro">Déjanos tus datos y te escribimos. Solo los usamos para responderte.</p>
+  <form id="form-academia" class="formulario" novalidate>
+    <div class="formulario__rejilla">
+      <label class="campo"><span>Nombre de la academia *</span><input name="academia" required maxlength="150" autocomplete="organization"></label>
+      <label class="campo"><span>Persona de contacto</span><input name="persona" maxlength="120" autocomplete="name"></label>
+      <label class="campo"><span>Correo electrónico *</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label class="campo"><span>Teléfono</span><input name="telefono" type="tel" maxlength="40" autocomplete="tel"></label>
+      <label class="campo"><span>Web</span><input name="web" type="url" maxlength="200" placeholder="https://" autocomplete="url"></label>
+      <label class="campo"><span>Zona o modalidad</span><input name="zona" maxlength="150" placeholder="Ej.: online, Tenerife, Madrid…"></label>
+    </div>
+    <label class="campo"><span>Oposiciones que preparáis</span><input name="cuerpos" maxlength="300" placeholder="Ej.: Policía Local, Guardia Civil, Bomberos…"></label>
+    <label class="campo"><span>Mensaje</span><textarea name="mensaje" rows="4" maxlength="3000"></textarea></label>
+    <label class="campo campo--trampa" aria-hidden="true">No rellenes este campo <input name="hp" tabindex="-1" autocomplete="off"></label>
+    <label class="casilla"><input type="checkbox" name="consentimiento" required> <span>Acepto que oposición.com use estos datos para responder a esta solicitud (<a href="privacidad.html">privacidad</a>).</span></label>
+    <p class="formulario__acciones"><button class="boton" type="submit">Enviar solicitud</button></p>
+    <p class="formulario__estado" id="form-estado" role="status" aria-live="polite"></p>
+  </form>
+</section>
 </main>
 <footer class="pie"><div class="envoltorio pie__fila"><p><strong>oposición.com</strong> · Servicio informativo automático. No es una publicación oficial.</p><p><a href="privacidad.html">Privacidad y aviso legal</a></p></div></footer>
 <script src="assets/medir.js" defer></script>
+<script>
+(() => {
+  const f = document.getElementById("form-academia"), estado = document.getElementById("form-estado");
+  const inicio = Date.now();
+  const URL = "https://mzmoxmghedaejybsylcy.supabase.co/functions/v1/academia-contacto";
+  const KEY = "sb_publishable_ocWt34XzDC2vkUI0StcIzA_GZNbkkpL";
+  const decir = (t, tipo) => { estado.textContent = t; estado.dataset.tipo = tipo || ""; };
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!d.academia || d.academia.trim().length < 2) return decir("Escribe el nombre de la academia.", "error");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return decir("Revisa el correo electrónico.", "error");
+    if (!f.consentimiento.checked) return decir("Marca la casilla de privacidad para poder responderte.", "error");
+    const b = f.querySelector("button[type=submit]"); b.disabled = true; decir("Enviando…");
+    try {
+      const r = await fetch(URL, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY },
+        body: JSON.stringify({ ...d, consentimiento: true, t: Date.now() - inicio }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { f.reset(); f.hidden = true; decir("¡Gracias! Hemos recibido tu solicitud y te responderemos en unos días.", "ok"); f.after(estado); }
+      else if (r.status === 429) decir("Has enviado varias solicitudes seguidas. Prueba de nuevo dentro de un rato.", "error");
+      else decir("No se ha podido enviar. Revisa los datos e inténtalo de nuevo.", "error");
+    } catch { decir("No se ha podido enviar por un problema de conexión. Inténtalo de nuevo.", "error"); }
+    b.disabled = false;
+  });
+})();
+</script>
 </body></html>

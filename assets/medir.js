@@ -62,4 +62,10 @@
       setTimeout(function () { if (a.getAttribute("aria-pressed") === "true") enviar("filtro_cuerpo", a.dataset.cat); }, 0);
     }
   }, true);
+
+  // Filtro por cuerpo (desplegable del buscador)
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t && t.id === "f-cuerpo" && t.value && t.value !== "__varios") enviar("filtro_cuerpo", t.value);
+  }, true);
 })();

@@ -56,7 +56,7 @@ UA = "oposicion.com-bot/1.0 (+https://xn--oposicin-13a.com)"
 CONSERVAR_DIAS = 400
 # Súbelo cuando se añada un cuerpo nuevo: fuerza a releer los últimos 75 días
 # del BOE (sin avisar por Telegram de lo antiguo).
-VERSION_CLASIFICACION = 2
+VERSION_CLASIFICACION = 3
 LIBRO_URL = "https://www.amazon.es/dp/B0HT6R97CM"
 
 # --------------------------------------------------------------------------
@@ -495,10 +495,26 @@ TIPOS_ETQ = {"convocatoria": "Convocatoria", "oep": "Oferta de empleo", "listas"
              "resultados": "Resultados", "fechas": "Fechas y tribunal", "correccion": "Corrección", "otros": "Otros"}
 
 
+# Lo que se publica en la web y en el feed: convocatorias nuevas de turno libre o
+# promoción interna. Misma regla que assets/app.js (esPublicable) y scripts/paginas.py.
+NO_PUBLICABLE = re.compile(
+    r"modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|"
+    r"correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
+    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica"
+)
+
+
+def para_web(c: dict) -> bool:
+    if c.get("tipo") != "convocatoria" or NO_PUBLICABLE.search(norm(c.get("titulo", "") + " " + c.get("resumen", ""))):
+        return False
+    turno = c.get("turno") or {}
+    return not turno or bool({"libre", "promocion"} & set(turno))
+
+
 def guardar_feed(convs: list[dict]) -> None:
     ahora = format_datetime(dt.datetime.now(dt.timezone.utc))
     items = []
-    for c in [c for c in convs if c["tipo"] in ("convocatoria", "oep")][:60]:
+    for c in [c for c in convs if para_web(c)][:60]:
         cats = ", ".join(ETIQUETAS.get(x, x) for x in c["categorias"])
         desc = f"{cats}. {c['resumen']}".strip()
         if c.get("plazo"):

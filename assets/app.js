@@ -20,18 +20,24 @@
     convocatoria: "Convocatoria", oep: "Oferta de empleo", listas: "Listas de admitidos",
     fechas: "Fechas y tribunal", resultados: "Resultados", correccion: "Corrección", otros: "Otra publicación"
   };
+  const TURNOS = { libre: "Turno libre", promocion: "Promoción interna" };
+  // Solo convocatorias nuevas de turno libre o promoción interna: fuera listas, tribunales,
+  // resultados, correcciones, modificaciones, ofertas de empleo y provisión de puestos o movilidad.
+  // La misma regla está en scripts/paginas.py (publicable): si cambias una, cambia la otra.
+  const NO_PUBLICABLE = /modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica/;
   const CCAA = ["Andalucía", "Aragón", "Canarias", "Cantabria", "Castilla y León", "Castilla-La Mancha", "Cataluña",
     "Ceuta", "Comunidad de Madrid", "Comunidad Foral de Navarra", "Comunitat Valenciana", "Extremadura", "Galicia",
     "Illes Balears", "La Rioja", "Melilla", "País Vasco", "Principado de Asturias", "Región de Murcia"];
 
   const $ = (s, el = document) => el.querySelector(s);
   const el = {
-    q: $("#q"), cat: $("#f-cat"), estados: $("#f-estado"), tipo: $("#f-tipo"), ccaa: $("#f-ccaa"),
-    fecha: $("#f-fecha"), orden: $("#f-orden"),
-    toggleMas: $("#toggle-mas"), masFiltros: $("#mas-filtros"), nMas: $("#n-mas"), activos: $("#activos"),
+    q: $("#q"), cuerpo: $("#f-cuerpo"), estados: $("#f-estado"), ccaa: $("#f-ccaa"),
+    fecha: $("#f-fecha"), turno: $("#f-turno"), grupoTurno: $("#grupo-turno"), orden: $("#f-orden"), buscar: $("#buscar"),
+    toggleMas: $("#toggle-mas"), toggleTexto: $("#toggle-mas-texto"), masFiltros: $("#mas-filtros"), nMas: $("#n-mas"),
+    limpiarFiltros: $("#limpiar-filtros"), activos: $("#activos"),
     lista: $("#resultados"), mas: $("#mas"), contador: $("#contador"), tpl: $("#tpl-ficha")
   };
-  const filtro = { id: "", estado: "", dias: "" };
+  const filtro = { id: "", estado: "", dias: "", turno: "" };
 
   let datos = [];
   let filtradas = [];
@@ -157,9 +163,9 @@
     el.q.value = p.get("q") || "";
     filtro.estado = p.get("estado") || "";
     filtro.id = p.get("id") || "";
-    el.tipo.value = p.get("tipo") || "";
     el.ccaa.value = p.get("ccaa") || "";
     filtro.dias = p.get("dias") || "";
+    filtro.turno = p.get("turno") || "";
     el.orden.value = p.get("orden") || "recientes";
     catsActivas.clear();
     (p.get("cuerpo") || "").split(",").filter(Boolean).forEach((c) => catsActivas.add(c));
@@ -171,31 +177,24 @@
     if (el.q.value.trim()) p.set("q", el.q.value.trim());
     if (catsActivas.size) p.set("cuerpo", [...catsActivas].join(","));
     if (filtro.estado) p.set("estado", filtro.estado);
-    if (el.tipo.value) p.set("tipo", el.tipo.value);
     if (el.ccaa.value) p.set("ccaa", el.ccaa.value);
     if (filtro.dias) p.set("dias", filtro.dias);
+    if (filtro.turno) p.set("turno", filtro.turno);
     if (el.orden.value !== "recientes") p.set("orden", el.orden.value);
     const h = p.toString();
     history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
   }
 
   // ---------- filtros ----------
-  function pintarChips(contenedor, activas, alCambiar) {
-    contenedor.innerHTML = "";
-    for (const [clave, c] of Object.entries(CATEGORIAS)) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.dataset.cat = clave;
-      b.setAttribute("aria-pressed", activas.has(clave) ? "true" : "false");
-      b.innerHTML = `<span class="chip__icono" aria-hidden="true">${c.icono}</span><span class="chip__nombre">${c.nombre}</span><span class="chip__n"></span><span class="chip__check" aria-hidden="true"></span>`;
-      b.addEventListener("click", () => {
-        activas.has(clave) ? activas.delete(clave) : activas.add(clave);
-        b.setAttribute("aria-pressed", activas.has(clave) ? "true" : "false");
-        alCambiar && alCambiar();
-      });
-      contenedor.appendChild(b);
-    }
+  function pintarCuerpos() {
+    for (const [clave, c] of Object.entries(CATEGORIAS)) el.cuerpo.add(new Option(c.nombre, clave));
+  }
+  function sincronizarCuerpo() {
+    // El desplegable elige un cuerpo; un enlace antiguo con varios se respeta y se muestra como «Varios».
+    const viejo = el.cuerpo.querySelector('option[value="__varios"]');
+    if (viejo) viejo.remove();
+    if (catsActivas.size > 1) { el.cuerpo.add(new Option("Varios cuerpos", "__varios")); el.cuerpo.value = "__varios"; }
+    else el.cuerpo.value = catsActivas.size ? [...catsActivas][0] : "";
   }
 
   const pasaEstado = (e, v) => {
@@ -215,7 +214,7 @@
     if (filtro.id) return datos.filter((c) => c.id === filtro.id);
     return datos.filter((c) => {
       if (excepto !== "cat" && catsActivas.size && !c.categorias.some((x) => catsActivas.has(x))) return false;
-      if (el.tipo.value && c.tipo !== el.tipo.value) return false;
+      if (filtro.turno && !(c.turno && filtro.turno in c.turno)) return false;
       if (el.ccaa.value && c.ccaa !== el.ccaa.value && c.ambito !== "Estatal") return false;
       if (lim && fechaLocal(c.fecha) < lim) return false;
       if (excepto !== "estado" && !pasaEstado(c._estado, filtro.estado)) return false;
@@ -224,26 +223,26 @@
   }
 
   function pintarControles() {
-    // Pestañas de estado con contador
+    // Plazo, con cuántas quedarían al elegir cada opción
     const base = filtrar("estado");
-    el.estados.querySelectorAll(".estado").forEach((b) => {
+    el.estados.querySelectorAll(".opcion").forEach((b) => {
       const v = b.dataset.estado;
-      b.setAttribute("aria-selected", v === filtro.estado ? "true" : "false");
-      b.querySelector(".estado__n").textContent = base.filter((c) => pasaEstado(c._estado, v)).length;
+      b.setAttribute("aria-checked", v === filtro.estado ? "true" : "false");
+      b.querySelector(".opcion__n").textContent = base.filter((c) => pasaEstado(c._estado, v)).length;
     });
-    // Chips de cuerpo con contador y apagados si no hay nada
-    const baseCat = filtrar("cat");
+    // Desplegable de cuerpo con el número de convocatorias de cada uno
     const cuenta = {};
-    for (const c of baseCat) for (const k of c.categorias) cuenta[k] = (cuenta[k] || 0) + 1;
-    el.cat.querySelectorAll(".chip").forEach((b) => {
-      const n = cuenta[b.dataset.cat] || 0;
-      b.querySelector(".chip__n").textContent = n;
-      b.setAttribute("aria-pressed", catsActivas.has(b.dataset.cat) ? "true" : "false");
-      b.classList.toggle("chip--vacio", !n && !catsActivas.has(b.dataset.cat));
+    for (const c of filtrar("cat")) for (const k of c.categorias) cuenta[k] = (cuenta[k] || 0) + 1;
+    [...el.cuerpo.options].forEach((o) => {
+      if (!CATEGORIAS[o.value]) return;
+      const n = cuenta[o.value] || 0;
+      o.textContent = `${CATEGORIAS[o.value].nombre} (${n})`;
     });
-    el.fecha.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", b.dataset.dias === filtro.dias ? "true" : "false"));
-    // Insignia de «Más filtros»
-    const nMas = [el.ccaa.value, el.tipo.value, filtro.dias].filter(Boolean).length;
+    sincronizarCuerpo();
+    el.fecha.querySelectorAll(".opcion").forEach((b) => b.setAttribute("aria-checked", b.dataset.dias === filtro.dias ? "true" : "false"));
+    el.turno.querySelectorAll(".opcion").forEach((b) => b.setAttribute("aria-checked", b.dataset.turno === filtro.turno ? "true" : "false"));
+    // Número de filtros activos del panel
+    const nMas = [filtro.estado, filtro.dias, filtro.turno].filter(Boolean).length;
     el.nMas.hidden = !nMas; el.nMas.textContent = nMas;
     pintarActivos();
   }
@@ -253,12 +252,12 @@
     const add = (texto, quitar) => pills.push({ texto, quitar });
     if (filtro.id) add("Convocatoria enlazada", () => { filtro.id = ""; });
     if (el.q.value.trim()) add(`«${el.q.value.trim()}»`, () => { el.q.value = ""; });
-    const etqEstado = { abierta: "Plazo abierto", pronto: "Cierran pronto", cerrada: "Vencidas", sinplazo: "Trámites" };
+    const etqEstado = { abierta: "Plazo abierto", pronto: "Cierran pronto", cerrada: "Vencidas", sinplazo: "Sin plazo" };
     if (filtro.estado) add(etqEstado[filtro.estado], () => { filtro.estado = ""; });
     for (const k of catsActivas) add(`${CATEGORIAS[k].icono} ${CATEGORIAS[k].nombre}`, () => catsActivas.delete(k));
     if (el.ccaa.value) add(el.ccaa.value, () => { el.ccaa.value = ""; });
-    if (el.tipo.value) add(TIPOS[el.tipo.value], () => { el.tipo.value = ""; });
     if (filtro.dias) add(`Últimos ${filtro.dias} días`, () => { filtro.dias = ""; });
+    if (filtro.turno) add(TURNOS[filtro.turno], () => { filtro.turno = ""; });
     el.activos.innerHTML = "";
     for (const p of pills) {
       const b = document.createElement("button");
@@ -277,8 +276,8 @@
   }
 
   function limpiar() {
-    el.q.value = ""; el.tipo.value = ""; el.ccaa.value = ""; el.orden.value = "recientes";
-    filtro.estado = ""; filtro.dias = ""; filtro.id = ""; catsActivas.clear();
+    el.q.value = ""; el.ccaa.value = ""; el.orden.value = "recientes";
+    filtro.estado = ""; filtro.dias = ""; filtro.turno = ""; filtro.id = ""; catsActivas.clear();
     aplicar();
   }
 
@@ -312,10 +311,13 @@
       s.textContent = `${CATEGORIAS[k]?.icono || ""} ${CATEGORIAS[k]?.nombre || k}`;
       etq.appendChild(s);
     }
-    const t = document.createElement("span");
-    t.className = `etq etq--tipo etq--${c.tipo}`;
-    t.textContent = TIPOS[c.tipo] || c.tipo;
-    etq.appendChild(t);
+    for (const k of Object.keys(c.turno || {})) {
+      if (!TURNOS[k]) continue;
+      const t = document.createElement("span");
+      t.className = `etq etq--tipo etq--turno-${k}`;
+      t.textContent = TURNOS[k];
+      etq.appendChild(t);
+    }
     if (e.texto) {
       const s = document.createElement("span");
       s.className = `etq etq--estado etq--${e.pronto ? "pronto" : e.clave}`;
@@ -414,22 +416,34 @@
       poner("#actualizado", "Preparando la primera carga de datos…");
     }
   }
+  function irAResultados() {
+    const c = $("#cabecera-res");
+    if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   function proxima() {
     const d = new Date();
     for (let i = 1; i <= 7; i++) { const x = new Date(d.getTime() + i * 86400000); if (x.getDay() === 1 || x.getDay() === 4) return x.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); }
     return "";
   }
 
+  function esPublicable(c) {
+    if (c.tipo !== "convocatoria") return false;
+    if (NO_PUBLICABLE.test(norm(`${c.titulo || ""} ${c.resumen || ""}`))) return false;
+    const t = Object.keys(c.turno || {});
+    if (t.length && !t.some((k) => k === "libre" || k === "promocion")) return false;
+    return true;
+  }
+
   // ---------- arranque ----------
   async function iniciar() {
     CCAA.forEach((c) => el.ccaa.add(new Option(c, c)));
+    pintarCuerpos();
     leerHash();
-    pintarChips(el.cat, catsActivas, aplicar);
     let meta = {};
     try {
       const r = await fetch("data/convocatorias.json", { cache: "no-cache" });
       meta = await r.json();
-      datos = (meta.convocatorias || []).map((c) => ({
+      datos = (meta.convocatorias || []).filter(esPublicable).map((c) => ({
         ...c,
         _estado: estadoDe(c),
         _texto: norm([c.organismo, c.titulo, c.resumen, c.provincia, c.ccaa, c.bases, c.epigrafe,
@@ -442,20 +456,28 @@
     pintarCierres();
     aplicar();
 
+    el.grupoTurno.hidden = !datos.some((c) => c.turno && (c.turno.libre !== undefined || c.turno.promocion !== undefined));
+
     let t;
     el.q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(aplicar, 160); });
-    [el.tipo, el.ccaa, el.orden].forEach((x) => x.addEventListener("change", aplicar));
-    el.estados.addEventListener("click", (e) => { const b = e.target.closest(".estado"); if (!b) return; filtro.estado = b.dataset.estado; aplicar(); });
-    el.estados.addEventListener("keydown", (e) => {
-      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
-      const tabs = [...el.estados.querySelectorAll(".estado")]; const i = tabs.indexOf(document.activeElement);
-      const sig = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; sig.focus(); sig.click();
+    el.q.addEventListener("keydown", (e) => { if (e.key === "Enter") irAResultados(); });
+    el.cuerpo.addEventListener("change", () => {
+      if (el.cuerpo.value === "__varios") return;
+      catsActivas.clear(); if (el.cuerpo.value) catsActivas.add(el.cuerpo.value); aplicar();
     });
-    el.fecha.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filtro.dias = b.dataset.dias; aplicar(); });
-    el.toggleMas.addEventListener("click", () => {
-      const abrir = el.masFiltros.hidden; el.masFiltros.hidden = !abrir; el.toggleMas.setAttribute("aria-expanded", abrir);
-    });
-    if (el.ccaa.value || el.tipo.value || filtro.dias) { el.masFiltros.hidden = false; el.toggleMas.setAttribute("aria-expanded", "true"); }
+    [el.ccaa, el.orden].forEach((x) => x.addEventListener("change", aplicar));
+    el.buscar.addEventListener("click", () => { aplicar(); irAResultados(); });
+    const radios = (cont, alElegir) => cont.addEventListener("click", (e) => { const b = e.target.closest(".opcion"); if (!b) return; alElegir(b); aplicar(); });
+    radios(el.estados, (b) => { filtro.estado = b.dataset.estado; });
+    radios(el.fecha, (b) => { filtro.dias = b.dataset.dias; });
+    radios(el.turno, (b) => { filtro.turno = b.dataset.turno; });
+    const abrirPanel = (abrir) => {
+      el.masFiltros.hidden = !abrir; el.toggleMas.setAttribute("aria-expanded", abrir);
+      el.toggleTexto.textContent = abrir ? "Ocultar filtros" : "Mostrar filtros";
+    };
+    el.toggleMas.addEventListener("click", () => abrirPanel(el.masFiltros.hidden));
+    el.limpiarFiltros.addEventListener("click", limpiar);
+    if (filtro.estado || filtro.dias || filtro.turno) abrirPanel(true);
     el.mas.addEventListener("click", pintarMas);
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); el.q.focus(); }

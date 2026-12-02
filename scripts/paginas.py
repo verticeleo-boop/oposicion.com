@@ -260,6 +260,52 @@ def pagina_listado(base: str, convs: list[dict], d: dt.date) -> str:
     return cuerpo_html
 
 
+def miles(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def _pct(n: int, total: int) -> str:
+    return (f"{(100 * n / total):.1f}".replace(".", ",") + " %") if total else "–"
+
+
+def _ranking(pares: list[tuple[str, int]], total: int, unidad: str) -> str:
+    if not pares:
+        return "<p>Todavía no hay datos suficientes.</p>"
+    filas = "".join(
+        f'<li><span class="ranking__nombre">{ESC(n)}</span>'
+        f'<span class="ranking__barra"><i style="width:{max(4, round(100 * k / pares[0][1]))}%"></i></span>'
+        f'<span class="ranking__n">{miles(k)} {unidad} · {_pct(k, total)}</span></li>'
+        for n, k in pares)
+    return f'<ol class="ranking">{filas}</ol>'
+
+
+def pagina_guia(convs: list[dict], d: dt.date) -> str:
+    anio = d.year
+    del_anio = [c for c in convs if c["fecha"][:4] == str(anio)]
+    total = len(del_anio)
+    total_plazas = sum(plazas(c) for c in del_anio)
+    abiertas_hoy = sum(1 for c in convs if abierta(c, d))
+    por_cuerpo, plazas_cuerpo, por_org, por_ccaa = Counter(), Counter(), Counter(), Counter()
+    for c in del_anio:
+        for k in c["categorias"]:
+            nombre = CUERPOS.get(k, {}).get("nombre", k)
+            por_cuerpo[nombre] += 1
+            plazas_cuerpo[nombre] += plazas(c)
+        por_org[c["organismo"]] += 1
+        por_ccaa["Ámbito estatal" if c.get("ambito") == "Estatal" or not c.get("ccaa") else c["ccaa"]] += 1
+    top_plazas = [(n, k) for n, k in plazas_cuerpo.most_common(5) if k]
+    plantilla = (Path(__file__).with_name("guia.html")).read_text("utf-8")
+    valores = {
+        "ANIO": str(anio), "SITIO": SITIO, "HOY_ISO": d.isoformat(), "HOY": fmt(d.isoformat()),
+        "TOTAL": miles(total), "PLAZAS": miles(total_plazas), "ABIERTAS": miles(abiertas_hoy),
+        "R_CUERPO": _ranking(por_cuerpo.most_common(5), total, "conv."),
+        "R_PLAZAS": _ranking(top_plazas, total_plazas, "plazas"),
+        "R_ORG": _ranking(por_org.most_common(5), total, "conv."),
+        "R_CCAA": _ranking(por_ccaa.most_common(5), total, "conv."),
+    }
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: valores[m.group(1)], plantilla)
+
+
 def ics(convs: list[dict], d: dt.date) -> str:
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oposicion.com//plazos//ES", "CALSCALE:GREGORIAN",
@@ -294,10 +340,39 @@ def ics(convs: list[dict], d: dt.date) -> str:
     return "\r\n".join(out) + "\r\n"
 
 
+# Solo se publican convocatorias nuevas de turno libre o promoción interna. Los
+# trámites de procesos ya convocados (listas, tribunales, fechas, resultados,
+# correcciones, modificaciones, ampliaciones de plazo…), las ofertas de empleo
+# público y la provisión de puestos o movilidad se quedan fuera de la web.
+# La misma regla está en assets/app.js (esPublicable): si cambias una, cambia la otra.
+NO_PUBLICABLE = re.compile(
+    r"modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|"
+    r"correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
+    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica"
+)
+
+
+def _norm(s: str) -> str:
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFD", (s or "").lower()) if unicodedata.category(ch) != "Mn")
+
+
+def publicable(c: dict) -> bool:
+    if c.get("tipo") != "convocatoria":
+        return False
+    if NO_PUBLICABLE.search(_norm(c.get("titulo", "") + " " + c.get("resumen", ""))):
+        return False
+    turno = c.get("turno") or {}
+    if turno and not ({"libre", "promocion"} & set(turno)):
+        return False  # solo movilidad
+    return True
+
+
 def main() -> None:
     d = hoy()
     base = (RAIZ / "index.html").read_text("utf-8")
     convs = json.loads((RAIZ / "data" / "convocatorias.json").read_text("utf-8")).get("convocatorias", [])
+    convs = [c for c in convs if publicable(c)]
     generadas = []
     for slug, info in CUERPOS.items():
         carpeta = RAIZ / slug
@@ -308,6 +383,9 @@ def main() -> None:
     (RAIZ / "convocatorias-abiertas").mkdir(exist_ok=True)
     (RAIZ / "convocatorias-abiertas" / "index.html").write_text(pagina_listado(base, convs, d), "utf-8")
     generadas.append("convocatorias-abiertas")
+    (RAIZ / "guia").mkdir(exist_ok=True)
+    (RAIZ / "guia" / "index.html").write_text(pagina_guia(convs, d), "utf-8")
+    generadas.append("guia")
     urls = [f"{SITIO}/", f"{SITIO}/acerca.html", f"{SITIO}/academias.html"] + [f"{SITIO}/{s}/" for s in generadas]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod><changefreq>weekly</changefreq></url>" for u in urls]
