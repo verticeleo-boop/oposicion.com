@@ -7,14 +7,13 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:BOE-A-2026-27175@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Cierre (estimado): Ayuntamiento de Almería · Policía Local
-DESCRIPTION:1 de Inspector/a de Policia Local (promoción interna) · 2 de
-  Subinspector/a de Policia Local (promoción interna). Plazo estimado: co
- nfirma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-
- 27175
+DESCRIPTION:1 de Inspector/a de Policia Local · 2 de Subinspector/a d
+ e Policia Local. Plazo estimado: confirma en las bases. https://www.boe.e
+ s/diario_boe/txt.php?id=BOE-A-2026-27175
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27175
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -25,7 +24,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-27167@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Cierre (estimado): Ayuntamiento de Los Realejos · Policía Local
@@ -41,7 +40,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-27162@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Cierre (estimado): Ayuntamiento de Ribeira · Emergencias y movili
@@ -59,13 +58,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-27086@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Cierre (estimado): Ayuntamiento de Alfarb · Policía Local
-DESCRIPTION:1 de Auxiliar de policia local (turno libre) · 1 de Auxiliar 
- de policia local (movilidad). Plazo estimado: confirma en las bases. http
- s://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27086
+DESCRIPTION:1 de Auxiliar de policia local (turno libre) · 1 de Auxil
+ iar de policia local (movilidad). Plazo estimado: confirma en las bases. 
+ https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27086
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27086
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -76,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-27083@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Cierre (estimado): Ayuntamiento de Campanario · Policía Local
@@ -92,14 +91,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-27080@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Cierre (estimado): Ayuntamiento de Albacete · Bomberos
-DESCRIPTION:55 de Bombero/a Especialista del Servicio Contra Incendios (pr
- omoción interna) · 14 de Cabo Especialista del Servicio Contra Incendio
- s (promoción interna). Plazo estimado: confirma en las bases. https://ww
- w.boe.es/diario_boe/txt.php?id=BOE-A-2026-27080
+DESCRIPTION:55 de Bombero/a Especialista del Servicio Contra Incendios 
+ · 14 de Cabo Especialista del Servicio Contra Incendios. Plazo estimad
+ o: confirma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-
+ 2026-27080
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27080
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -110,7 +109,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-27070@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Cierre (estimado): Ayuntamiento de Pozo Alcón · Policía Local
@@ -127,7 +126,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26970@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Cierre (estimado): Ayuntamiento de Las Palmas de Gran Canaria · P
@@ -145,7 +144,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26963@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Cierre (estimado): Ayuntamiento de Carreño · Policía Local
@@ -162,7 +161,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26834@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Cierre (estimado): Ayuntamiento de Llucmajor · Policía Local
@@ -179,7 +178,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26728@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Cierre (estimado): Ayuntamiento de Colmenarejo · Policía Local
@@ -196,7 +195,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26714@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Cierre (estimado): Ayuntamiento de Langreo · Policía Local
@@ -213,7 +212,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26713@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Cierre (estimado): Ayuntamiento de Langreo · Policía Local
@@ -230,7 +229,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26710@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Cierre (estimado): Ayuntamiento de Colmenar · Policía Local
@@ -246,14 +245,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26597@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Cierre (estimado): Ayuntamiento de Sant Vicent del Raspeig/San Vic
  ente del Raspeig · Policía Local
-DESCRIPTION:6 de Agente de policía local (turno libre) · 5 de Agente de 
- policía local (movilidad). Plazo estimado: confirma en las bases. https:
- //www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26597
+DESCRIPTION:6 de Agente de policía local (turno libre) · 5 de Agente
+  de policía local (movilidad). Plazo estimado: confirma en las bases. ht
+ tps://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26597
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26597
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -264,13 +263,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26522@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Cierre (estimado): Ayuntamiento de L'Eliana · Policía Local
-DESCRIPTION:7 de Agente de Policía Local (turno libre) · 3 de Agente de 
- Policía Local (movilidad). Plazo estimado: confirma en las bases. https:
- //www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26522
+DESCRIPTION:7 de Agente de Policía Local (turno libre) · 3 de Agente
+  de Policía Local (movilidad). Plazo estimado: confirma en las bases. ht
+ tps://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26522
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26522
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -281,7 +280,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26515@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Cierre (estimado): Ayuntamiento de Madrid · Policía Local
@@ -298,7 +297,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26508@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Cierre (estimado): Ministerio del Interior · Prisiones
@@ -315,7 +314,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26455@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Cierre (estimado): Ayuntamiento de Caspe · Policía Local
@@ -332,7 +331,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26454@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Cierre (estimado): Ayuntamiento de Caspe · Policía Local
@@ -349,7 +348,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26439@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Cierre (estimado): Ayuntamiento de Molina de Segura · Emergencias
@@ -367,14 +366,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26436@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Cierre (estimado): Consorcio de Extinción de Incendios y Salvamen
  to de Alicante · Bomberos
-DESCRIPTION:93 de Bombero/a (turno libre) · 47 de Bombero/a (movilidad). 
- Plazo estimado: confirma en las bases. https://www.boe.es/diario_boe/txt.
- php?id=BOE-A-2026-26436
+DESCRIPTION:93 de Bombero/a (turno libre) · 47 de Bombero/a (movilida
+ d). Plazo estimado: confirma en las bases. https://www.boe.es/diario_boe/
+ txt.php?id=BOE-A-2026-26436
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26436
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -385,13 +384,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26395@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cierre (estimado): Diputación Provincial de Cuenca · Bomberos
-DESCRIPTION:6 de Cabo de Bomberos (turno libre) · 6 de Cabo de Bomberos (
- promoción interna). Plazo estimado: confirma en las bases. https://www.b
- oe.es/diario_boe/txt.php?id=BOE-A-2026-26395
+DESCRIPTION:6 de Cabo de Bomberos (turno libre) · 6 de Cabo de Bomber
+ os (promoción interna). Plazo estimado: confirma en las bases. https://w
+ ww.boe.es/diario_boe/txt.php?id=BOE-A-2026-26395
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26395
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -402,15 +401,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26392@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cierre (estimado): Ayuntamiento de Peníscola/Peñíscola · Polic
  ía Local
-DESCRIPTION:4 de Agentes de Policía Local (turno libre) · 2 de Oficial d
- e Policía Local (promoción interna) · 3 de Agentes de Policía Local (
- movilidad). Plazo estimado: confirma en las bases. https://www.boe.es/dia
- rio_boe/txt.php?id=BOE-A-2026-26392
+DESCRIPTION:4 de Agentes de Policía Local (turno libre) · 2 de Ofici
+ al de Policía Local (promoción interna) · 3 de Agentes de Policía L
+ ocal (movilidad). Plazo estimado: confirma en las bases. https://www.boe.
+ es/diario_boe/txt.php?id=BOE-A-2026-26392
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26392
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -421,7 +420,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26297@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Cierre (estimado): Ayuntamiento de Miranda de Ebro · Policía Loc
@@ -439,7 +438,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26207@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Cierre (estimado): Ayuntamiento de Palencia · Bomberos
@@ -455,7 +454,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26136@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Cierre (estimado): Ayuntamiento de Motril · Bomberos
@@ -471,14 +470,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26135@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Cierre (estimado): Ayuntamiento de Motril · Policía Local
-DESCRIPTION:1 de Intendente/a de Policía Local (promoción interna) · 1 
- de Inspector/a de Policía Local (promoción interna) · 1 de Oficial/a d
- e Policía Local (promoción interna). Plazo estimado: confirma en las ba
- ses. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26135
+DESCRIPTION:1 de Intendente/a de Policía Local · 1 de Inspector/a de
+  Policía Local · 1 de Oficial/a de Policía Local. Plazo estimado: co
+ nfirma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-
+ 26135
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26135
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -489,7 +488,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26133@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Cierre (estimado): Ayuntamiento de Molina de Segura · Emergencias
@@ -507,13 +506,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26130@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Cierre (estimado): Ayuntamiento de Pedreguer · Policía Local
-DESCRIPTION:1 de Agente de la Policia Local (turno libre) · 1 de Agente d
- e la Policia Local (movilidad). Plazo estimado: confirma en las bases. ht
- tps://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26130
+DESCRIPTION:1 de Agente de la Policia Local (turno libre) · 1 de Agen
+ te de la Policia Local (movilidad). Plazo estimado: confirma en las bases
+ . https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26130
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26130
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -524,7 +523,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-26123@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Cierre (estimado): Ministerio del Interior · Prisiones
@@ -541,7 +540,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25956@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Cierre (estimado): Ayuntamiento de Santoña · Policía Local
@@ -558,13 +557,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25953@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Cierre (estimado): Ayuntamiento de Foios · Policía Local
-DESCRIPTION:3 de Agente de policía local (turno libre) · 2 de Agente de 
- policía local (movilidad). Plazo estimado: confirma en las bases. https:
- //www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25953
+DESCRIPTION:3 de Agente de policía local (turno libre) · 2 de Agente
+  de policía local (movilidad). Plazo estimado: confirma en las bases. ht
+ tps://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25953
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25953
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -575,7 +574,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25885@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Cierre (estimado): Ayuntamiento de Mogán · Policía Local
@@ -592,7 +591,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25881@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Cierre (estimado): Ayuntamiento de Sa Pobla · Policía Local
@@ -608,7 +607,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25876@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Cierre (estimado): Ayuntamiento de Ponferrada · Policía Local
@@ -625,7 +624,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25860@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Cierre (estimado): Ayuntamiento de El Escorial · Policía Local
@@ -641,7 +640,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25858@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Cierre (estimado): Ayuntamiento de Cuenca · Bomberos
@@ -658,15 +657,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25791@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Cierre (estimado): Ayuntamiento de Castelló de la Plana · Bomber
  os\, Emergencias y movilidad
-DESCRIPTION:40 de Agente de movilidad urbana (promoción interna) · 4 de 
- Cabo servicio prevención (promoción interna) · 2 de Cabo servicio prev
- ención (movilidad). Plazo estimado: confirma en las bases. https://www.b
- oe.es/diario_boe/txt.php?id=BOE-A-2026-25791
+DESCRIPTION:40 de Agente de movilidad urbana (promoción interna) · 4 
+ de Cabo servicio prevención (promoción interna) · 2 de Cabo servici
+ o prevención (movilidad). Plazo estimado: confirma en las bases. https:/
+ /www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25791
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25791
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -677,7 +676,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25787@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Cierre (estimado): Ayuntamiento de Puebla de Don Rodrigo · Agente
@@ -695,7 +694,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25786@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Cierre (estimado): Ayuntamiento de Gironella · Policía Local
@@ -711,7 +710,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25781@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Cierre (estimado): Ayuntamiento de Cangas · Policía Local
@@ -728,7 +727,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25775@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Cierre (estimado): Ayuntamiento de Sant Feliu de Llobregat · Poli
@@ -746,7 +745,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25684@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Cierre (estimado): Ayuntamiento de Puerto Real · Policía Local
@@ -763,7 +762,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25680@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Cierre (estimado): Ayuntamiento de Masquefa · Policía Local
@@ -779,14 +778,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25595@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Cierre (estimado): Ayuntamiento de Jerez de la Frontera · Policí
  a Local
-DESCRIPTION:43 de Policía Local (turno libre) · 9 de Policía Local (mov
- ilidad). Plazo estimado: confirma en las bases. https://www.boe.es/diario
- _boe/txt.php?id=BOE-A-2026-25595
+DESCRIPTION:43 de Policía Local (turno libre) · 9 de Policía Local 
+ (movilidad). Plazo estimado: confirma en las bases. https://www.boe.es/di
+ ario_boe/txt.php?id=BOE-A-2026-25595
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25595
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -797,7 +796,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25527@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Cierre (estimado): Ayuntamiento de Tarragona · Policía Local
@@ -814,7 +813,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25523@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Cierre (estimado): Ayuntamiento de Don Benito · Policía Local
@@ -831,7 +830,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25430@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Cierre (estimado): Ayuntamiento de Bilbao · Bomberos
@@ -847,7 +846,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25429@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Cierre (estimado): Ayuntamiento de Bedmar y Garcíez · Policía L
@@ -864,14 +863,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25416@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Cierre (estimado): Ayuntamiento de Cartagena · Policía Local
-DESCRIPTION:5 de Inspector/a de Policía Local (promoción interna) · 10 
- de Subinspector/a de Policía Local (promoción interna). Plazo estimado:
-  confirma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-20
- 26-25416
+DESCRIPTION:5 de Inspector/a de Policía Local · 10 de Subinspector/a
+  de Policía Local. Plazo estimado: confirma en las bases. https://www.bo
+ e.es/diario_boe/txt.php?id=BOE-A-2026-25416
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25416
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -882,7 +880,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25325@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Cierre (estimado): Ayuntamiento de Sant Esteve Sesrovires · Polic
@@ -900,7 +898,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25323@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Cierre (estimado): Diputación Foral de Bizkaia · Bomberos
@@ -917,7 +915,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25268@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cierre (estimado): Ayuntamiento de Vic · Emergencias y movilidad
@@ -934,7 +932,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25265@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cierre (estimado): Ayuntamiento de Palencia · Policía Local
@@ -951,7 +949,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25264@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Cierre (estimado): Ayuntamiento de Haro · Policía Local
@@ -968,7 +966,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25255@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cierre (estimado): Ayuntamiento de Oñati · Policía Local
@@ -985,7 +983,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25143@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Cierre (estimado): Ayuntamiento de San Vicente de Alcántara · Po
@@ -1003,7 +1001,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25057@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Colmenar Viejo · Policía Loca
@@ -1021,7 +1019,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-25051@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Puertollano · Policía Local
@@ -1038,7 +1036,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24971@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Manises · Policía Local
@@ -1055,7 +1053,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24968@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Rafelguaraf · Policía Local
@@ -1071,7 +1069,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24966@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Almería · Bomberos
@@ -1087,7 +1085,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24961@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Estepona · Policía Local
@@ -1104,7 +1102,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24960@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Cierre (estimado): Ayuntamiento de Torelló · Policía Local
@@ -1121,14 +1119,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24878@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Cierre (estimado): Ayuntamiento de Palencia · Policía Local\, Bo
  mberos
-DESCRIPTION:2 de Subinspector/a de la Policía Local (promoción interna) 
- · 1 de Oficial Técnico/a (promoción interna). Plazo estimado: confirma
-  en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24878
+DESCRIPTION:2 de Subinspector/a de la Policía Local · 1 de Oficial T
+ écnico/a. Plazo estimado: confirma en las bases. https://www.boe.es/diar
+ io_boe/txt.php?id=BOE-A-2026-24878
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24878
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1139,7 +1137,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24868@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Cierre (estimado): Ayuntamiento de Roses · Policía Local
@@ -1156,7 +1154,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24856@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Cierre (estimado): Ayuntamiento de Petrer · Policía Local
@@ -1173,7 +1171,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24762@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Cierre (estimado): Ayuntamiento de Ciudad Rodrigo · Policía Loca
@@ -1190,7 +1188,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24753@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Cierre (estimado): Ayuntamiento de Puertollano · Policía Local
@@ -1207,7 +1205,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24746@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Diputación Provincial de Granada · Bomberos
@@ -1223,7 +1221,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24669@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Diputación Provincial de Cáceres · Bomberos
@@ -1240,14 +1238,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24660@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Ayuntamiento de La Oliva · Bomberos
-DESCRIPTION:5 de Bombero/a Conductor/a (turno libre) · 5 de Cabo de Bombe
- ro/a (promoción interna) · 1 de Sargento/a del Servicio de Extinción d
- e Incendios y Salvamento (promoción interna). Plazo estimado: confirma e
- n las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24660
+DESCRIPTION:5 de Bombero/a Conductor/a (turno libre) · 5 de Cabo de B
+ ombero/a (promoción interna) · 1 de Sargento/a del Servicio de Extinc
+ ión de Incendios y Salvamento (promoción interna). Plazo estimado: conf
+ irma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24
+ 660
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24660
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1258,7 +1257,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24650@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Ayuntamiento de Estepona · Policía Local
@@ -1275,7 +1274,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24641@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cierre (estimado): Ayuntamiento de Almería · Bomberos
@@ -1292,7 +1291,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24549@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Cierre (estimado): Ayuntamiento de Puigcerdà · Policía Local
@@ -1309,7 +1308,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24356@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Cierre (estimado): Ayuntamiento de Artés · Policía Local
@@ -1326,7 +1325,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24355@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Cierre (estimado): Ayuntamiento de Jumilla · Policía Local
@@ -1343,7 +1342,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24342@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Cierre (estimado): Ayuntamiento de Altafulla · Policía Local
@@ -1359,7 +1358,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24237@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Cierre (estimado): Ayuntamiento de San Clemente · Policía Local
@@ -1376,14 +1375,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24236@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Cierre (estimado): Ayuntamiento de Daganzo de Arriba · Policía L
  ocal
-DESCRIPTION:1 de Subinspector/a de Policía (promoción interna) · 1 de O
- ficial/a de Policía (promoción interna). Plazo estimado: confirma en la
- s bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24236
+DESCRIPTION:1 de Subinspector/a de Policía · 1 de Oficial/a de Polic
+ ía. Plazo estimado: confirma en las bases. https://www.boe.es/diario_boe
+ /txt.php?id=BOE-A-2026-24236
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24236
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1394,7 +1393,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24150@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Cierre (estimado): Ayuntamiento de La Puebla de Montalbán · Poli
@@ -1412,7 +1411,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24082@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Cierre (estimado): Ayuntamiento de El Catllar · Policía Local
@@ -1428,14 +1427,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24079@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Cierre (estimado): Ayuntamiento de Castelló de la Plana · Polic
  ía Local\, Bomberos
-DESCRIPTION:2 de Oficial de policía local (promoción interna) · 2 de Sa
- rgento servicio prevención (promoción interna). Plazo estimado: confirm
- a en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24079
+DESCRIPTION:2 de Oficial de policía local · 2 de Sargento servicio p
+ revención. Plazo estimado: confirma en las bases. https://www.boe.es/dia
+ rio_boe/txt.php?id=BOE-A-2026-24079
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24079
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1446,7 +1445,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24072@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Totana · Policía Local
@@ -1463,7 +1462,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-24068@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Cierre (estimado): Ayuntamiento de Alfarràs · Policía Local
@@ -1480,18 +1479,19 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23855@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Alacant/Alicante · Policía Lo
  cal\, Bomberos
-DESCRIPTION:2 de Inspector/a de la Policía Local (turno libre) · 3 de Of
- icial/a de la Policía Local (promoción interna) · 2 de Suboficial/a de
- l Servicio de Prevención (promoción interna) · 1 de Inspector/a de la 
- Policía Local (movilidad) · 1 de Inspector/a de la Policía Local (movi
- lidad) · 2 de Oficial/a de la Policía Local (movilidad) · 1 de Oficial
- /a de la Policía Local (movilidad). Plazo estimado: confirma en las base
- s. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23855
+DESCRIPTION:2 de Inspector/a de la Policía Local (turno libre) · 3 de
+  Oficial/a de la Policía Local (promoción interna) · 2 de Suboficia
+ l/a del Servicio de Prevención (promoción interna) · 1 de Inspector/
+ a de la Policía Local (movilidad) · 1 de Inspector/a de la Policía L
+ ocal (movilidad) · 2 de Oficial/a de la Policía Local (movilidad) · 
+ 1 de Oficial/a de la Policía Local (movilidad). Plazo estimado: confir
+ ma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2385
+ 5
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23855
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1502,7 +1502,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23853@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Moralzarzal · Policía Local
@@ -1518,7 +1518,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23807@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Diputación Provincial de Cuenca · Bomberos
@@ -1534,7 +1534,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23804@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Antequera · Policía Local
@@ -1551,7 +1551,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23798@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Huelva · Policía Local
@@ -1568,13 +1568,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23797@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Huelva · Policía Local
-DESCRIPTION:14 de Policía Local (turno libre) · 3 de Policía Local (mov
- ilidad). Plazo estimado: confirma en las bases. https://www.boe.es/diario
- _boe/txt.php?id=BOE-A-2026-23797
+DESCRIPTION:14 de Policía Local (turno libre) · 3 de Policía Local 
+ (movilidad). Plazo estimado: confirma en las bases. https://www.boe.es/di
+ ario_boe/txt.php?id=BOE-A-2026-23797
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23797
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1585,14 +1585,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23796@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Cierre (estimado): Ayuntamiento de Huelva · Policía Local
-DESCRIPTION:2 de Subinspector/a de la Policía Local (promoción interna) 
- · 2 de Oficial de la Policía Local (promoción interna). Plazo estimado
- : confirma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2
- 026-23796
+DESCRIPTION:2 de Subinspector/a de la Policía Local · 2 de Oficial d
+ e la Policía Local. Plazo estimado: confirma en las bases. https://www.b
+ oe.es/diario_boe/txt.php?id=BOE-A-2026-23796
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23796
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1603,7 +1602,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23708@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Cierre (estimado): Ayuntamiento de Nueva Carteya · Policía Local
@@ -1619,7 +1618,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23699@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Cierre (estimado): Ayuntamiento de Donostia/San Sebastián · Poli
@@ -1637,7 +1636,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23646@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Ferreries · Policía Local
@@ -1653,7 +1652,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23640@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Yecla · Policía Local
@@ -1670,7 +1669,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23638@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Lloret de Mar · Policía Local
@@ -1687,7 +1686,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23635@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Soneja · Policía Local
@@ -1704,7 +1703,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23625@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Cierre (estimado): Ayuntamiento de Ses Salines · Policía Local
@@ -1720,7 +1719,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23571@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de Benalup-Casas Viejas · Policí
@@ -1738,7 +1737,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23566@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de Manresa · Policía Local
@@ -1755,7 +1754,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23556@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Cierre (estimado): Ayuntamiento de L'Espluga de Francolí · Polic
@@ -1772,7 +1771,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23466@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Ribes de Freser · Policía Loc
@@ -1789,7 +1788,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23460@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Ayuntamiento de Valladolid · Policía Local
@@ -1805,7 +1804,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23443@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de A Coruña · Emergencias y movi
@@ -1823,7 +1822,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23437@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Soneja · Policía Local
@@ -1839,7 +1838,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23436@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de Melilla · Bomberos
@@ -1856,13 +1855,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23429@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de València · Policía Local
-DESCRIPTION:70 de Agente de la Policía Local (turno libre) · 30 de Agent
- e de la Policía Local (movilidad). Plazo estimado: confirma en las bases
- . https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23429
+DESCRIPTION:70 de Agente de la Policía Local (turno libre) · 30 de A
+ gente de la Policía Local (movilidad). Plazo estimado: confirma en las b
+ ases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23429
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23429
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1873,16 +1872,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23428@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cierre (estimado): Ayuntamiento de València · Bomberos
-DESCRIPTION:25 de Cabo de Bombero/a (promoción interna) · 3 de Oficial/a
-  de Bombero/a (promoción interna) · 2 de Oficial/a de Bombero/a (turno 
- libre) · 1 de Inspector/a de Bombero/a (promoción interna) · 12 de Cab
- o de Bombero/a (movilidad) · 1 de Oficial/a de Bombero/a (movilidad). Pl
- azo estimado: confirma en las bases. https://www.boe.es/diario_boe/txt.ph
- p?id=BOE-A-2026-23428
+DESCRIPTION:25 de Cabo de Bombero/a (promoción interna) · 3 de Ofici
+ al/a de Bombero/a (promoción interna) · 2 de Oficial/a de Bombero/a (
+ turno libre) · 1 de Inspector/a de Bombero/a (promoción interna) · 1
+ 2 de Cabo de Bombero/a (movilidad) · 1 de Oficial/a de Bombero/a (mo
+ vilidad). Plazo estimado: confirma en las bases. https://www.boe.es/diari
+ o_boe/txt.php?id=BOE-A-2026-23428
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23428
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1893,7 +1892,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23214@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Cierre (estimado): Ayuntamiento de San Andrés del Rabanedo · Pol
@@ -1911,7 +1910,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-23210@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Cierre (estimado): Ayuntamiento de Don Benito · Agentes forestale
@@ -1928,7 +1927,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22943@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Ayuntamiento de Benalmádena · Bomberos
@@ -1946,7 +1945,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22941@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Consorcio Provincial contra Incendios e Salvame
@@ -1963,14 +1962,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22935@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Cierre (estimado): Consorcio de Extinción de Incendios y Salvamen
  to del Levante Almeriense · Bomberos
-DESCRIPTION:1 de Inspector/a (promoción interna) · 3 de Subinspector/a (
- promoción interna). Plazo estimado: confirma en las bases. https://www.b
- oe.es/diario_boe/txt.php?id=BOE-A-2026-22935
+DESCRIPTION:1 de Inspector/a · 3 de Subinspector/a. Plazo estimado: c
+ onfirma en las bases. https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026
+ -22935
 URL:https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22935
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1981,7 +1980,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22832@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Ayuntamiento de Valls · Policía Local
@@ -1998,7 +1997,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22830@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Ayuntamiento de Palos de la Frontera · Policí
@@ -2015,7 +2014,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22818@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Consorcio de Extinción de Incendios y Salvamen
@@ -2032,7 +2031,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22750@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Cierre (estimado): Ayuntamiento de Pineda de Mar · Policía Local
@@ -2049,7 +2048,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:BOE-A-2026-22662@oposicion.com
-DTSTAMP:20261226T112243Z
+DTSTAMP:20261226T113232Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Cierre (estimado): Ayuntamiento de Sarria · Policía Local
