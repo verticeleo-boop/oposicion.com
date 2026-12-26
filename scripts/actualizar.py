@@ -36,6 +36,7 @@ import xml.etree.ElementTree as ET
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr, format_datetime
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -54,9 +55,9 @@ SUPABASE_ANON = (
 )
 UA = "oposicion.com-bot/1.0 (+https://xn--oposicin-13a.com)"
 CONSERVAR_DIAS = 400
-# Súbelo cuando se añada un cuerpo nuevo: fuerza a releer los últimos 75 días
+# Súbelo cuando se añada un cuerpo nuevo: fuerza a releer los últimos 105 días
 # del BOE (sin avisar por Telegram de lo antiguo).
-VERSION_CLASIFICACION = 3
+VERSION_CLASIFICACION = 4
 LIBRO_URL = "https://www.amazon.es/dp/B0HT6R97CM"
 
 # --------------------------------------------------------------------------
@@ -78,7 +79,21 @@ NUMEROS = {
     "veintiseis": 26, "veintisiete": 27, "veintiocho": 28, "veintinueve": 29,
     "treinta": 30, "cuarenta": 40, "cincuenta": 50,
 }
-NUM_RE = r"(\d{1,3}(?:\.\d{3})+|\d{1,4}|" + "|".join(sorted(NUMEROS, key=len, reverse=True)) + r")"
+CENTENAS = {"cien": 100, "ciento": 100, "doscient": 200, "trescient": 300, "cuatrocient": 400, "quinient": 500,
+            "seiscient": 600, "setecient": 700, "ochocient": 800, "novecient": 900}
+DECENAS = {"treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60, "setenta": 70, "ochenta": 80, "noventa": 90}
+
+
+def _con_tildes(p: str) -> str:
+    """El mismo patrón vale para el texto original («Veintidós») y para el normalizado."""
+    return p.replace("tidos", "tid[oó]s").replace("titres", "titr[eé]s").replace("iseis", "is[eé]is").replace("tiun", "ti[uú]n")
+
+
+_SUELTOS = _con_tildes("|".join(sorted((k for k in NUMEROS if k not in DECENAS), key=len, reverse=True)))
+_HASTA_99 = rf"(?:(?:{'|'.join(DECENAS)})(?:\s+y\s+(?:un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve))?|{_SUELTOS})"
+_CIEN = r"(?:ciento|cien|(?:doscient|trescient|cuatrocient|quinient|seiscient|setecient|ochocient|novecient)[oa]s)"
+# Una sola captura: «2.704», «126», «noventa y tres», «ciento veintidós»
+NUM_RE = rf"(\d{{1,3}}(?:\.\d{{3}})+|\d{{1,4}}|{_CIEN}(?:\s+{_HASTA_99})?|{_HASTA_99})"
 
 
 def a_numero(t: str) -> int | None:
@@ -86,7 +101,15 @@ def a_numero(t: str) -> int | None:
     t = t.replace(".", "") if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", t) else t  # 1.050 -> 1050
     if t.isdigit():
         return int(t)
-    return NUMEROS.get(t)
+    total = 0
+    for p in t.split():
+        if p == "y":
+            continue
+        n = NUMEROS.get(p) or DECENAS.get(p) or CENTENAS.get(p) or CENTENAS.get(re.sub(r"[oa]s$", "", p))
+        if not n:
+            return None
+        total += n
+    return total or None
 
 # --------------------------------------------------------------------------
 # Clasificación
@@ -411,6 +434,27 @@ def turnos_de(texto: str) -> dict:
     return turnos
 
 
+PUESTO_RE = re.compile(r"^" + NUM_RE + r"\s+(?:plazas?|puestos?)\s+de\s+([^,.;:]{3,120})", re.I)
+
+
+def puestos_de(texto: str) -> list[dict]:
+    """Reparto de los anuncios de las entidades locales, que van a frase por puesto:
+    «Noventa y tres plazas de Bombero/a, pertenecientes a…, en turno libre.»
+    Solo los puestos de nuestros cuerpos: [{"n": 93, "puesto": …, "turno": {"libre": 93}, "cats": […]}]."""
+    out = []
+    for frase in re.split(r"(?<=[.;:])\s+|\n", texto):
+        frase = re.sub(r"\s+", " ", frase).strip()
+        m = PUESTO_RE.match(frase)
+        cats = clasificar(norm(frase)) if m else []
+        n = a_numero(m.group(1)) if m else None
+        if not cats or not n:
+            continue
+        claves = [k for k, rx in TURNO_RE if rx.search(norm(frase))]
+        turno = {claves[0]: n} if len(claves) == 1 else turnos_de(frase)
+        out.append({"n": n, "puesto": m.group(2).strip(), "turno": turno, "cats": cats})
+    return out
+
+
 def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict) -> dict | None:
     titulo = item.get("titulo", "").strip()
     blob = " ".join([titulo, epigrafe, dep, " ".join(detalle["notas"]), detalle["texto"][:3000]])
@@ -419,6 +463,14 @@ def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict)
         return None
     titulo_n = norm(titulo)
     tipo = tipo_de(titulo_n)
+    turno = turnos_de(titulo + ".\n" + detalle["texto"][:6000])
+    puestos = puestos_de(detalle["texto"][:12000]) if "administracion local" in norm(dep) else []
+    if puestos:
+        cats = [c for c, _ in CAT_RE if any(c in p["cats"] for p in puestos)]
+        turno = {}
+        for p in puestos:
+            for k, v in p["turno"].items():
+                turno[k] = (turno.get(k) or 0) + v if v else turno.get(k)
     ambito, ccaa, prov = ubicar(dep, titulo, detalle["notas"])
     bases = next((n for n in detalle["notas"] if n.lower().startswith("bases")), "")
     plazo = plazo_de(detalle["texto"], fecha) if tipo in ("convocatoria", "otros", "correccion") else None
@@ -440,7 +492,8 @@ def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict)
         "ccaa": ccaa,
         "provincia": prov,
         "plazo": plazo,
-        "turno": turnos_de(titulo + ".\n" + detalle["texto"][:6000]),
+        "turno": turno,
+        "puestos": [{k: p[k] for k in ("n", "puesto", "turno")} for p in puestos],
         "bases": bases,
         "url": item.get("url_html") or f"https://www.boe.es/diario_boe/txt.php?id={item['identificador']}",
         "pdf": pdf or "",
@@ -649,7 +702,7 @@ def para_telegram(c: dict) -> bool:
 def _plazas_y_puesto(resumen: str) -> tuple[int | None, str]:
     """«Tres plazas de Agente de la Policía Local (y 1 más)» -> (3, "Agente de la Policía Local")."""
     r = re.sub(r"\s*\(y \d+ más\)$", "", resumen or "").strip()
-    m = re.match(r"([\w.]+)\s+(?:plazas?|puestos?)\s+de\s+(.+)", r, re.I)
+    m = re.match(NUM_RE + r"\s+(?:plazas?|puestos?)\s+de\s+(.+)", r, re.I)
     if not m:
         return None, r
     puesto = m.group(2).strip().rstrip(".")
@@ -906,13 +959,27 @@ def main() -> int:
     primera = not convs
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
     releer = not primera and datos.get("version", 1) < VERSION_CLASIFICACION
-    dias = int(os.environ.get("DIAS_ATRAS") or (75 if (primera or releer) else 10))
+    dias = int(os.environ.get("DIAS_ATRAS") or (105 if releer else 75 if primera else 10))
     print(f"Revisando BOE desde hace {dias} días (primera carga: {primera}, relectura por cambio de clasificación: {releer})")
-    nuevas = recorrer(hoy - dt.timedelta(days=dias), hoy, vistos, releer)
+    if releer:  # son unos tres meses de boletines: a días sueltos en paralelo, o no cabe en el tiempo del robot
+        with ThreadPoolExecutor(4) as hilos:
+            fechas = [hoy - dt.timedelta(days=i) for i in range(dias, -1, -1)]
+            nuevas = [c for lote in hilos.map(lambda d: recorrer(d, d, vistos, True), fechas) for c in lote]
+    else:
+        nuevas = recorrer(hoy - dt.timedelta(days=dias), hoy, vistos)
 
     por_id = {c["id"]: c for c in convs}
+    if releer:
+        # Lo ya guardado no es novedad. De los boletines autonómicos solo queda el título: se vuelve a leer.
+        nuevas_reales = [c for c in nuevas if c["id"] not in por_id and c["fecha"] >= (hoy - dt.timedelta(days=10)).isoformat()]
+        for c in convs:
+            if c["boletin"] != "BOE" and PLAZAS_RE.search(c["titulo"]):
+                c["resumen"] = resumen_de(c["titulo"], [])
+                c["turno"] = {**(c.get("turno") or {}), **{k: v for k, v in turnos_de(c["titulo"]).items() if v}}
     for c in nuevas:
         por_id[c["id"]] = c
+    if releer:
+        nuevas = nuevas_reales
 
     # Boletines autonómicos: una fuente nueva no avisa por Telegram la
     # primera vez (sería una avalancha de atrasados), solo se guarda.
@@ -953,7 +1020,7 @@ def main() -> int:
     guardar_feed(convs)
     print(f"Total: {len(convs)} publicaciones guardadas, {len(nuevas)} nuevas.")
 
-    if not primera and not releer and os.environ.get("NOTIFICAR") == "luego":
+    if not primera and (releer or os.environ.get("NOTIFICAR") == "luego"):
         dejar_pendientes(nuevas)
     if not primera and not releer and os.environ.get("NOTIFICAR", "1") == "1":
         telegram(nuevas, hoy)

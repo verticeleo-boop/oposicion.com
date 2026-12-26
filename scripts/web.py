@@ -52,6 +52,8 @@ def es_local(c: dict) -> bool:
 
 def _categorias(c: dict) -> list[str]:
     cats = list(c["categorias"])
+    if c.get("puestos"):  # leídas puesto a puesto: ya son las buenas
+        return cats
     if len(cats) > 1:
         # Si el puesto deja claro el cuerpo, manda sobre lo que se cite en el resto del texto.
         del_puesto = [k for k in A.clasificar(A.norm(c.get("resumen", ""))) if k in cats]
@@ -65,6 +67,10 @@ def _categorias(c: dict) -> list[str]:
 def _plazas(c: dict) -> tuple[int, dict]:
     """Plazas a las que se puede optar (libre y promoción, sin movilidad) y su reparto."""
     resumen, turno = c.get("resumen") or "", c.get("turno") or {}
+    if c.get("puestos"):
+        conocidas = {k: v for k, v in turno.items() if k != "movilidad" and v}
+        suma = sum(conocidas.values())
+        return suma or sum(p["n"] for p in c["puestos"]), conocidas
     n = A._plazas_y_puesto(resumen)[0]
     if n is None:
         m = A.NUM_PLAZAS.search(A.norm(resumen))
@@ -84,7 +90,15 @@ def _plazas(c: dict) -> tuple[int, dict]:
     return n, (conocidas if suma == n else {})
 
 
+TURNO_TXT = {"libre": "turno libre", "promocion": "promoción interna", "movilidad": "movilidad"}
+
+
 def _resumen(c: dict, plazas: int) -> str:
+    puestos = c.get("puestos") or []
+    if len(puestos) > 1:  # «6 de Cabo de Bomberos (turno libre) · 6 de Cabo de Bomberos (promoción interna)»
+        return " · ".join(
+            f"{p['n']} de {p['puesto']}" + (f" ({TURNO_TXT[next(iter(p['turno']))]})" if len(p["turno"]) == 1 else "")
+            for p in sorted(puestos, key=lambda p: set(p["turno"]) == {"movilidad"}))
     r = re.sub(r"\s*\(exp$", "", c.get("resumen") or "").strip()
     if re.match(r"(convocatoria\b|una plaza de superior categoria)", A.norm(r)):
         r = ""
@@ -105,6 +119,8 @@ def preparar(convs: list[dict], hoy: dt.date) -> list[dict]:
     """Fichas publicables, con cuerpo, plazas, plazo y estado revisados."""
     out = []
     for c in convs:
+        if c.get("puestos") and all(set(p["turno"]) == {"movilidad"} for p in c["puestos"]):
+            continue
         if not A.para_web(c) or AJENA.search(A.norm(c.get("resumen", ""))):
             continue
         c = dict(c)

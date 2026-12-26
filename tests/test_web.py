@@ -50,4 +50,15 @@ f = B._feed("<rss><channel><item><title>Policía & Bomberos</title><link>a</link
 assert [x["enlace"] for x in f] == ["a", "b"], f
 # Los cuerpos sin plazo abierto cuentan cuándo salió la última
 assert "3.240" in P.ultima("guardia-civil", [])["texto"]
+# Números compuestos: «noventa y tres» no es «tres»
+for t, n in [("noventa y tres", 93), ("Cincuenta y cinco", 55), ("ciento veintidós", 122), ("Doscientas", 200), ("cien", 100),
+             ("Treinta y una", 31), ("veintitrés", 23), ("una", 1)]:
+    assert A.a_numero(t) == n, t
+    assert A.PLAZAS_RE.search(f"proveer: {t} plazas de Bombero/a").group(1) == t, t
+TXT = ("se han publicado las bases que han de regir la convocatoria para proveer: Cuarenta y siete plazas de Bombero/a, "
+       "pertenecientes a la clase Servicio de extinción de incendios, por el sistema de concurso, en turno de movilidad. "
+       "Noventa y tres plazas de Bombero/a, clase Servicio de extinción de incendios, por el sistema de concurso-oposición, en turno libre. "
+       "Una plaza de Técnico/a Superior de Administración, subescala Técnica, en turno de promoción interna. El plazo será de diez días hábiles.")
+p = A.puestos_de(TXT)
+assert [(x["n"], x["turno"]) for x in p] == [(47, {"movilidad": 47}), (93, {"libre": 93})], p
 print("OK web")
