@@ -34,6 +34,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Lo último de main y no el commit que lanzó la ejecución: si hubo otra en cola antes,
+          # ya habrá guardado datos y las páginas generadas chocarían al subir.
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -59,7 +63,8 @@ jobs:
             echo "Sin cambios en los datos."
           else
             git commit -m "Datos actualizados $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git pull --rebase origin main
+            # Si alguien ha subido algo entretanto, en los ficheros generados mandan los recién hechos
+            git pull --rebase -X theirs origin main
             git push
           fi
 
