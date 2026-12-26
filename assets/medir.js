@@ -46,7 +46,7 @@
     if (/amazon\.[a-z.]+\/dp\/B0HT6R97CM|psicotecnicosdesdecero\.com/.test(href) || (ficha && ficha.classList.contains("ficha--anuncio") && href === "#libro")) {
       var donde = a.closest(".ficha--anuncio") ? "anuncio-listado" : a.closest("#libro") ? "seccion-libro" : a.closest(".psico") ? "pagina-cuerpo" : a.closest(".menu") ? "menu" : "otro";
       enviar("clic_libro", donde);
-    } else if (/preparatejusticia\.com/.test(href)) {
+    } else if (/preparatejusticia\.com|academialascortes\.com/.test(href)) {
       enviar("clic_academia", a.closest(".ficha") ? "ficha" : "pagina");
     } else if (/t\.me\//.test(href)) {
       enviar("clic_telegram");
