@@ -537,6 +537,8 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 /* ===== Calendario de plazos ===== */
 .calendario { margin-top: 18px; background: linear-gradient(135deg, #fff 0%, #f2f6ff 100%); grid-template-columns: auto 1fr; }
 .calendario__icono { background: #fff; font-size: 2rem; box-shadow: var(--sombra); }
+.calendario__cuerpo { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 600; }
+.calendario__cuerpo select { font: inherit; font-weight: 500; background-color: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 9px 12px; }
 .calendario__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .boton--blanco { background: #fff; color: var(--texto); border-color: var(--linea); }
 .boton--blanco:hover { background: #f5f5f7; border-color: var(--linea); }
@@ -736,4 +738,10 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
   .resultados .ficha { padding: 18px; gap: 6px; }
   .resultados .ficha__resumen { font-size: .96rem; line-height: 1.4; margin: 2px 0; }
   .resultados .ficha__datos { margin: 2px 0; }
+}
+
+/* Calendario: en el móvil, el icono encima y el texto a todo el ancho */
+.calendario__cuerpo span { white-space: nowrap; }
+@media (max-width: 760px) {
+  .calendario { display: grid; grid-template-columns: 1fr; justify-items: center; padding: 26px 20px; }
 }

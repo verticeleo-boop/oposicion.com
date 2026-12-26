@@ -458,6 +458,18 @@
     el.contador.innerHTML = `<strong>${filtradas.length.toLocaleString("es-ES")}</strong> ${filtradas.length === 1 ? "convocatoria" : "convocatorias"}`;
   }
 
+  // ---------- calendario por cuerpo ----------
+  (() => {
+    const sel = document.getElementById("cal-cuerpo"), botones = document.getElementById("cal-botones");
+    if (!sel || !botones) return;
+    for (const [k, c] of Object.entries(CATEGORIAS)) sel.add(new Option(c.nombre, k));
+    sel.value = (window.OPOSICION_PRESET || {}).cuerpo || "";
+    sel.addEventListener("change", () => {
+      const f = `data/plazos${sel.value ? "-" + sel.value : ""}.ics`;
+      botones.querySelectorAll("a").forEach((a) => a.setAttribute("href", a.getAttribute("href").replace(/data\/plazos[\w-]*\.ics/, f)));
+    });
+  })();
+
   // ---------- cifras ----------
   function cifras(meta) {
     const poner = (sel, v) => { const x = $(sel); if (x) x.textContent = v; };

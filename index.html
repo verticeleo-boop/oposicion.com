@@ -195,8 +195,9 @@
         <div class="telegram__icono calendario__icono" aria-hidden="true">📅</div>
         <div class="telegram__texto">
           <h2>Los cierres de plazo, en tu calendario</h2>
-          <p>Suscríbete una vez y verás en tu calendario el último día de cada convocatoria abierta, con aviso tres días antes. Se actualiza solo y no nos das ningún dato: es tu propia aplicación de calendario la que lo consulta.</p>
-          <div class="calendario__botones">
+          <p>Elige tu cuerpo, suscríbete una vez y verás en tu calendario el último día de cada convocatoria abierta. En iPhone y Mac lleva un aviso tres días antes; en Google Calendar, actívalo en los ajustes de ese calendario. Se actualiza solo y no nos das ningún dato: es tu propia aplicación de calendario la que lo consulta.</p>
+          <label class="calendario__cuerpo"><span>Cierres de</span> <select id="cal-cuerpo"><option value="">Todos los cuerpos</option></select></label>
+          <div class="calendario__botones" id="cal-botones">
             <a class="boton" href="webcal://xn--oposicin-13a.com/data/plazos.ics">Apple / iPhone / Outlook</a>
             <a class="boton boton--blanco" href="https://calendar.google.com/calendar/r?cid=webcal://xn--oposicin-13a.com/data/plazos.ics" target="_blank" rel="noopener">Google Calendar</a>
             <a class="boton boton--secundario" href="data/plazos.ics" download>Descargar .ics</a>
