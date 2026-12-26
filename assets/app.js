@@ -15,7 +15,6 @@
     "vigilancia-aduanera": { nombre: "Vigilancia Aduanera", icono: "⚓" },
     "forestales": { nombre: "Agentes forestales", icono: "🌲" },
     "emergencias": { nombre: "Emergencias y movilidad", icono: "🚨" },
-    "auxiliar-administrativo": { nombre: "Auxiliar administrativo", icono: "🗂️" },
     "justicia": { nombre: "Justicia", icono: "⚖️" }
   };
   // Otras palabras con las que la gente busca cada cuerpo
@@ -25,12 +24,7 @@
     "bomberos": "bombera incendios", "fuerzas-armadas": "ejercito militar soldado tropa marineria armada",
     "prisiones": "funcionario instituciones penitenciarias ayudante carcel", "vigilancia-aduanera": "sva aduanas agente",
     "forestales": "medioambiental rural guarda", "emergencias": "112 proteccion civil socorrista",
-    "auxiliar-administrativo": "administrativa age c2 oficina",
     "justicia": "auxilio judicial tramitacion gestion procesal administrativa juzgado funcionario"
-  };
-  const ACADEMIAS = {
-    "justicia": { nombre: "Prepárate Justicia", url: "https://preparatejusticia.com/", texto: "Preparación de las oposiciones de Justicia" },
-    "auxiliar-administrativo": { nombre: "Academia Las Cortes", url: "https://academialascortes.com/", texto: "Administrativo y Auxiliar Administrativo" }
   };
   const TURNOS = { libre: "Turno libre", promocion: "Promoción interna" };
   const CCAA = ["Andalucía", "Aragón", "Canarias", "Cantabria", "Castilla y León", "Castilla-La Mancha", "Cataluña",
@@ -364,11 +358,10 @@
     n.querySelector(".ficha__boe-link").textContent = `Ver en el ${c.boletin || "BOE"}`;
 
     n.dataset.cats = c.categorias.join(",");
-    const acad = c.categorias.map((k) => ACADEMIAS[k]).find(Boolean);
-    if (acad) {
+    if (c.categorias.includes("justicia")) {
       const ac = document.createElement("a");
-      ac.className = "ficha__academia"; ac.href = acad.url; ac.target = "_blank"; ac.rel = "noopener sponsored";
-      ac.innerHTML = `<span class="ficha__academia-etq">Academia recomendada · Publicidad</span><strong>${acad.nombre}</strong><span>${acad.texto} →</span>`;
+      ac.className = "ficha__academia"; ac.href = "https://preparatejusticia.com/"; ac.target = "_blank"; ac.rel = "noopener sponsored";
+      ac.innerHTML = `<span class="ficha__academia-etq">Academia recomendada · Publicidad</span><strong>Prepárate Justicia</strong><span>Preparación de las oposiciones de Justicia →</span>`;
       n.querySelector(".ficha__acciones").before(ac);
     }
     n.querySelector(".ficha__compartir").addEventListener("click", (ev) => abrirCompartir(ev.currentTarget, c));

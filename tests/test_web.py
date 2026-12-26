@@ -61,9 +61,4 @@ TXT = ("se han publicado las bases que han de regir la convocatoria para proveer
        "Una plaza de Técnico/a Superior de Administración, subescala Técnica, en turno de promoción interna. El plazo será de diez días hábiles.")
 p = A.puestos_de(TXT)
 assert [(x["n"], x["turno"]) for x in p] == [(47, {"movilidad": 47}), (93, {"libre": 93})], p
-# Auxiliar administrativo: solo si el boletín dice que hay psicotécnico
-AUX = ("El número de plazas convocadas en el Cuerpo General Auxiliar de la Administración del Estado por el sistema de ingreso libre, "
-       "código 1146, será de 1.450 plazas. Habrá 30 preguntas de carácter psicotécnico. El plazo será de veinte días hábiles contados a partir del siguiente.")
-assert A.auxiliar_con_psicotecnico("Cuerpos", "Ministerio", AUX)["turno"] == {"libre": 1450}
-assert not A.auxiliar_con_psicotecnico("Cuerpos", "Ministerio", AUX.replace("psicotécnico", "práctico"))
 print("OK web")

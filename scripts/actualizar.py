@@ -57,7 +57,7 @@ UA = "oposicion.com-bot/1.0 (+https://xn--oposicin-13a.com)"
 CONSERVAR_DIAS = 400
 # Súbelo cuando se añada un cuerpo nuevo: fuerza a releer los últimos 105 días
 # del BOE (sin avisar por Telegram de lo antiguo).
-VERSION_CLASIFICACION = 5
+VERSION_CLASIFICACION = 4
 LIBRO_URL = "https://www.amazon.es/dp/B0HT6R97CM"
 
 # --------------------------------------------------------------------------
@@ -135,8 +135,7 @@ CAT_RE = [(c, re.compile(p)) for c, p in CATEGORIAS]
 PISTA_TITULO = re.compile(
     r"polic|bomber|guardia|incendio|seguridad|emergencia|militar|armad|ejercito|tropa|"
     r"penitenciari|aduaner|forestal|medioambiental|medio ambiente|rural|movilidad|"
-    r"proteccion civil|mossos|ertzain|vigilan|salvamento|socorr|agente|procesal|judicial|forense|toxicologia|"
-    r"auxiliar(es)? administrativ|cuerpo general auxiliar|cuerpos de la administracion general del estado"
+    r"proteccion civil|mossos|ertzain|vigilan|salvamento|socorr|agente|procesal|judicial|forense|toxicologia"
 )
 # Departamentos donde el título es genérico ("referente a la convocatoria
 # para proveer varias plazas") y hay que leer siempre el texto.
@@ -456,35 +455,10 @@ def puestos_de(texto: str) -> list[dict]:
     return out
 
 
-# Auxiliar administrativo: solo entra si el propio boletín dice que hay psicotécnico. Fuera
-# de los cuerpos uniformados es lo que decide qué se recoge (criterio de la web). Los anuncios
-# locales no lo dicen (están en las bases del BOP), así que no se recogen.
-AUX_RE = re.compile(r"auxiliar(es)? administrativ|cuerpo general auxiliar")
-AUX_PLAZAS = re.compile(r"plazas convocadas en el (Cuerpo General Auxiliar[^.]{0,60}?),? por el sistema de (ingreso libre|promoción interna)[^.]{0,30}?\sserá\sde\s" + NUM_RE, re.I)
-
-
-def auxiliar_con_psicotecnico(titulo: str, dep: str, texto: str) -> dict | None:
-    """{"resumen", "turno"} si es una convocatoria de auxiliar administrativo con psicotécnico."""
-    if "administracion local" in norm(dep) or not re.search(r"psicot[eé]cnic", texto, re.I):
-        return None
-    turno, cuerpo = {}, ""
-    for m in AUX_PLAZAS.finditer(texto):
-        cuerpo = cuerpo or m.group(1)
-        turno.setdefault("libre" if "libre" in m.group(2).lower() else "promocion", a_numero(m.group(3)))
-    if turno.get("libre"):
-        return {"resumen": f"{turno['libre']:,}".replace(",", ".") + f" plazas de {cuerpo}, con psicotécnico en el examen", "turno": turno}
-    if AUX_RE.search(norm(titulo)):
-        return {"resumen": resumen_de(texto, []), "turno": turnos_de(titulo + ".\n" + texto[:6000])}
-    return None
-
-
 def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict) -> dict | None:
     titulo = item.get("titulo", "").strip()
     blob = " ".join([titulo, epigrafe, dep, " ".join(detalle["notas"]), detalle["texto"][:3000]])
     cats = clasificar(norm(blob))
-    aux = None if cats else auxiliar_con_psicotecnico(titulo, dep, detalle["texto"])
-    if aux:
-        cats = ["auxiliar-administrativo"]
     if not cats:
         return None
     titulo_n = norm(titulo)
@@ -497,8 +471,6 @@ def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict)
         for p in puestos:
             for k, v in p["turno"].items():
                 turno[k] = (turno.get(k) or 0) + v if v else turno.get(k)
-    if aux:
-        turno = aux["turno"]
     ambito, ccaa, prov = ubicar(dep, titulo, detalle["notas"])
     bases = next((n for n in detalle["notas"] if n.lower().startswith("bases")), "")
     plazo = plazo_de(detalle["texto"], fecha) if tipo in ("convocatoria", "otros", "correccion") else None
@@ -513,7 +485,7 @@ def analizar(item: dict, dep: str, epigrafe: str, fecha: dt.date, detalle: dict)
         "departamento": dep.strip(),
         "epigrafe": epigrafe.strip(),
         "titulo": titulo,
-        "resumen": aux["resumen"] if aux else resumen_de(detalle["texto"], detalle["notas"]),
+        "resumen": resumen_de(detalle["texto"], detalle["notas"]),
         "categorias": cats,
         "tipo": tipo,
         "ambito": ambito,
@@ -588,7 +560,7 @@ ETIQUETAS = {
     "policia-local": "Policía Local", "policia-nacional": "Policía Nacional", "guardia-civil": "Guardia Civil",
     "policia-autonomica": "Policía autonómica", "bomberos": "Bomberos", "forestales": "Agentes forestales",
     "fuerzas-armadas": "Fuerzas Armadas", "prisiones": "Prisiones", "vigilancia-aduanera": "Vigilancia Aduanera",
-    "emergencias": "Emergencias y movilidad", "auxiliar-administrativo": "Auxiliar administrativo", "justicia": "Justicia"}
+    "emergencias": "Emergencias y movilidad", "justicia": "Justicia"}
 TIPOS_ETQ = {"convocatoria": "Convocatoria", "oep": "Oferta de empleo", "listas": "Listas de admitidos",
              "resultados": "Resultados", "fechas": "Fechas y tribunal", "correccion": "Corrección", "otros": "Otros"}
 
@@ -647,12 +619,12 @@ def guardar_feed(convs: list[dict]) -> None:
 ICONOS = {
     "policia-local": "🚓", "policia-nacional": "🛡️", "guardia-civil": "🟢", "policia-autonomica": "🚔",
     "bomberos": "🚒", "forestales": "🌲", "fuerzas-armadas": "🎖️", "prisiones": "🔐",
-    "vigilancia-aduanera": "⚓", "emergencias": "🚨", "auxiliar-administrativo": "🗂️", "justicia": "⚖️"}
+    "vigilancia-aduanera": "⚓", "emergencias": "🚨", "justicia": "⚖️"}
 HASHTAGS = {
     "policia-local": "#PolicíaLocal", "policia-nacional": "#PolicíaNacional", "guardia-civil": "#GuardiaCivil",
     "policia-autonomica": "#PolicíaAutonómica", "bomberos": "#Bomberos", "forestales": "#AgentesForestales",
     "fuerzas-armadas": "#FuerzasArmadas", "prisiones": "#Prisiones", "vigilancia-aduanera": "#VigilanciaAduanera",
-    "emergencias": "#Emergencias", "auxiliar-administrativo": "#AuxiliarAdministrativo", "justicia": "#Justicia"}
+    "emergencias": "#Emergencias", "justicia": "#Justicia"}
 PIE_AVISO = ("<i>🤖 Aviso automático de oposición.com, con fines informativos. Puede contener errores u omisiones: "
              "comprueba siempre plazos y requisitos en las bases y el boletín oficial. "
              "El seguimiento de cada proceso es responsabilidad del aspirante.</i>")

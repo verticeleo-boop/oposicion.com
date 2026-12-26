@@ -123,10 +123,10 @@ def preparar(convs: list[dict], hoy: dt.date) -> list[dict]:
     for c in convs:
         if c.get("puestos") and all(set(p["turno"]) == {"movilidad"} for p in c["puestos"]):
             continue
-        if not A.para_web(c) or ("auxiliar-administrativo" not in c["categorias"] and AJENA.search(A.norm(c.get("resumen", "")))):
+        if not A.para_web(c) or AJENA.search(A.norm(c.get("resumen", ""))):
             continue
         c = dict(c)
-        c["organismo"] = re.sub(r"^(Excmo|Ilmo|Excma|Ilma)\.?\s+", "", c["organismo"]).replace(" Para ", " para ")
+        c["organismo"] = re.sub(r"^(Excmo|Ilmo|Excma|Ilma)\.?\s+", "", c["organismo"])
         c["categorias"] = _categorias(c)
         c["plazas"], c["reparto"] = _plazas(c)
         c["resumen"] = _resumen(c, c["plazas"])

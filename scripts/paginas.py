@@ -95,25 +95,17 @@ CUERPOS = {
         "pruebas": ["Conocimientos", "Pruebas prácticas o físicas según la plaza", "Psicotécnicas en algunas convocatorias"],
         "psico": True,
     },
-    "auxiliar-administrativo": {
-        "nombre": "Auxiliar administrativo", "icono": "🗂️",
-        "intro": "Auxiliar administrativo con psicotécnico en el examen, como el Cuerpo General Auxiliar de la Administración del Estado. Solo recogemos las convocatorias en las que el boletín dice que hay preguntas psicotécnicas.",
-        "requisitos": ["Nacionalidad española o de otro país de la Unión Europea, en los términos de cada convocatoria.", "16 años cumplidos.", "Título de Graduado en ESO o equivalente (grupo C2)."],
-        "pruebas": ["Test de temario y preguntas psicotécnicas (en el Estado, 30 de cada en la primera parte)", "Ofimática"],
-        "psico": True,
-        "academia": "cortes",
-    },
     "justicia": {
         "nombre": "Justicia", "icono": "⚖️",
         "intro": "Cuerpos generales de la Administración de Justicia: Gestión Procesal y Administrativa, Tramitación Procesal y Administrativa y Auxilio Judicial. Las convoca el Ministerio y, en algunas comunidades, se oferta por ámbitos territoriales.",
         "requisitos": ["Nacionalidad española y 16 años cumplidos.", "Titulación: grado universitario (Gestión), Bachiller o equivalente (Tramitación), ESO o equivalente (Auxilio).", "No haber sido separado del servicio ni estar inhabilitado."],
         "pruebas": ["Examen tipo test de temario", "Supuesto práctico", "Prueba escrita (Gestión)", "Prueba de ofimática (Tramitación)"],
         "psico": False,
-        "academia": "justicia",
+        "academia": True,
     },
 }
 
-ACADEMIAS = {"justicia": '''<div class="tarjeta academia">
+ACADEMIA = '''<div class="tarjeta academia">
             <div class="academia__logo" aria-hidden="true">⚖️</div>
             <div>
               <p class="publi">Academia recomendada · Publicidad</p>
@@ -121,16 +113,7 @@ ACADEMIAS = {"justicia": '''<div class="tarjeta academia">
               <p>Academia online de Tramitación Procesal y Auxilio Judicial: clases en directo que quedan grabadas, temario, tests y supuestos prácticos semanales y tutorías.</p>
               <a class="boton boton--peq" href="https://preparatejusticia.com/" target="_blank" rel="noopener sponsored">Conocer la academia</a>
             </div>
-          </div>''',
-    "cortes": '''<div class="tarjeta academia">
-            <div class="academia__logo" aria-hidden="true">🏛️</div>
-            <div>
-              <p class="publi">Academia recomendada · Publicidad</p>
-              <h3>Academia Las Cortes</h3>
-              <p>Administrativo y Auxiliar Administrativo: clases de normativa, informática y psicotécnicos, en directo o en diferido, con tutorías semanales y test.</p>
-              <a class="boton boton--peq" href="https://academialascortes.com/" target="_blank" rel="noopener sponsored">Conocer la academia</a>
-            </div>
-          </div>'''}
+          </div>'''
 
 # Última convocatoria de los cuerpos que solo convocan una o dos veces al año. Se
 # enseña mientras no haya ninguna abierta, para que quien los busca no se encuentre
@@ -149,8 +132,6 @@ ULTIMAS = {
         "texto": "La última convocatoria de Agentes salió en el BOE el 31 de diciembre de 2025."},
     "justicia": {"fecha": "2025-12-30", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-27053",
         "texto": "La última convocatoria de Gestión, Tramitación y Auxilio salió en el BOE el 30 de diciembre de 2025, con 2.305 plazas. La anterior fue el 19 de diciembre de 2024, así que conviene estar atento en estas fechas."},
-    "auxiliar-administrativo": {"fecha": "2026-11-26", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839",
-        "texto": "La última convocatoria de Auxiliar Administrativo del Estado salió en el BOE el 26 de noviembre de 2026, con 1.450 plazas de turno libre."},
     "prisiones": {"fecha": "2026-06-18", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13226",
         "texto": "La última convocatoria de Ayudantes de Instituciones Penitenciarias salió en el BOE el 18 de junio de 2026, con 1.050 plazas."},
 }
@@ -291,7 +272,7 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
         <div class="tarjeta"><h3>Fases del proceso</h3><ol>{"".join(f"<li>{ESC(p)}</li>" for p in info["pruebas"])}</ol></div>
       </div>
       {psico}
-      {ACADEMIAS.get(info.get("academia"), "")}
+      {ACADEMIA if info.get("academia") else ""}
       <h2 id="listado">Convocatorias de {ESC(nombre)} con plazo abierto</h2>
       <p class="info-cuerpo__nota">El fin de plazo es una estimación: confírmalo en las bases.</p>
       {tabla_html(mias, d, mostrar_cuerpo=False)}
