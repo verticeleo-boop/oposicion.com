@@ -78,11 +78,12 @@ NUMEROS = {
     "veintiseis": 26, "veintisiete": 27, "veintiocho": 28, "veintinueve": 29,
     "treinta": 30, "cuarenta": 40, "cincuenta": 50,
 }
-NUM_RE = r"(\d{1,3}|" + "|".join(sorted(NUMEROS, key=len, reverse=True)) + r")"
+NUM_RE = r"(\d{1,3}(?:\.\d{3})+|\d{1,4}|" + "|".join(sorted(NUMEROS, key=len, reverse=True)) + r")"
 
 
 def a_numero(t: str) -> int | None:
     t = norm(t)
+    t = t.replace(".", "") if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", t) else t  # 1.050 -> 1050
     if t.isdigit():
         return int(t)
     return NUMEROS.get(t)
@@ -177,8 +178,21 @@ CCAA_DEP = [
 FESTIVOS = {(1, 1), (1, 6), (5, 1), (8, 15), (10, 12), (11, 1), (12, 6), (12, 8), (12, 25)}
 
 
+def viernes_santo(anio: int) -> dt.date:
+    """Dos días antes del Domingo de Pascua (algoritmo de Butcher)."""
+    a, b, c = anio % 19, anio // 100, anio % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    m = (32 + 2 * e + 2 * i - h - k) % 7
+    n = (a + 11 * h + 22 * m) // 451
+    mes, dia = divmod(h + m - 7 * n + 114, 31)
+    return dt.date(anio, mes, dia + 1) - dt.timedelta(days=2)
+
+
 def es_habil(d: dt.date) -> bool:
-    return d.weekday() < 5 and (d.month, d.day) not in FESTIVOS
+    return d.weekday() < 5 and (d.month, d.day) not in FESTIVOS and d != viernes_santo(d.year)
 
 
 def fin_de_plazo(pub: dt.date, dias: int, tipo: str) -> dt.date:
@@ -268,6 +282,9 @@ def clasificar(blob_n: str) -> list[str]:
     # "agente de policía" sin más contexto en un documento de la Policía Nacional
     if "policia-nacional" in cats and "policia-local" in cats and "policia local" not in blob_n and "policia municipal" not in blob_n:
         cats.remove("policia-local")
+    # Las convocatorias de reservistas y militares citan a la Policía Nacional en los requisitos
+    if "policia-nacional" in cats and "fuerzas-armadas" in cats and "escala basica" not in blob_n:
+        cats.remove("policia-nacional")
     return cats
 
 
@@ -601,7 +618,7 @@ TG_NO_NUEVA = re.compile(
 # Puestos de esos organismos que no son de escala operativa.
 TG_NO_OPERATIVO = re.compile(
     r"servicios generales|administrativ|conserje|ordenanza|limpieza|informatic|agente civico|telefonist|"
-    r"mantenimiento|archiv|psicolog|medico|enfermer|jurista|economista|arquitect|ingenier"
+    r"gestion economic|tesorer|mantenimiento|archiv|psicolog|medico|enfermer|jurista|economista|arquitect|ingenier"
 )
 # Entidades locales: su convocatoria solo abre plazo cuando sale el extracto en
 # el BOE (RD 896/1991, art. 6). Lo que publica antes el boletín autonómico o
@@ -632,7 +649,7 @@ def para_telegram(c: dict) -> bool:
 def _plazas_y_puesto(resumen: str) -> tuple[int | None, str]:
     """«Tres plazas de Agente de la Policía Local (y 1 más)» -> (3, "Agente de la Policía Local")."""
     r = re.sub(r"\s*\(y \d+ más\)$", "", resumen or "").strip()
-    m = re.match(r"(\w+)\s+(?:plazas?|puestos?)\s+de\s+(.+)", r, re.I)
+    m = re.match(r"([\w.]+)\s+(?:plazas?|puestos?)\s+de\s+(.+)", r, re.I)
     if not m:
         return None, r
     puesto = m.group(2).strip().rstrip(".")
@@ -763,6 +780,19 @@ def publicidad_libro(hoy: dt.date) -> None:
     estado["publicidad_libro"] = hoy.isoformat()
     F_TELEGRAM.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Telegram: publicidad del libro enviada.")
+
+
+def dejar_pendientes(nuevas: list[dict]) -> None:
+    """Guarda lo nuevo para el siguiente resumen del canal. Lo usa la ejecución que
+    salta al subir cambios: no publica, pero tampoco debe perder lo que encuentre."""
+    estado = json.loads(F_TELEGRAM.read_text("utf-8")) if F_TELEGRAM.exists() else {}
+    pendientes = estado.get("pendientes", [])
+    ids = {c["id"] for c in pendientes}
+    otras = [c for c in nuevas if para_telegram(c) and c["id"] not in ids]
+    if otras:
+        estado["pendientes"] = pendientes + otras
+        F_TELEGRAM.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Telegram: {len(otras)} convocatoria(s) nuevas quedan para el próximo resumen.")
 
 
 def telegram(nuevas: list[dict], hoy: dt.date) -> None:
@@ -923,6 +953,8 @@ def main() -> int:
     guardar_feed(convs)
     print(f"Total: {len(convs)} publicaciones guardadas, {len(nuevas)} nuevas.")
 
+    if not primera and not releer and os.environ.get("NOTIFICAR") == "luego":
+        dejar_pendientes(nuevas)
     if not primera and not releer and os.environ.get("NOTIFICAR", "1") == "1":
         telegram(nuevas, hoy)
         publicidad_libro(hoy)

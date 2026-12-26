@@ -679,3 +679,54 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 .cuerpos--arriba { padding: 8px 0 32px !important; }
 .cuerpos--arriba .cuerpos__titulo:first-child { margin-top: 0; }
 .cuerpos--arriba + .buscador { margin-top: 0 !important; }
+
+
+/* ===== Lo primero, buscar (26-12-2026) ===== */
+[hidden] { display: none !important; }
+.portada:not(.portada--cuerpo) { padding: 44px 0 72px; }
+.portada:not(.portada--cuerpo) h1 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 20ch; margin-bottom: 12px; }
+.portada:not(.portada--cuerpo) .portada__antetitulo { margin-bottom: 14px; }
+.portada:not(.portada--cuerpo) .portada__sub { margin-bottom: 18px; font-size: clamp(1rem, 1.6vw, 1.15rem); max-width: 56ch; }
+.portada__cifras { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 0; color: var(--suave); font-size: .95rem; }
+.portada__cifras strong { color: var(--texto); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.buscador__fila { grid-template-columns: 1fr 1fr 1fr auto; }
+.cuerpos--arriba { width: 100%; padding: 26px 0 10px !important; }
+.cuerpo { min-height: 58px; padding: 10px 4px; }
+.cuerpo__n { background: #ffd27a; color: #4a3200 !important; }
+.region b { background: #ffd27a; color: #4a3200; }
+.cuerpo--vacio .cuerpo__n, .region--vacia b { background: #e5e5ea; color: #56565b !important; }
+.region--vacia { color: var(--suave); }
+.actualizado, .guia__nota, .opcion__n { color: var(--suave); }
+.buscador > .actualizado { text-align: center; }
+.fallos { max-width: 80ch; margin: 10px auto 0; text-align: center; font-size: .88rem; color: #7a3e00; }
+.etq--porabrir { background: #fff3d6; color: #6b4700; }
+.boton--telegram, .boton--telegram:hover { background: #17759f; border-color: #17759f; }
+.sin-plazo { max-width: 640px; background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 20px 24px; }
+.sin-plazo p { margin: 0 0 12px; }
+.sin-plazo p:last-child { margin: 0; }
+.vacio p { max-width: 56ch; }
+.resultados__cabecera { scroll-margin-top: 60px; }
+@media (max-width: 960px) { .buscador__fila { grid-template-columns: 1fr 1fr; } .buscador__fila .selector:first-child { grid-column: 1 / -1; } .buscador__boton { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  /* El menú entero también en el móvil: antes solo se veía el botón del libro */
+  .cabecera { position: static; }
+  .cabecera__fila { flex-wrap: wrap; gap: 0 12px; padding-top: 8px; }
+  .menu { flex-wrap: nowrap; overflow-x: auto; width: 100%; margin-inline: -8px; padding-bottom: 6px; scrollbar-width: none; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a, .menu a:not(.menu__libro) { display: block; flex: none; padding: 8px 10px; }
+  .menu__libro { order: -1; }
+  .resultados__cabecera { top: 0; scroll-margin-top: 0; }
+  .portada:not(.portada--cuerpo) { padding: 24px 0 60px; }
+  .portada:not(.portada--cuerpo) .portada__antetitulo { display: none; }
+  .portada--cuerpo { padding: 28px 0 64px; }
+  .buscador__caja input { padding-block: 16px; }
+  .cuerpos__rejilla { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .regiones { grid-template-columns: 1fr 1fr; gap: 0 12px; padding: 8px 12px; font-size: .92rem; }
+  .cuerpo { gap: 8px; font-size: .92rem; }
+  .cuerpo__icono { font-size: 1.2rem; width: 24px; }
+}
+@media (max-width: 420px) { .buscador__fila { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .cabecera__fila { position: relative; min-height: 50px; }
+  .menu .menu__libro { position: absolute; right: 0; top: 6px; }
+}

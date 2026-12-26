@@ -42,7 +42,7 @@ jobs:
       - name: Recopilar convocatorias del BOE
         env:
           DIAS_ATRAS: ${{ github.event.inputs.dias_atras }}
-          NOTIFICAR: ${{ github.event_name == 'push' && '0' || github.event.inputs.notificar || '1' }}
+          NOTIFICAR: ${{ github.event_name == 'push' && 'luego' || github.event.inputs.notificar || '1' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -u scripts/actualizar.py

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Genera, a partir de index.html y data/convocatorias.json:
+  - data/web.json, las fichas revisadas que lee el buscador (ver web.py);
   - una página por cuerpo (/policia-local/, /bomberos/...) con datos clave,
     requisitos y pruebas orientativos y el buscador ya filtrado;
   - data/plazos.ics (calendario suscribible con los cierres de plazo);
@@ -15,6 +16,8 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+
+import web
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://xn--oposicin-13a.com"
@@ -32,8 +35,8 @@ CUERPOS = {
     "policia-nacional": {
         "nombre": "Policía Nacional", "icono": "🛡️",
         "intro": "La Dirección General de la Policía convoca cada año el acceso a la Escala Básica (agente). Es una convocatoria estatal única, con miles de plazas y un proceso muy estandarizado.",
-        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación de Bachiller o equivalente (grupo C1).", "Permiso de conducir de clase B.", "Revisa en la convocatoria los requisitos físicos y médicos vigentes."],
-        "pruebas": ["Conocimientos (test) y ortografía", "Pruebas físicas", "Psicotécnicas: aptitudes y personalidad", "Entrevista personal", "Reconocimiento médico"],
+        "requisitos": ["Nacionalidad española y edad mínima de 18 años.", "Titulación de Bachiller o equivalente (grupo C1).", "Permiso de conducir de clase B.", "Inglés o francés de nivel A2, acreditado (lo pidió la convocatoria de 2026).", "Revisa en la convocatoria los requisitos físicos y médicos vigentes."],
+        "pruebas": ["Conocimientos (test)", "Psicotécnicas: aptitudes y personalidad", "Pruebas físicas", "Entrevista personal", "Reconocimiento médico"],
         "psico": True,
     },
     "guardia-civil": {
@@ -67,16 +70,16 @@ CUERPOS = {
     "prisiones": {
         "nombre": "Prisiones", "icono": "🔐",
         "intro": "El Cuerpo de Ayudantes de Instituciones Penitenciarias se convoca desde el Ministerio del Interior, normalmente con una oferta anual numerosa.",
-        "requisitos": ["Nacionalidad española y edad mínima de 16 años según el EBEP (consulta las bases).", "Titulación de ESO o equivalente.", "No haber sido separado del servicio público."],
-        "pruebas": ["Cuestionario de conocimientos", "Supuestos prácticos", "Reconocimiento médico", "Revisa en las bases si incluye pruebas de personalidad"],
+        "requisitos": ["Nacionalidad española; la edad mínima la fijan las bases.", "Para Ayudantes, título de Bachiller o Técnico, o equivalente (grupo C1). Los cuerpos superiores piden titulación universitaria.", "No haber sido separado del servicio público."],
+        "pruebas": ["Cuestionario de conocimientos", "Supuestos prácticos", "Reconocimiento médico", "Periodo de prácticas"],
         "psico": False,
     },
     "vigilancia-aduanera": {
         "nombre": "Vigilancia Aduanera", "icono": "⚓",
         "intro": "La Agencia Tributaria convoca las plazas del Servicio de Vigilancia Aduanera (agentes, marítimos, investigación…).",
-        "requisitos": ["Nacionalidad española.", "Titulación según la escala.", "Requisitos específicos para la especialidad marítima."],
-        "pruebas": ["Conocimientos", "Pruebas físicas", "Idioma", "Reconocimiento médico"],
-        "psico": False,
+        "requisitos": ["Nacionalidad española.", "Para Agentes, título de Bachiller o Técnico (grupo C1). Los cuerpos Ejecutivo y Superior piden titulación universitaria.", "Permiso de conducir de clase B.", "Requisitos específicos para la especialidad marítima."],
+        "pruebas": ["Conocimientos (test)", "Pruebas físicas", "Psicotécnicas: aptitudes y personalidad", "Supuesto práctico", "Reconocimiento médico"],
+        "psico": True,
     },
     "forestales": {
         "nombre": "Agentes forestales", "icono": "🌲",
@@ -95,8 +98,8 @@ CUERPOS = {
     "justicia": {
         "nombre": "Justicia", "icono": "⚖️",
         "intro": "Cuerpos generales de la Administración de Justicia: Gestión Procesal y Administrativa, Tramitación Procesal y Administrativa y Auxilio Judicial. Las convoca el Ministerio y, en algunas comunidades, se oferta por ámbitos territoriales.",
-        "requisitos": ["Nacionalidad española y mayoría de edad.", "Titulación: grado universitario (Gestión), Bachiller o equivalente (Tramitación), ESO o equivalente (Auxilio).", "No haber sido separado del servicio ni estar inhabilitado."],
-        "pruebas": ["Examen tipo test de temario", "Supuesto práctico", "Prueba de ofimática (Tramitación)", "Concurso de méritos en el sistema de concurso-oposición"],
+        "requisitos": ["Nacionalidad española y 16 años cumplidos.", "Titulación: grado universitario (Gestión), Bachiller o equivalente (Tramitación), ESO o equivalente (Auxilio).", "No haber sido separado del servicio ni estar inhabilitado."],
+        "pruebas": ["Examen tipo test de temario", "Supuesto práctico", "Prueba escrita (Gestión)", "Prueba de ofimática (Tramitación)"],
         "psico": False,
         "academia": True,
     },
@@ -112,7 +115,44 @@ ACADEMIA = '''<div class="tarjeta academia">
             </div>
           </div>'''
 
+# Última convocatoria de los cuerpos que solo convocan una o dos veces al año. Se
+# enseña mientras no haya ninguna abierta, para que quien los busca no se encuentre
+# una página vacía. Si en los datos aparece una posterior, manda la de los datos.
+# Comprobado el 26-12-2026; actualízalo cuando salga la siguiente.
+ULTIMAS = {
+    "policia-nacional": {"fecha": "2026-07-10", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-15055",
+        "texto": "La última convocatoria de la Escala Básica salió en el BOE el 10 de julio de 2026, con 2.704 plazas. Se convoca una vez al año."},
+    "guardia-civil": {"fecha": "2026-05-08", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-9982",
+        "texto": "La última convocatoria de Cabos y Guardias salió en el BOE el 8 de mayo de 2026, con 3.240 plazas. Se convoca una vez al año; la de 2025 salió también en mayo."},
+    "policia-autonomica": {"fecha": "2026-10-29", "url": "https://www.euskadi.eus/bopv2/datos/2026/10/2604557a.pdf",
+        "texto": "Las últimas que conocemos son la de la Ertzaintza y policías locales vascas (29 de octubre de 2026, 593 plazas) y la de Mossos d'Esquadra (8 de junio de 2026, 1.587 plazas)."},
+    "fuerzas-armadas": {"fecha": "2026-01-08", "url": "https://reclutamiento.defensa.gob.es/",
+        "texto": "Tropa y marinería tuvo dos ciclos en 2026: el primero abrió en enero y el segundo, con 4.523 plazas, en junio. La convocatoria de ese año salió en el BOE el 8 de enero."},
+    "vigilancia-aduanera": {"fecha": "2025-12-31", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-27143",
+        "texto": "La última convocatoria de Agentes salió en el BOE el 31 de diciembre de 2025."},
+    "justicia": {"fecha": "2025-12-30", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-27053",
+        "texto": "La última convocatoria de Gestión, Tramitación y Auxilio salió en el BOE el 30 de diciembre de 2025, con 2.305 plazas. La anterior fue el 19 de diciembre de 2024, así que conviene estar atento en estas fechas."},
+    "prisiones": {"fecha": "2026-06-18", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13226",
+        "texto": "La última convocatoria de Ayudantes de Instituciones Penitenciarias salió en el BOE el 18 de junio de 2026, con 1.050 plazas."},
+}
+
 ESC = html.escape
+
+
+def ultima(slug: str, convs: list[dict]) -> dict | None:
+    """La última convocatoria conocida del cuerpo: la anotada o, si es posterior, la de los datos."""
+    fija = ULTIMAS.get(slug)
+    mias = [c for c in convs if slug in c["categorias"]]
+    c = max(mias, key=lambda c: c["fecha"], default=None)
+    if c and slug != "prisiones" and (not fija or c["fecha"] > fija["fecha"]) and not (slug == "fuerzas-armadas" and "eservista" in c["resumen"]):
+        return {"texto": f"La última que recogimos es la de {c['organismo']}, publicada el {fmt(c['fecha'])}.", "url": c["url"]}
+    return {"texto": fija["texto"], "url": fija["url"]} if fija else None
+
+
+def desde_txt(convs: list[dict]) -> str:
+    """«septiembre de 2026»: desde cuándo hay datos (como mucho, un año)."""
+    d = dt.date.fromisoformat(min((c["fecha"] for c in convs), default=hoy().isoformat()))
+    return f"{MESES[d.month - 1]} de {d.year}"
 
 
 def hoy() -> dt.date:
@@ -123,16 +163,12 @@ def abierta(c: dict, d: dt.date) -> bool:
     return bool(c.get("plazo")) and c["plazo"]["fin"] >= d.isoformat()
 
 
-NUM = {"un": 1, "una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8,
-       "nueve": 9, "diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15, "dieciséis": 16,
-       "diecisiete": 17, "dieciocho": 18, "diecinueve": 19, "veinte": 20, "veinticinco": 25, "treinta": 30}
-
-
 def plazas(c: dict) -> int:
-    m = re.match(r"\s*(\d{1,4}|[a-záéíóúñ]+)\s+(plazas?|puestos?)\b", (c.get("resumen") or "").lower())
-    if not m:
-        return 0
-    return int(m.group(1)) if m.group(1).isdigit() else NUM.get(m.group(1), 0)
+    return c.get("plazas") or 0
+
+
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre"]
 
 
 def fmt(iso: str) -> str:
@@ -154,7 +190,7 @@ def tabla_html(convs: list[dict], d: dt.date, mostrar_cuerpo: bool = True) -> st
             + f"<td>{ESC(lugar)}</td><td>{p or '—'}</td><td>{fmt(c['plazo']['fin'])}</td>"
             "</tr>")
     if not filas:
-        return "<p>Ahora mismo no hay convocatorias con plazo abierto en esta categoría.</p>"
+        return "<p>Ahora mismo no hay convocatorias con el plazo abierto.</p>"
     cab = "<th>Convocatoria</th>" + ("<th>Cuerpo</th>" if mostrar_cuerpo else "") + "<th>Lugar</th><th>Plazas</th><th>Fin de plazo (estimado)</th>"
     return f'<div class="tabla-envoltorio"><table class="tabla"><thead><tr>{cab}</tr></thead><tbody>{"".join(filas)}</tbody></table></div>'
 
@@ -164,14 +200,17 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
     abiertas = [c for c in mias if abierta(c, d)]
     proximo = min((c["plazo"]["fin"] for c in abiertas), default=None)
     hace_un_ano = (d - dt.timedelta(days=365)).isoformat()
-    ult12 = [c for c in mias if c["fecha"] >= hace_un_ano and c["tipo"] in ("convocatoria", "oep")]
+    ult12 = [c for c in mias if c["fecha"] >= hace_un_ano and not c.get("sustituida")]
     n_plazas = sum(plazas(c) for c in abiertas)
     ccaa = Counter(c["ccaa"] for c in ult12 if c.get("ccaa")).most_common(6)
     anio = d.year
     nombre = info["nombre"]
     titulo = f"Oposiciones {nombre} {anio}: convocatorias abiertas, plazos y requisitos | oposición.com"
-    desc = (f"Convocatorias de {nombre} publicadas en el BOE: {len(abiertas)} con plazo abierto ahora, plazos de solicitud, "
-            f"boletín de las bases, requisitos y pruebas. Se actualiza periódicamente.")
+    abiertas_txt = f"{len(abiertas)} con el plazo abierto ahora" if abiertas else "avisos en cuanto se abra el plazo"
+    desc = (f"Convocatorias de {nombre} en el BOE y los boletines autonómicos: {abiertas_txt}, plazos de solicitud, "
+            f"enlace a las bases, requisitos y pruebas. Se actualiza a diario.")
+    ult = ultima(slug, convs)
+    ult_html = f'{ESC(ult["texto"])} <a href="{ESC(ult["url"])}" target="_blank" rel="noopener">Ver la fuente oficial</a>' if ult else ""
     url = f"{SITIO}/{slug}/"
 
     s = base
@@ -193,6 +232,11 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
         (f"{n_plazas:,}".replace(",", ".") if n_plazas else "–", "plazas en periodo de solicitud"),
         (fmt(proximo) if proximo else "–", "próximo cierre"),
     ]
+    if abiertas:
+        cifras_html = f"""<div class="cifras">{"".join(f'<div class="cifra"><strong>{ESC(v)}</strong><span>{ESC(t)}</span></div>' for v, t in stats)}</div>"""
+    else:
+        cifras_html = f"""<div class="sin-plazo"><p><strong>Ahora mismo no hay ninguna con el plazo abierto.</strong> {ult_html}</p>
+          <p><a class="boton boton--telegram boton--peq" href="https://t.me/oposicioncom" target="_blank" rel="noopener">Canal de Telegram con las convocatorias nuevas</a></p></div>"""
     ccaa_html = "".join(f'<a class="ccaa-chip" href="/#ccaa={ESC(n)}&cuerpo={slug}">{ESC(n)} <b>{k}</b></a>' for n, k in ccaa)
     portada = f'''<section class="portada portada--cuerpo">
       <div class="envoltorio">
@@ -200,8 +244,8 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
         <p class="portada__antetitulo">{info["icono"]} Oposiciones {ESC(nombre)} {anio}</p>
         <h1>Convocatorias de {ESC(nombre)}</h1>
         <p class="portada__sub">{ESC(info["intro"])}</p>
-        <div class="cifras">{"".join(f'<div class="cifra"><strong>{ESC(v)}</strong><span>{ESC(t)}</span></div>' for v, t in stats)}</div>
-        <p class="actualizado">{len(ult12)} convocatorias y ofertas en los últimos 12 meses · <a href="/{slug}/#calendario" class="enlace-claro">Añadir los plazos a mi calendario</a></p>
+        {cifras_html}
+        <p class="actualizado">{f'{len(ult12)} {"convocatoria recogida" if len(ult12) == 1 else "convocatorias recogidas"} desde {desde_txt(convs)} · ' if ult12 else ""}<a href="/{slug}/#calendario" class="enlace-claro">Añadir los plazos a mi calendario</a></p>
         {f'<div class="ccaa-top"><span>Comunidades con más convocatorias:</span>{ccaa_html}</div>' if ccaa_html else ""}
       </div>
     </section>'''
@@ -215,8 +259,9 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
             <div>
               <p class="publi">Publicidad · Libro del autor de oposición.com</p>
               <h3>Esta oposición suele incluir psicotécnico</h3>
-              <p>Es una de las pruebas que más aspirantes deja fuera y se puede entrenar. «Oposiciones Psicotécnicos. De cero a nivel examen» te lleva paso a paso hasta el nivel real del examen.</p>
+              <p>Se puede entrenar. «Oposiciones Psicotécnicos. De cero a nivel examen… y más allá» te lleva paso a paso hasta el nivel del examen. Mira en las bases qué pruebas entran en tu convocatoria.</p>
               <a class="boton boton--peq" href="{LIBRO}" target="_blank" rel="noopener sponsored">Ver el libro en Amazon</a>
+              <a class="boton boton--peq boton--secundario" href="https://psicotecnicosdesdecero.com/simulacro" target="_blank" rel="noopener">Hacer un simulacro gratis</a>
             </div>
           </div>'''
     info_html = f'''<section class="envoltorio info-cuerpo" id="requisitos">
@@ -229,8 +274,9 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
       {psico}
       {ACADEMIA if info.get("academia") else ""}
       <h2 id="listado">Convocatorias de {ESC(nombre)} con plazo abierto</h2>
-      <p class="info-cuerpo__nota">Listado en texto, actualizado periódicamente. El fin de plazo es una estimación: confírmalo en las bases.</p>
+      <p class="info-cuerpo__nota">El fin de plazo es una estimación: confírmalo en las bases.</p>
       {tabla_html(mias, d, mostrar_cuerpo=False)}
+      {f'<p class="info-cuerpo__nota">{ult_html}</p>' if ult_html and (not abiertas or slug == "prisiones") else ""}
     </section>
 
     '''
@@ -281,7 +327,7 @@ def _ranking(pares: list[tuple[str, int]], total: int, unidad: str) -> str:
 
 def pagina_guia(convs: list[dict], d: dt.date) -> str:
     anio = d.year
-    del_anio = [c for c in convs if c["fecha"][:4] == str(anio)]
+    del_anio = [c for c in convs if c["fecha"][:4] == str(anio) and not c.get("sustituida")]
     total = len(del_anio)
     total_plazas = sum(plazas(c) for c in del_anio)
     abiertas_hoy = sum(1 for c in convs if abierta(c, d))
@@ -296,7 +342,7 @@ def pagina_guia(convs: list[dict], d: dt.date) -> str:
     top_plazas = [(n, k) for n, k in plazas_cuerpo.most_common(5) if k]
     plantilla = (Path(__file__).with_name("guia.html")).read_text("utf-8")
     valores = {
-        "ANIO": str(anio), "SITIO": SITIO, "HOY_ISO": d.isoformat(), "HOY": fmt(d.isoformat()),
+        "ANIO": str(anio), "DESDE": desde_txt(del_anio), "SITIO": SITIO, "HOY_ISO": d.isoformat(), "HOY": fmt(d.isoformat()),
         "TOTAL": miles(total), "PLAZAS": miles(total_plazas), "ABIERTAS": miles(abiertas_hoy),
         "R_CUERPO": _ranking(por_cuerpo.most_common(5), total, "conv."),
         "R_PLAZAS": _ranking(top_plazas, total_plazas, "plazas"),
@@ -340,36 +386,6 @@ def ics(convs: list[dict], d: dt.date) -> str:
     return "\r\n".join(out) + "\r\n"
 
 
-# Solo se publican convocatorias nuevas de turno libre o promoción interna. Los
-# trámites de procesos ya convocados (listas, tribunales, fechas, resultados,
-# correcciones, modificaciones, ampliaciones de plazo…), las ofertas de empleo
-# público y la provisión de puestos o movilidad se quedan fuera de la web.
-# La misma regla está en assets/app.js (esPublicable): si cambias una, cambia la otra.
-NO_PUBLICABLE = re.compile(
-    r"modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|"
-    r"correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
-    r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica|"
-    r"correccion|tribunal|listas? (provisional|definitiva)|admitid|excluid|aprobados|nombramiento|nombra a|calificacion|resultado|relacion (provisional|definitiva)|relacion de aspirantes|fecha (de|del) (celebracion|realizacion|examen)|toma de posesion|\bcese\b"
-)
-
-
-def _norm(s: str) -> str:
-    import unicodedata
-    return "".join(ch for ch in unicodedata.normalize("NFD", (s or "").lower()) if unicodedata.category(ch) != "Mn")
-
-
-def publicable(c: dict) -> bool:
-    if c.get("tipo") != "convocatoria":
-        return False
-    if NO_PUBLICABLE.search(_norm(c.get("titulo", "") + " " + c.get("resumen", ""))):
-        return False
-    turno = c.get("turno") or {}
-    if turno:
-        return bool({"libre", "promocion"} & set(turno))  # fuera si solo es movilidad
-    # Sin turno detectado: solo si el anuncio habla de plazas.
-    return bool(re.search(r"\bplazas?\b", _norm(c.get("titulo", "") + " " + c.get("resumen", ""))))
-
-
 def main() -> None:
     d = hoy()
     base = (RAIZ / "index.html").read_text("utf-8")
@@ -377,9 +393,21 @@ def main() -> None:
     if '<section class="envoltorio cuerpos cuerpos--arriba"' in base:
         a = base.index('<section class="envoltorio cuerpos cuerpos--arriba"')
         b = base.index("</section>", a) + len("</section>")
+        indice = base[base.index("<h2", a):b - len("</section>")].rstrip()
         base = base[:a] + base[b:].lstrip()
+        marca = '<section class="envoltorio cuerpos" id="cuerpos">'
+        base = base.replace(marca, marca + "\n      " + indice.replace("O elige tu cuerpo", "Todos los cuerpos"), 1)
     convs = json.loads((RAIZ / "data" / "convocatorias.json").read_text("utf-8")).get("convocatorias", [])
-    convs = [c for c in convs if publicable(c)]
+    convs = web.preparar(convs, d)
+    datos = json.loads((RAIZ / "data" / "convocatorias.json").read_text("utf-8"))
+    f_fuentes = RAIZ / "data" / "fuentes.json"
+    fuentes = json.loads(f_fuentes.read_text("utf-8")) if f_fuentes.exists() else {}
+    (RAIZ / "data" / "web.json").write_text(json.dumps({
+        "actualizado": datos.get("actualizado"),
+        "fallos": web.fuentes_con_fallo(fuentes, d),
+        "ultimas": {s: u for s in CUERPOS if (u := ultima(s, convs))},
+        "convocatorias": [web.para_navegador(c) for c in convs],
+    }, ensure_ascii=False, separators=(",", ":")), "utf-8")
     generadas = []
     for slug, info in CUERPOS.items():
         carpeta = RAIZ / slug
@@ -399,7 +427,7 @@ def main() -> None:
     sm.append("</urlset>")
     (RAIZ / "sitemap.xml").write_text("\n".join(sm) + "\n", "utf-8")
     (RAIZ / "data" / "paginas.txt").write_text("\n".join(generadas) + "\n", "utf-8")
-    print(f"Generadas {len(generadas)} páginas de cuerpo, plazos.ics y sitemap.xml")
+    print(f"Generadas {len(generadas)} páginas, web.json, plazos.ics y sitemap.xml")
 
 
 if __name__ == "__main__":

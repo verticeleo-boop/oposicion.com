@@ -121,13 +121,36 @@ def _local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
+def _rescatar(texto: str) -> list:
+    """Feed mal formado: lee cada anuncio por separado y descarta solo los ilegibles."""
+    raices = []
+    trozos = re.findall(r"<(item|entry)\b[^>]*>(.*?)</\1>", texto, re.S)
+    for etiqueta, dentro in trozos:
+        dentro = re.sub(r"&(?!#?\w+;)", "&amp;", dentro)
+        dentro = re.sub(r"<(/?)\w+:(\w+)", r"<\1\2", dentro)  # prefijos sin declarar
+        try:
+            raices.append(ET.fromstring(f"<{etiqueta}>{dentro}</{etiqueta}>"))
+        except ET.ParseError:
+            continue
+    if not raices:
+        raise ValueError("el feed no se puede leer")
+    if len(raices) < len(trozos):
+        print(f"[aviso] feed mal formado: {len(trozos) - len(raices)} de {len(trozos)} anuncios ilegibles")
+    return raices
+
+
 def _feed(raw: bytes) -> list[dict]:
     """Lee RSS 2.0 o Atom y devuelve [{titulo, enlace, desc, fecha_txt}]."""
     texto = raw.decode("utf-8", "replace") if b"ISO-8859-1" not in raw[:120] else raw.decode("latin-1")
     texto = re.sub(r"^<\?xml[^>]*\?>", "", texto.strip())
-    raiz = ET.fromstring(texto)
+    # Caracteres de control y «&» sueltos: no son XML válido y tumbaban el boletín entero (BOC, 12-2026)
+    texto = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", texto)
+    try:
+        raices = [ET.fromstring(texto)]
+    except ET.ParseError:
+        raices = _rescatar(texto)
     out = []
-    for el in raiz.iter():
+    for el in (e for raiz in raices for e in raiz.iter()):
         n = _local(el.tag)
         if n not in ("item", "entry"):
             continue

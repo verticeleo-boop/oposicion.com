@@ -16,15 +16,16 @@
     "emergencias": { nombre: "Emergencias y movilidad", icono: "🚨" },
     "justicia": { nombre: "Justicia", icono: "⚖️" }
   };
-  const TIPOS = {
-    convocatoria: "Convocatoria", oep: "Oferta de empleo", listas: "Listas de admitidos",
-    fechas: "Fechas y tribunal", resultados: "Resultados", correccion: "Corrección", otros: "Otra publicación"
+  // Otras palabras con las que la gente busca cada cuerpo
+  const ALIAS = {
+    "policia-local": "municipal guardia urbana", "policia-nacional": "cnp cuerpo escala basica ejecutiva",
+    "guardia-civil": "cabos guardias benemerita", "policia-autonomica": "mossos esquadra mosso ertzaintza ertzaina foral canaria",
+    "bomberos": "bombera incendios", "fuerzas-armadas": "ejercito militar soldado tropa marineria armada",
+    "prisiones": "funcionario instituciones penitenciarias ayudante carcel", "vigilancia-aduanera": "sva aduanas agente",
+    "forestales": "medioambiental rural guarda", "emergencias": "112 proteccion civil socorrista",
+    "justicia": "auxilio judicial tramitacion gestion procesal administrativa juzgado funcionario"
   };
   const TURNOS = { libre: "Turno libre", promocion: "Promoción interna" };
-  // Solo convocatorias nuevas de turno libre o promoción interna: fuera listas, tribunales,
-  // resultados, correcciones, modificaciones, ofertas de empleo y provisión de puestos o movilidad.
-  // La misma regla está en scripts/paginas.py (publicable): si cambias una, cambia la otra.
-  const NO_PUBLICABLE = /modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica|correccion|tribunal|listas? (provisional|definitiva)|admitid|excluid|aprobados|nombramiento|nombra a|calificacion|resultado|relacion (provisional|definitiva)|relacion de aspirantes|fecha (de|del) (celebracion|realizacion|examen)|toma de posesion|\bcese\b/;
   const CCAA = ["Andalucía", "Aragón", "Canarias", "Cantabria", "Castilla y León", "Castilla-La Mancha", "Cataluña",
     "Ceuta", "Comunidad de Madrid", "Comunidad Foral de Navarra", "Comunitat Valenciana", "Extremadura", "Galicia",
     "Illes Balears", "La Rioja", "Melilla", "País Vasco", "Principado de Asturias", "Región de Murcia"];
@@ -32,14 +33,15 @@
   const $ = (s, el = document) => el.querySelector(s);
   const el = {
     q: $("#q"), cuerpo: $("#f-cuerpo"), estados: $("#f-estado"), ccaa: $("#f-ccaa"),
-    fecha: $("#f-fecha"), turno: $("#f-turno"), grupoTurno: $("#grupo-turno"), orden: $("#f-orden"), buscar: $("#buscar"),
+    fecha: $("#f-fecha"), turno: $("#f-turno"), orden: $("#f-orden"), buscar: $("#buscar"),
     toggleMas: $("#toggle-mas"), toggleTexto: $("#toggle-mas-texto"), masFiltros: $("#mas-filtros"), nMas: $("#n-mas"),
     limpiarFiltros: $("#limpiar-filtros"), activos: $("#activos"),
     lista: $("#resultados"), mas: $("#mas"), contador: $("#contador"), tpl: $("#tpl-ficha")
   };
-  const filtro = { id: "", estado: "", dias: "", turno: "" };
+  const filtro = { id: "", estado: "", dias: "" };  // estado vacío: abiertas y por abrir
 
   let datos = [];
+  let ultimas = {};
   let filtradas = [];
   let mostradas = 0;
   const catsActivas = new Set();
@@ -52,12 +54,7 @@
   const diasHasta = (iso) => Math.round((fechaLocal(iso) - hoy()) / 86400000);
 
 
-  const NUMS = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, "dieciséis": 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veinticinco: 25, treinta: 30 };
-  function plazasDe(c) {
-    const m = (c.resumen || "").toLowerCase().match(/^\s*(\d{1,4}|[a-záéíóúñ]+)\s+(plazas?|puestos?)\b/);
-    if (!m) return 0;
-    return /^\d+$/.test(m[1]) ? Number(m[1]) : (NUMS[m[1]] || 0);
-  }
+  const plazasDe = (c) => c.plazas || 0;
   const fmtCorta = (iso) => fechaLocal(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 
   function descargarIcs(c) {
@@ -80,7 +77,8 @@
   }
 
   function pintarCierres() {
-    const prox = datos.filter((c) => c._estado.clave === "abierta").sort((a, b) => a.plazo.fin.localeCompare(b.plazo.fin)).slice(0, 10);
+    const cuerpo = (window.OPOSICION_PRESET || {}).cuerpo;
+    const prox = datos.filter((c) => c._estado.clave === "abierta" && (!cuerpo || c.categorias.includes(cuerpo))).sort((a, b) => a.plazo.fin.localeCompare(b.plazo.fin)).slice(0, 10);
     const cont = $("#cierres"); const lista = $("#cierres-lista");
     if (!cont || !prox.length) return;
     lista.innerHTML = "";
@@ -116,7 +114,7 @@
   }
   function cerrarCompartir() { document.querySelectorAll(".compartir-menu").forEach((m) => m.remove()); }
   async function abrirCompartir(boton, c) {
-    const texto = `${c.organismo}: ${c.resumen || TIPOS[c.tipo]}${c.plazo ? ` · plazo hasta el ${fmt(c.plazo.fin)} (estimado)` : ""}`;
+    const texto = `${c.organismo}: ${c.resumen || "convocatoria"}${c.plazo ? ` · plazo hasta el ${fmt(c.plazo.fin)} (estimado)` : ""}`;
     const url = `${location.origin}/#id=${encodeURIComponent(c.id)}`;
     const completo = `${texto}\n${url}\nVía oposición.com`;
     // En móvil, la hoja nativa de compartir
@@ -149,6 +147,7 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarCompartir(); });
 
   function estadoDe(c) {
+    if (c.pendiente) return { clave: "porabrir", texto: c.local ? "Bases publicadas · plazo por abrir" : "Plazo: mira las bases" };
     if (!c.plazo) return { clave: "sinplazo", texto: "" };
     const n = diasHasta(c.plazo.fin);
     if (n < 0) return { clave: "cerrada", texto: "Plazo vencido", n };
@@ -165,11 +164,11 @@
     filtro.id = p.get("id") || "";
     el.ccaa.value = p.get("ccaa") || "";
     filtro.dias = p.get("dias") || "";
-    filtro.turno = p.get("turno") || "";
+    el.turno.value = p.get("turno") || "";
     el.orden.value = p.get("orden") || "recientes";
     catsActivas.clear();
-    (p.get("cuerpo") || "").split(",").filter(Boolean).forEach((c) => catsActivas.add(c));
-    if (!location.hash && window.OPOSICION_PRESET && window.OPOSICION_PRESET.cuerpo) catsActivas.add(window.OPOSICION_PRESET.cuerpo);
+    (p.get("cuerpo") || "").split(",").filter(Boolean).forEach((c) => { if (CATEGORIAS[c]) catsActivas.add(c); });
+    if (!location.hash.includes("=") && window.OPOSICION_PRESET && window.OPOSICION_PRESET.cuerpo) catsActivas.add(window.OPOSICION_PRESET.cuerpo);
   }
   function escribirHash() {
     const p = new URLSearchParams();
@@ -179,13 +178,19 @@
     if (filtro.estado) p.set("estado", filtro.estado);
     if (el.ccaa.value) p.set("ccaa", el.ccaa.value);
     if (filtro.dias) p.set("dias", filtro.dias);
-    if (filtro.turno) p.set("turno", filtro.turno);
+    if (el.turno.value) p.set("turno", el.turno.value);
     if (el.orden.value !== "recientes") p.set("orden", el.orden.value);
     const h = p.toString();
     history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
   }
 
   // ---------- filtros ----------
+  // Palabras de la búsqueda: sin artículos ni preposiciones y en singular, para que
+  // «bomberos de Alicante» o «agentes» encuentren lo mismo que «bombero» o «agente».
+  const VACIAS = new Set("a al con de del e el en la las lo los o para por u y oposicion oposiciones convocatoria convocatorias plaza plazas".split(" "));
+  const simplificar = (s) => norm(s).replace(/[^a-z0-9]+/g, " ").trim();
+  const palabras = (s) => simplificar(s).split(" ").filter((t) => t && !VACIAS.has(t)).map((t) => (t.length > 4 ? t.replace(/s$/, "") : t));
+
   function pintarCuerpos() {
     for (const [clave, c] of Object.entries(CATEGORIAS)) el.cuerpo.add(new Option(c.nombre, clave));
   }
@@ -202,23 +207,27 @@
       case "abierta": return e.clave === "abierta";
       case "pronto": return !!e.pronto;
       case "cerrada": return e.clave === "cerrada";
-      case "sinplazo": return e.clave === "sinplazo";
-      default: return true;
+      case "sinplazo": return e.clave === "sinplazo" || e.clave === "porabrir";
+      case "todas": return true;
+      default: return e.clave === "abierta" || e.clave === "porabrir";
     }
   };
 
+  const turnoConocido = (c) => Object.keys(c.turno || {}).some((k) => TURNOS[k]);
+
   // Filtra con todo salvo la dimensión indicada (para que los contadores enseñen qué pasaría al pulsar)
-  function filtrar(excepto) {
-    const q = norm(el.q.value).split(/\s+/).filter(Boolean);
+  function filtrar(excepto, estado = filtro.estado) {
+    const q = palabras(el.q.value);
     const lim = filtro.dias ? new Date(hoy() - Number(filtro.dias) * 86400000) : null;
     if (filtro.id) return datos.filter((c) => c.id === filtro.id);
     return datos.filter((c) => {
+      if (c.sustituida) return false;  // ya está el anuncio del BOE
       if (excepto !== "cat" && catsActivas.size && !c.categorias.some((x) => catsActivas.has(x))) return false;
-      if (filtro.turno && !(c.turno && filtro.turno in c.turno)) return false;
+      if (el.turno.value && turnoConocido(c) && !(el.turno.value in c.turno)) return false;
       if (el.ccaa.value && c.ccaa !== el.ccaa.value && c.ambito !== "Estatal") return false;
       if (lim && fechaLocal(c.fecha) < lim) return false;
-      if (excepto !== "estado" && !pasaEstado(c._estado, filtro.estado)) return false;
-      return q.every((t) => c._texto.includes(t));
+      if (excepto !== "estado" && !pasaEstado(c._estado, estado)) return false;
+      return q.every((t) => c._texto.includes(" " + t));
     });
   }
 
@@ -240,9 +249,8 @@
     });
     sincronizarCuerpo();
     el.fecha.querySelectorAll(".opcion").forEach((b) => b.setAttribute("aria-checked", b.dataset.dias === filtro.dias ? "true" : "false"));
-    el.turno.querySelectorAll(".opcion").forEach((b) => b.setAttribute("aria-checked", b.dataset.turno === filtro.turno ? "true" : "false"));
     // Número de filtros activos del panel
-    const nMas = [filtro.estado, filtro.dias, filtro.turno].filter(Boolean).length;
+    const nMas = [filtro.estado, filtro.dias].filter(Boolean).length;
     el.nMas.hidden = !nMas; el.nMas.textContent = nMas;
     pintarActivos();
   }
@@ -252,12 +260,12 @@
     const add = (texto, quitar) => pills.push({ texto, quitar });
     if (filtro.id) add("Convocatoria enlazada", () => { filtro.id = ""; });
     if (el.q.value.trim()) add(`«${el.q.value.trim()}»`, () => { el.q.value = ""; });
-    const etqEstado = { abierta: "Plazo abierto", pronto: "Cierran pronto", cerrada: "Vencidas", sinplazo: "Sin plazo" };
-    if (filtro.estado) add(etqEstado[filtro.estado], () => { filtro.estado = ""; });
+    const etqEstado = { abierta: "Plazo abierto", pronto: "Cierran pronto", cerrada: "Vencidas", sinplazo: "Sin plazo", todas: "También vencidas" };
+    if (etqEstado[filtro.estado]) add(etqEstado[filtro.estado], () => { filtro.estado = ""; });
     for (const k of catsActivas) add(`${CATEGORIAS[k].icono} ${CATEGORIAS[k].nombre}`, () => catsActivas.delete(k));
     if (el.ccaa.value) add(el.ccaa.value, () => { el.ccaa.value = ""; });
     if (filtro.dias) add(`Últimos ${filtro.dias} días`, () => { filtro.dias = ""; });
-    if (filtro.turno) add(TURNOS[filtro.turno], () => { filtro.turno = ""; });
+    if (TURNOS[el.turno.value]) add(TURNOS[el.turno.value], () => { el.turno.value = ""; });
     el.activos.innerHTML = "";
     for (const p of pills) {
       const b = document.createElement("button");
@@ -267,9 +275,9 @@
       b.addEventListener("click", () => { p.quitar(); aplicar(); });
       el.activos.appendChild(b);
     }
-    if (pills.length > 1) {
+    if (pills.length > 1 || filtro.id) {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "enlace activos__limpiar"; b.textContent = "Quitar todos";
+      b.type = "button"; b.className = "enlace activos__limpiar"; b.textContent = filtro.id ? "Ver todas las convocatorias" : "Quitar todos";
       b.addEventListener("click", limpiar);
       el.activos.appendChild(b);
     }
@@ -277,7 +285,7 @@
 
   function limpiar() {
     el.q.value = ""; el.ccaa.value = ""; el.orden.value = "recientes";
-    filtro.estado = ""; filtro.dias = ""; filtro.turno = ""; filtro.id = ""; catsActivas.clear();
+    filtro.estado = ""; filtro.dias = ""; el.turno.value = ""; filtro.id = ""; catsActivas.clear();
     aplicar();
   }
 
@@ -311,11 +319,18 @@
       s.textContent = `${CATEGORIAS[k]?.icono || ""} ${CATEGORIAS[k]?.nombre || k}`;
       etq.appendChild(s);
     }
-    for (const k of Object.keys(c.turno || {})) {
+    const turnos = Object.keys(c.turno || {});
+    for (const k of turnos) {
       if (!TURNOS[k]) continue;
       const t = document.createElement("span");
       t.className = `etq etq--tipo etq--turno-${k}`;
-      t.textContent = TURNOS[k];
+      const nt = turnos.length > 1 && c.reparto && c.reparto[k];
+      t.textContent = TURNOS[k] + (nt ? `: ${nt}` : "");
+      etq.appendChild(t);
+    }
+    if (!turnoConocido(c)) {
+      const t = document.createElement("span");
+      t.className = "etq etq--tipo"; t.textContent = "Turno: ver bases";
       etq.appendChild(t);
     }
     if (e.texto) {
@@ -348,6 +363,7 @@
     const add = (k, v) => { if (!v) return; const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); };
     add("Publicado", `${fmt(c.fecha)} · ${c.boletin}`);
     if (c.plazo) add("Plazo", `${c.plazo.dias} días ${c.plazo.tipo === "habiles" ? "hábiles" : "naturales"} · hasta el ${fmt(c.plazo.fin)} (estimado)`);
+    else if (c.pendiente) add("Plazo", c.local ? "Aún no hemos visto el anuncio que lo abre. Suele salir en el BOE; confírmalo en las bases" : "Consulta el plazo en el boletín");
     if (c.bases) add("Bases", c.bases.replace(/^Bases de la convocatoria en:\s*/i, "").replace(/\s+/g, " "));
     n.querySelector(".ficha__boe").textContent = `${c.titulo} (${c.id})`;
 
@@ -373,11 +389,58 @@
     li.className = "ficha ficha--anuncio"; li.setAttribute("aria-label", "Publicidad");
     li.innerHTML = `<a class="anuncio__foto" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored"><img src="https://psicotecnicosdesdecero.com/assets/portada-ed2027.webp" alt="Cubierta del libro de psicotécnicos" loading="lazy"></a>
       <div class="anuncio__texto"><p class="publi">Publicidad</p><p class="portada__antetitulo">Prepara el psicotécnico</p>
-      <h3>Oposiciones Psicotécnicos. De cero a nivel examen</h3>
-      <p>Casi todas estas oposiciones tienen prueba psicotécnica. Empieza desde cero y llega al nivel del examen con explicaciones paso a paso.</p>
+      <h3>Oposiciones Psicotécnicos. De cero a nivel examen… y más allá</h3>
+      <p>Muchas de estas oposiciones tienen prueba psicotécnica. Empieza desde cero, con explicaciones paso a paso.</p>
       <div class="ficha__acciones"><a class="boton boton--peq" href="https://www.amazon.es/dp/B0HT6R97CM" target="_blank" rel="noopener sponsored">Ver en Amazon</a>
-      <a class="enlace" href="#libro">Saber más</a></div></div>`;
+      <a class="enlace" href="https://psicotecnicosdesdecero.com/simulacro" target="_blank" rel="noopener">Simulacro gratis</a></div></div>`;
     return li;
+  }
+
+  function pintarVacio() {
+    const li = document.createElement("li");
+    li.className = "vacio";
+    const p = (html) => { const x = document.createElement("p"); x.innerHTML = html; li.appendChild(x); return x; };
+    const boton = (texto, alPulsar) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "boton boton--peq"; b.textContent = texto;
+      b.addEventListener("click", alPulsar); li.appendChild(b);
+    };
+    el.lista.innerHTML = "";
+    el.lista.appendChild(li);
+    if (!datos.length) { p("<strong>No se han podido cargar las convocatorias.</strong>"); p("Recarga la página o prueba dentro de unos minutos."); return; }
+    if (filtro.id) {
+      p("<strong>Esta convocatoria ya no está en el buscador.</strong>");
+      boton("Ver todas las convocatorias", limpiar); return;
+    }
+    const q = palabras(el.q.value);
+    // «guardia civil» escrito a mano vale lo mismo que elegir el cuerpo en la lista
+    const escrito = !q.length ? "" : Object.keys(CATEGORIAS).find((k) => {
+      const t = " " + simplificar(`${CATEGORIAS[k].nombre} ${ALIAS[k]}`);
+      return q.every((x) => t.includes(" " + x));
+    }) || "";
+    const cuerpo = catsActivas.size === 1 ? [...catsActivas][0] : catsActivas.size ? "" : escrito;
+    const soloCuerpo = cuerpo && (!q.length || escrito === cuerpo) && !el.ccaa.value && !filtro.dias && !el.turno.value;
+    p(`<strong>${soloCuerpo ? `Ahora mismo no hay ninguna de ${CATEGORIAS[cuerpo].nombre} con el plazo abierto.` : "No hay ninguna abierta con esta búsqueda."}</strong>`);
+    const u = ultimas[cuerpo];
+    const enSuPagina = cuerpo && (window.OPOSICION_PRESET || {}).cuerpo === cuerpo;  // ahí ya sale en la portada
+    if (u && soloCuerpo && !enSuPagina) {
+      const x = p(""); x.textContent = u.texto + " ";
+      const a = document.createElement("a");
+      a.href = u.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Ver la fuente oficial";
+      x.appendChild(a);
+    }
+    const vencidas = filtro.estado === "cerrada" || filtro.estado === "todas" ? 0 : filtrar(null, "cerrada").length;
+    p('Si te apuntas al <a href="https://t.me/oposicioncom" target="_blank" rel="noopener">canal de Telegram</a>, verás las nuevas de lunes a viernes.');
+    if (vencidas) boton(vencidas === 1 ? "Ver una con el plazo vencido" : `Ver ${vencidas} con el plazo vencido`, () => { filtro.estado = "cerrada"; aplicar(); });
+    else boton(soloCuerpo ? "Ver las de todos los cuerpos" : "Quitar los filtros", limpiar);
+  }
+
+  function pintarFallos(fallos) {
+    const x = $("#fallos");
+    if (!x || !fallos.length) return;
+    const lista = fallos.map((f) => `${f.boletin} (${f.ccaa})${f.desde ? `, desde el ${fmt(f.desde)}` : ""}`).join("; ");
+    x.textContent = `Ahora mismo no podemos leer estos boletines: ${lista}. Las convocatorias de esas comunidades que salen en el BOE sí aparecen.`;
+    x.hidden = false;
   }
 
   function pintarMas() {
@@ -390,11 +453,8 @@
     mostradas = fin;
     el.lista.appendChild(frag);
     el.mas.hidden = mostradas >= filtradas.length;
-    if (!filtradas.length) {
-      el.lista.innerHTML = `<li class="vacio"><div class="vacio__icono" aria-hidden="true">🔎</div><strong>No hay convocatorias con estos filtros.</strong><p>Prueba a quitar alguno de los filtros de arriba o a buscar otra palabra.</p>${datos.length ? '<button type="button" class="boton boton--peq" id="vacio-limpiar">Ver todas</button>' : "<p>Los datos se están cargando por primera vez; vuelve en unos minutos.</p>"}</li>`;
-      el.lista.querySelector("#vacio-limpiar")?.addEventListener("click", limpiar);
-    }
-    el.contador.innerHTML = `<strong>${filtradas.length.toLocaleString("es-ES")}</strong> ${filtradas.length === 1 ? "publicación" : "publicaciones"}`;
+    if (!filtradas.length) pintarVacio();
+    el.contador.innerHTML = `<strong>${filtradas.length.toLocaleString("es-ES")}</strong> ${filtradas.length === 1 ? "convocatoria" : "convocatorias"}`;
   }
 
   // ---------- cifras ----------
@@ -402,18 +462,18 @@
     const poner = (sel, v) => { const x = $(sel); if (x) x.textContent = v; };
     const abiertasL = datos.filter((c) => c._estado.clave === "abierta");
     poner("#c-abiertas", abiertasL.length.toLocaleString("es-ES"));
-    poner("#c-semana", datos.filter((c) => diasHasta(c.fecha) >= -7).length.toLocaleString("es-ES"));
+    poner("#c-libre", abiertasL.filter((c) => c.turno && "libre" in c.turno).length.toLocaleString("es-ES"));
     poner("#c-total", abiertasL.reduce((s, c) => s + plazasDe(c), 0).toLocaleString("es-ES"));
     document.querySelectorAll(".cuerpo[data-cuerpo]").forEach((a) => {
       const k = a.dataset.cuerpo;
       const n = abiertasL.filter((c) => c.categorias.includes(k)).length;
       const x = a.querySelector(".cuerpo__n");
-      x.textContent = n || ""; x.title = n ? `${n} con plazo abierto` : "";
+      x.textContent = n; x.title = `${n} con el plazo abierto`; a.classList.toggle("cuerpo--vacio", !n);
     });
     pintarRegiones(abiertasL);
     if (meta.actualizado) {
       const d = new Date(meta.actualizado);
-      poner("#actualizado", `Última revisión de los boletines: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Revisamos los boletines periódicamente.`);
+      poner("#actualizado", `Última revisión de los boletines: ${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} a las ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}. Los revisamos una vez al día.`);
     } else {
       poner("#actualizado", "Preparando la primera carga de datos…");
     }
@@ -427,38 +487,23 @@
         a.className = "region" + (n ? "" : " region--vacia");
         a.href = "#" + new URLSearchParams({ ccaa: r }).toString();
         a.innerHTML = `<span></span><b></b>`;
-        a.firstChild.textContent = `Oposiciones en ${r}`;
+        a.firstChild.innerHTML = `<span class="oculto">Oposiciones en </span>${r}`;
         a.lastChild.textContent = n;
         a.title = `${n} con plazo abierto`;
         a.addEventListener("click", (e) => {
           if (!$("#resultados")) return;  // páginas sin buscador: sigue el enlace
           e.preventDefault();
-          el.ccaa.value = r; filtro.id = "";
+          limpiar(); el.ccaa.value = r;
           aplicar(); irAResultados();
         });
         cont.appendChild(a);
       }
     });
   }
-  function irAResultados() {
+  function irAResultados(suave = true) {
     const c = $("#cabecera-res");
-    if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (c) c.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
   }
-  function proxima() {
-    const d = new Date();
-    for (let i = 1; i <= 7; i++) { const x = new Date(d.getTime() + i * 86400000); if (x.getDay() === 1 || x.getDay() === 4) return x.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); }
-    return "";
-  }
-
-  function esPublicable(c) {
-    if (c.tipo !== "convocatoria") return false;
-    if (NO_PUBLICABLE.test(norm(`${c.titulo || ""} ${c.resumen || ""}`))) return false;
-    const t = Object.keys(c.turno || {});
-    if (t.length) return t.some((k) => k === "libre" || k === "promocion");
-    // Sin turno detectado: solo si el anuncio habla de plazas.
-    return /\bplazas?\b/.test(norm(`${c.titulo || ""} ${c.resumen || ""}`));
-  }
-
   // ---------- arranque ----------
   async function iniciar() {
     CCAA.forEach((c) => el.ccaa.add(new Option(c, c)));
@@ -466,22 +511,23 @@
     leerHash();
     let meta = {};
     try {
-      const r = await fetch("data/convocatorias.json", { cache: "no-cache" });
+      const r = await fetch("data/web.json", { cache: "no-cache" });
       meta = await r.json();
-      datos = (meta.convocatorias || []).filter(esPublicable).map((c) => ({
+      datos = (meta.convocatorias || []).map((c) => ({
         ...c,
         _estado: estadoDe(c),
-        _texto: norm([c.organismo, c.titulo, c.resumen, c.provincia, c.ccaa, c.bases, c.epigrafe,
-          c.categorias.map((k) => CATEGORIAS[k]?.nombre).join(" "), TIPOS[c.tipo], c.id].join(" "))
+        _texto: " " + simplificar([c.organismo, c.titulo, c.resumen, c.provincia, c.ccaa, c.epigrafe,
+          c.categorias.map((k) => `${CATEGORIAS[k]?.nombre} ${ALIAS[k] || ""}`).join(" "), c.id].join(" "))
       }));
+      ultimas = meta.ultimas || {};
     } catch {
       const x = $("#actualizado"); if (x) x.textContent = "No se han podido cargar los datos. Recarga la página.";
     }
     cifras(meta);
     pintarCierres();
+    pintarFallos(meta.fallos || []);
     aplicar();
-
-    el.grupoTurno.hidden = !datos.some((c) => c.turno && (c.turno.libre !== undefined || c.turno.promocion !== undefined));
+    if (filtro.id) irAResultados(false);  // quien llega de Telegram o de un enlace compartido ve su ficha
 
     let t;
     el.q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(aplicar, 160); });
@@ -490,24 +536,23 @@
       if (el.cuerpo.value === "__varios") return;
       catsActivas.clear(); if (el.cuerpo.value) catsActivas.add(el.cuerpo.value); aplicar();
     });
-    [el.ccaa, el.orden].forEach((x) => x.addEventListener("change", aplicar));
+    [el.ccaa, el.turno, el.orden].forEach((x) => x.addEventListener("change", aplicar));
     el.buscar.addEventListener("click", () => { aplicar(); irAResultados(); });
     const radios = (cont, alElegir) => cont.addEventListener("click", (e) => { const b = e.target.closest(".opcion"); if (!b) return; alElegir(b); aplicar(); });
     radios(el.estados, (b) => { filtro.estado = b.dataset.estado; });
     radios(el.fecha, (b) => { filtro.dias = b.dataset.dias; });
-    radios(el.turno, (b) => { filtro.turno = b.dataset.turno; });
     const abrirPanel = (abrir) => {
       el.masFiltros.hidden = !abrir; el.toggleMas.setAttribute("aria-expanded", abrir);
-      el.toggleTexto.textContent = abrir ? "Ocultar filtros" : "Mostrar filtros";
+      el.toggleTexto.textContent = abrir ? "Menos filtros" : "Más filtros";
     };
     el.toggleMas.addEventListener("click", () => abrirPanel(el.masFiltros.hidden));
     el.limpiarFiltros.addEventListener("click", limpiar);
-    if (filtro.estado || filtro.dias || filtro.turno) abrirPanel(true);
+    if (filtro.estado || filtro.dias) abrirPanel(true);
     el.mas.addEventListener("click", pintarMas);
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); el.q.focus(); }
     });
-    window.addEventListener("hashchange", () => { leerHash(); aplicar(); });
+    window.addEventListener("hashchange", () => { if (!location.hash.includes("=")) return; leerHash(); aplicar(); if (filtro.id) irAResultados(false); });
   }
   iniciar();
 })();
