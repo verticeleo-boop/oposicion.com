@@ -462,7 +462,7 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 :focus-visible { outline-color: rgba(0,113,227,.45); }
 
 /* Cabecera de resultados y pastillas activas */
-.resultados__cabecera { top: 54px; background: rgba(245,245,247,.82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.resultados__cabecera { top: 54px; background: var(--fondo); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .activo { background: #fff; color: var(--texto); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 .activo:hover { background: #fff; color: var(--azul-ui); }
 
@@ -729,4 +729,11 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 @media (max-width: 760px) {
   .cabecera__fila { position: relative; min-height: 50px; }
   .menu .menu__libro { position: absolute; right: 0; top: 6px; }
+}
+
+/* Fichas más compactas en el móvil */
+@media (max-width: 760px) {
+  .resultados .ficha { padding: 18px; gap: 6px; }
+  .resultados .ficha__resumen { font-size: .96rem; line-height: 1.4; margin: 2px 0; }
+  .resultados .ficha__datos { margin: 2px 0; }
 }

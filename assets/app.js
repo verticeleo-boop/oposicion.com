@@ -1,7 +1,8 @@
 (() => {
   "use strict";
   const CFG = window.OPOSICION_CONFIG || {};
-  const POR_PAGINA = 30;
+  // En el móvil, menos de golpe: lo que hay debajo (cuerpos, avisos, libro) tiene que quedar a mano
+  const POR_PAGINA = window.matchMedia("(max-width: 760px)").matches ? 12 : 30;
 
   const CATEGORIAS = {
     "policia-local": { nombre: "Policía Local", icono: "🚓" },

@@ -96,8 +96,10 @@ TURNO_TXT = {"libre": "turno libre", "promocion": "promoción interna", "movilid
 def _resumen(c: dict, plazas: int) -> str:
     puestos = c.get("puestos") or []
     if len(puestos) > 1:  # «6 de Cabo de Bomberos (turno libre) · 6 de Cabo de Bomberos (promoción interna)»
+        # Si todas van por el mismo turno, ya lo dice la etiqueta de la ficha
+        varios = len({tuple(sorted(p["turno"])) for p in puestos}) > 1
         return " · ".join(
-            f"{p['n']} de {p['puesto']}" + (f" ({TURNO_TXT[next(iter(p['turno']))]})" if len(p["turno"]) == 1 else "")
+            f"{p['n']}\u00a0de\u00a0{p['puesto']}" + (f" ({TURNO_TXT[next(iter(p['turno']))]})" if varios and len(p["turno"]) == 1 else "")
             for p in sorted(puestos, key=lambda p: set(p["turno"]) == {"movilidad"}))
     r = re.sub(r"\s*\(exp$", "", c.get("resumen") or "").strip()
     if re.match(r"(convocatoria\b|una plaza de superior categoria)", A.norm(r)):
