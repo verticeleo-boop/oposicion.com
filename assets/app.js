@@ -60,7 +60,7 @@
 
   function pintarCierres() {
     const cuerpo = (window.OPOSICION_PRESET || {}).cuerpo;
-    const prox = datos.filter((c) => c._estado.clave === "abierta" && (!cuerpo || c.categorias.includes(cuerpo))).sort((a, b) => a.plazo.fin.localeCompare(b.plazo.fin)).slice(0, 10);
+    const prox = datos.filter((c) => paraLibre(c) && c._estado.clave === "abierta" && (!cuerpo || c.categorias.includes(cuerpo))).sort((a, b) => a.plazo.fin.localeCompare(b.plazo.fin)).slice(0, 10);
     const cont = $("#cierres"); const lista = $("#cierres-lista");
     if (!cont || !prox.length) return;
     lista.innerHTML = "";
@@ -146,7 +146,7 @@
     filtro.id = p.get("id") || "";
     el.ccaa.value = p.get("ccaa") || "";
     filtro.dias = p.get("dias") || "";
-    el.turno.value = p.get("turno") || "";
+    el.turno.value = ["promocion", "todos"].includes(p.get("turno")) ? p.get("turno") : "libre";
     el.orden.value = p.get("orden") || "recientes";
     catsActivas.clear();
     (p.get("cuerpo") || "").split(",").filter(Boolean).forEach((c) => { if (CATEGORIAS[c]) catsActivas.add(c); });
@@ -160,7 +160,7 @@
     if (filtro.estado) p.set("estado", filtro.estado);
     if (el.ccaa.value) p.set("ccaa", el.ccaa.value);
     if (filtro.dias) p.set("dias", filtro.dias);
-    if (el.turno.value) p.set("turno", el.turno.value);
+    if (el.turno.value !== "libre") p.set("turno", el.turno.value);
     if (el.orden.value !== "recientes") p.set("orden", el.orden.value);
     const h = p.toString();
     history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
@@ -197,15 +197,20 @@
 
   const turnoConocido = (c) => Object.keys(c.turno || {}).some((k) => TURNOS[k]);
 
+  // Quien aún no trabaja ahí solo puede presentarse por turno libre: es lo que se enseña de entrada.
+  // Si el boletín no dice el turno, se enseña también («Turno: ver bases»).
+  const pasaTurno = (c, v) => v === "todos" || !turnoConocido(c) || v in c.turno;
+  const paraLibre = (c) => pasaTurno(c, "libre");
+
   // Filtra con todo salvo la dimensión indicada (para que los contadores enseñen qué pasaría al pulsar)
-  function filtrar(excepto, estado = filtro.estado) {
+  function filtrar(excepto, estado = filtro.estado, turno = el.turno.value) {
     const q = palabras(el.q.value);
     const lim = filtro.dias ? new Date(hoy() - Number(filtro.dias) * 86400000) : null;
     if (filtro.id) return datos.filter((c) => c.id === filtro.id);
     return datos.filter((c) => {
       if (c.sustituida) return false;  // ya está el anuncio del BOE
       if (excepto !== "cat" && catsActivas.size && !c.categorias.some((x) => catsActivas.has(x))) return false;
-      if (el.turno.value && turnoConocido(c) && !(el.turno.value in c.turno)) return false;
+      if (!pasaTurno(c, turno)) return false;
       if (el.ccaa.value && c.ccaa !== el.ccaa.value && c.ambito !== "Estatal") return false;
       if (lim && fechaLocal(c.fecha) < lim) return false;
       if (excepto !== "estado" && !pasaEstado(c._estado, estado)) return false;
@@ -247,7 +252,7 @@
     for (const k of catsActivas) add(`${CATEGORIAS[k].icono} ${CATEGORIAS[k].nombre}`, () => catsActivas.delete(k));
     if (el.ccaa.value) add(el.ccaa.value, () => { el.ccaa.value = ""; });
     if (filtro.dias) add(`Últimos ${filtro.dias} días`, () => { filtro.dias = ""; });
-    if (TURNOS[el.turno.value]) add(TURNOS[el.turno.value], () => { el.turno.value = ""; });
+    if (el.turno.value === "promocion") add(TURNOS.promocion, () => { el.turno.value = "libre"; });
     el.activos.innerHTML = "";
     for (const p of pills) {
       const b = document.createElement("button");
@@ -267,7 +272,7 @@
 
   function limpiar() {
     el.q.value = ""; el.ccaa.value = ""; el.orden.value = "recientes";
-    filtro.estado = ""; filtro.dias = ""; el.turno.value = ""; filtro.id = ""; catsActivas.clear();
+    filtro.estado = ""; filtro.dias = ""; el.turno.value = "libre"; filtro.id = ""; catsActivas.clear();
     aplicar();
   }
 
@@ -351,9 +356,6 @@
 
     n.querySelector(".ficha__boe-link").href = c.url;
     n.querySelector(".ficha__boe-link").textContent = `Ver en el ${c.boletin || "BOE"}`;
-    const pdf = n.querySelector(".ficha__pdf");
-    if (c.pdf) pdf.href = c.pdf; else pdf.remove();
-
 
     n.dataset.cats = c.categorias.join(",");
     if (c.categorias.includes("justicia")) {
@@ -378,6 +380,9 @@
     return li;
   }
 
+  // Cuántas quedan fuera por ser solo de promoción interna
+  const soloPromo = () => (el.turno.value === "libre" && !filtro.id ? filtrar(null, filtro.estado, "todos").length - filtradas.length : 0);
+
   function pintarVacio() {
     const li = document.createElement("li");
     li.className = "vacio";
@@ -401,8 +406,8 @@
       return q.every((x) => t.includes(" " + x));
     }) || "";
     const cuerpo = catsActivas.size === 1 ? [...catsActivas][0] : catsActivas.size ? "" : escrito;
-    const soloCuerpo = cuerpo && (!q.length || escrito === cuerpo) && !el.ccaa.value && !filtro.dias && !el.turno.value;
-    p(`<strong>${soloCuerpo ? `Ahora mismo no hay ninguna de ${CATEGORIAS[cuerpo].nombre} con el plazo abierto.` : "No hay ninguna abierta con esta búsqueda."}</strong>`);
+    const soloCuerpo = cuerpo && (!q.length || escrito === cuerpo) && !el.ccaa.value && !filtro.dias && el.turno.value !== "promocion";
+    p(`<strong>${soloCuerpo ? `Ahora mismo no hay ninguna de ${CATEGORIAS[cuerpo].nombre} con el plazo abierto${soloPromo() ? " por turno libre" : ""}.` : "No hay ninguna abierta con esta búsqueda."}</strong>`);
     const u = ultimas[cuerpo];
     const enSuPagina = cuerpo && (window.OPOSICION_PRESET || {}).cuerpo === cuerpo;  // ahí ya sale en la portada
     if (u && soloCuerpo && !enSuPagina) {
@@ -437,6 +442,13 @@
     el.mas.hidden = mostradas >= filtradas.length;
     if (!filtradas.length) pintarVacio();
     el.contador.innerHTML = `<strong>${filtradas.length.toLocaleString("es-ES")}</strong> ${filtradas.length === 1 ? "convocatoria" : "convocatorias"}`;
+    const np = soloPromo();
+    if (np) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "enlace"; b.textContent = `Ver ${np} más de promoción interna`;
+      b.addEventListener("click", () => { el.turno.value = "todos"; aplicar(); });
+      el.contador.append(" ", b);
+    }
   }
 
   // ---------- cifras ----------
@@ -448,7 +460,7 @@
     poner("#c-total", abiertasL.reduce((s, c) => s + plazasDe(c), 0).toLocaleString("es-ES"));
     document.querySelectorAll(".cuerpo[data-cuerpo]").forEach((a) => {
       const k = a.dataset.cuerpo;
-      const n = abiertasL.filter((c) => c.categorias.includes(k)).length;
+      const n = abiertasL.filter((c) => paraLibre(c) && c.categorias.includes(k)).length;
       const x = a.querySelector(".cuerpo__n");
       x.textContent = n; x.title = `${n} con el plazo abierto`; a.classList.toggle("cuerpo--vacio", !n);
     });
@@ -464,7 +476,7 @@
     document.querySelectorAll(".regiones").forEach((cont) => {
       cont.innerHTML = "";
       for (const r of CCAA) {
-        const n = abiertasL.filter((c) => c.ccaa === r && c.ambito !== "Estatal").length;
+        const n = abiertasL.filter((c) => paraLibre(c) && c.ccaa === r && c.ambito !== "Estatal").length;
         const a = document.createElement("a");
         a.className = "region" + (n ? "" : " region--vacia");
         a.href = "#" + new URLSearchParams({ ccaa: r }).toString();
