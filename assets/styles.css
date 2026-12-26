@@ -289,15 +289,12 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 /* ===== Plazas en ficha ===== */
 .ficha__plazas { flex: none; text-align: center; line-height: 1.05; background: var(--azul); color: #fff; border-radius: 10px; padding: 6px 10px; font-size: .72rem; font-weight: 600; min-width: 58px; }
 .ficha__plazas strong { display: block; font-size: 1.25rem; font-weight: 800; color: var(--acento); }
-.ficha__cal { font-size: .9rem; }
 
 /* ===== Próximos cierres ===== */
 .cierres { margin-top: 14px; background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px 14px 14px; box-shadow: var(--sombra); }
 .cierres[hidden] { display: none; }
 .cierres__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 .cierres__titulo { margin: 0; font-weight: 700; font-size: .95rem; }
-.cierres__ics { font-size: .85rem; font-weight: 600; color: var(--azul-2); text-decoration: none; }
-.cierres__ics:hover { text-decoration: underline; }
 .cierres__lista { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .cierre { flex: 0 0 200px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 12px; background: var(--fondo); border: 1px solid var(--linea); text-decoration: none; color: var(--texto); transition: border-color .15s, transform .15s; }
 .cierre:hover { border-color: var(--azul-2); transform: translateY(-2px); }
@@ -534,17 +531,8 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
 .ficha__acciones .enlace { text-decoration: none; background: #f5f5f7; color: var(--texto); border-radius: 999px; padding: 7px 14px; font-size: .88rem; font-weight: 500; transition: background .18s; }
 .ficha__acciones .enlace:hover { background: #ececf0; }
 .segmentos button { white-space: nowrap; }
-/* ===== Calendario de plazos ===== */
-.calendario { margin-top: 18px; background: linear-gradient(135deg, #fff 0%, #f2f6ff 100%); grid-template-columns: auto 1fr; }
-.calendario__icono { background: #fff; font-size: 2rem; box-shadow: var(--sombra); }
-.calendario__cuerpo { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 600; }
-.calendario__cuerpo select { font: inherit; font-weight: 500; background-color: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 9px 12px; }
-.calendario__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .boton--blanco { background: #fff; color: var(--texto); border-color: var(--linea); }
 .boton--blanco:hover { background: #f5f5f7; border-color: var(--linea); }
-.cierres__ics { background: var(--azul-ui-f); color: var(--azul-ui); padding: 7px 14px; border-radius: 999px; font-weight: 600; }
-.cierres__ics:hover { text-decoration: none; background: #d9e9fc; }
-@media (max-width: 760px) { .calendario__botones { justify-content: center; } }
 
 /* ===== Rejilla de 3 columnas: el anuncio siempre en la central ===== */
 @media (min-width: 1081px) {
@@ -738,10 +726,4 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
   .resultados .ficha { padding: 18px; gap: 6px; }
   .resultados .ficha__resumen { font-size: .96rem; line-height: 1.4; margin: 2px 0; }
   .resultados .ficha__datos { margin: 2px 0; }
-}
-
-/* Calendario: en el móvil, el icono encima y el texto a todo el ancho */
-.calendario__cuerpo span { white-space: nowrap; }
-@media (max-width: 760px) {
-  .calendario { display: grid; grid-template-columns: 1fr; justify-items: center; padding: 26px 20px; }
 }

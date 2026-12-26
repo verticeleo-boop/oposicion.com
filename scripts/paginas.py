@@ -4,7 +4,7 @@ Genera, a partir de index.html y data/convocatorias.json:
   - data/web.json, las fichas revisadas que lee el buscador (ver web.py);
   - una página por cuerpo (/policia-local/, /bomberos/...) con datos clave,
     requisitos y pruebas orientativos y el buscador ya filtrado;
-  - data/plazos.ics (calendario suscribible con los cierres de plazo);
+  - data/plazos.ics (cierres de plazo; ya no se enlaza en la web, se mantiene por si alguien está suscrito);
   - sitemap.xml.
 Solo usa la biblioteca estándar.
 """
@@ -221,8 +221,6 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
     s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="Oposiciones {ESC(nombre)} {anio} · oposición.com">', s)
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
     s = s.replace('href="#', f'href="/{slug}/#')
-    a, b = s.index('id="cal-botones"'), s.index("Descargar .ics")  # el calendario, solo con los plazos del cuerpo
-    s = s[:a] + s[a:b].replace("data/plazos.ics", f"data/plazos-{slug}.ics") + s[b:]
     s = s.replace('<script src="assets/config.js"></script>',
                   f'<script>window.OPOSICION_PRESET = {{ cuerpo: "{slug}" }};</script>\n  <script src="assets/config.js"></script>')
 
@@ -247,7 +245,7 @@ def pagina_cuerpo(base: str, slug: str, info: dict, convs: list[dict], d: dt.dat
         <h1>Convocatorias de {ESC(nombre)}</h1>
         <p class="portada__sub">{ESC(info["intro"])}</p>
         {cifras_html}
-        <p class="actualizado">{f'{len(ult12)} {"convocatoria recogida" if len(ult12) == 1 else "convocatorias recogidas"} desde {desde_txt(convs)} · ' if ult12 else ""}<a href="/{slug}/#calendario" class="enlace-claro">Añadir los plazos a mi calendario</a></p>
+        {f'<p class="actualizado">{len(ult12)} {"convocatoria recogida" if len(ult12) == 1 else "convocatorias recogidas"} desde {desde_txt(convs)}</p>' if ult12 else ""}
         {f'<div class="ccaa-top"><span>Comunidades con más convocatorias:</span>{ccaa_html}</div>' if ccaa_html else ""}
       </div>
     </section>'''
@@ -354,23 +352,15 @@ def pagina_guia(convs: list[dict], d: dt.date) -> str:
     return re.sub(r"\{\{(\w+)\}\}", lambda m: valores[m.group(1)], plantilla)
 
 
-def ics(convs: list[dict], d: dt.date, cuerpo: str = "") -> str:
+def ics(convs: list[dict], d: dt.date) -> str:
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oposicion.com//plazos//ES", "CALSCALE:GREGORIAN",
-              f"X-WR-CALNAME:Plazos de {CUERPOS[cuerpo]['nombre'] if cuerpo else 'oposiciones'} · oposición.com",
-              "X-WR-TIMEZONE:Europe/Madrid", "REFRESH-INTERVAL;VALUE=DURATION:P1D",
-              # Un calendario sin ningún componente no es válido, y hay cuerpos sin plazos abiertos
-              "BEGIN:VTIMEZONE", "TZID:Europe/Madrid", "BEGIN:STANDARD", "DTSTART:19701025T030000",
-              "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
-              "BEGIN:DAYLIGHT", "DTSTART:19700329T020000", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200",
-              "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT", "END:VTIMEZONE"]
+              "X-WR-CALNAME:Plazos de oposiciones · oposición.com", "X-WR-TIMEZONE:Europe/Madrid", "REFRESH-INTERVAL;VALUE=DURATION:P1D"]
 
     def esc(t: str) -> str:
         return t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
     for c in convs:
-        if cuerpo and cuerpo not in c["categorias"]:
-            continue
         if not c.get("plazo") or c["plazo"]["fin"] < (d - dt.timedelta(days=30)).isoformat():
             continue
         fin = dt.date.fromisoformat(c["plazo"]["fin"])
@@ -425,8 +415,6 @@ def main() -> None:
         (carpeta / "index.html").write_text(pagina_cuerpo(base, slug, info, convs, d), "utf-8")
         generadas.append(slug)
     (RAIZ / "data" / "plazos.ics").write_text(ics(convs, d), "utf-8")
-    for slug in CUERPOS:
-        (RAIZ / "data" / f"plazos-{slug}.ics").write_text(ics(convs, d, slug), "utf-8")
     (RAIZ / "convocatorias-abiertas").mkdir(exist_ok=True)
     (RAIZ / "convocatorias-abiertas" / "index.html").write_text(pagina_listado(base, convs, d), "utf-8")
     generadas.append("convocatorias-abiertas")

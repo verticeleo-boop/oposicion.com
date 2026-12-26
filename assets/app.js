@@ -58,25 +58,6 @@
   const plazasDe = (c) => c.plazas || 0;
   const fmtCorta = (iso) => fechaLocal(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 
-  function descargarIcs(c) {
-    const fin = c.plazo.fin.replaceAll("-", "");
-    const sig = new Date(fechaLocal(c.plazo.fin).getTime() + 86400000);
-    const finSig = `${sig.getFullYear()}${String(sig.getMonth() + 1).padStart(2, "0")}${String(sig.getDate()).padStart(2, "0")}`;
-    const e = (t) => String(t).replace(/[\\;,]/g, (x) => "\\" + x).replace(/\n/g, "\\n");
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oposicion.com//recordatorio//ES", "BEGIN:VEVENT",
-      `UID:${c.id}@oposicion.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-      `DTSTART;VALUE=DATE:${fin}`, `DTEND;VALUE=DATE:${finSig}`,
-      `SUMMARY:${e("Cierre (estimado): " + c.organismo)}`,
-      `DESCRIPTION:${e((c.resumen || "") + ". Plazo estimado: confirma en las bases. " + c.url)}`,
-      "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY", `DESCRIPTION:${e("Quedan 3 días: " + c.organismo)}`, "END:VALARM",
-      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-    a.download = `plazo-${c.id}.ics`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-
   function pintarCierres() {
     const cuerpo = (window.OPOSICION_PRESET || {}).cuerpo;
     const prox = datos.filter((c) => c._estado.clave === "abierta" && (!cuerpo || c.categorias.includes(cuerpo))).sort((a, b) => a.plazo.fin.localeCompare(b.plazo.fin)).slice(0, 10);
@@ -457,18 +438,6 @@
     if (!filtradas.length) pintarVacio();
     el.contador.innerHTML = `<strong>${filtradas.length.toLocaleString("es-ES")}</strong> ${filtradas.length === 1 ? "convocatoria" : "convocatorias"}`;
   }
-
-  // ---------- calendario por cuerpo ----------
-  (() => {
-    const sel = document.getElementById("cal-cuerpo"), botones = document.getElementById("cal-botones");
-    if (!sel || !botones) return;
-    for (const [k, c] of Object.entries(CATEGORIAS)) sel.add(new Option(c.nombre, k));
-    sel.value = (window.OPOSICION_PRESET || {}).cuerpo || "";
-    sel.addEventListener("change", () => {
-      const f = `data/plazos${sel.value ? "-" + sel.value : ""}.ics`;
-      botones.querySelectorAll("a").forEach((a) => a.setAttribute("href", a.getAttribute("href").replace(/data\/plazos[\w-]*\.ics/, f)));
-    });
-  })();
 
   // ---------- cifras ----------
   function cifras(meta) {

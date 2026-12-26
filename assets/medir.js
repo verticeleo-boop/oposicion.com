@@ -56,8 +56,6 @@
       enviar("clic_cuerpo", a.dataset.cuerpo);
     } else if (a.classList.contains("ficha__compartir")) {
       enviar("compartir", ficha && ficha.dataset.cats ? ficha.dataset.cats.split(",")[0] : null);
-    } else if (a.closest("#calendario") || a.classList.contains("cierres__ics")) {
-      enviar("calendario");
     } else if (a.classList.contains("chip") && a.dataset.cat) {
       setTimeout(function () { if (a.getAttribute("aria-pressed") === "true") enviar("filtro_cuerpo", a.dataset.cat); }, 0);
     }
