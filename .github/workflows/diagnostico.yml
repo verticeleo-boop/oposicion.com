@@ -1,0 +1,16 @@
+name: Diagnóstico de fuentes
+on:
+  push:
+    branches: [diagnostico]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for h in boc.cantabria.es bon.navarra.es; do echo "== $h"; getent ahosts $h | head -3; done
+          for u in "https://boc.cantabria.es/boces/" "http://boc.cantabria.es/boces/" "https://boc.cantabria.es/boces/boletines.do?boton=UltimoBOCPublicado" "https://boc.cantabria.es/robots.txt" "https://www.cantabria.es/" "https://bon.navarra.es/es/" "https://bon.navarra.es/es/indice-boletines" "https://bon.navarra.es/es/boletin/-/sumario/2026/259" "https://bon.navarra.es/robots.txt" "https://www.navarra.es/es/inicio" "https://datosabiertos.navarra.es/" "https://datos.cantabria.es/" "https://www.xunta.gal/diario-oficial-galicia/rss/Seccion7_es.rss" "https://www.euskadi.eus/bopv2/datos/Ultimo.xml" "https://doe.juntaex.es/rss/rss.php?seccion=2"; do
+            curl -sL -m 25 -o /tmp/o -w "%{http_code} %{time_connect}s %{time_total}s %{size_download}B %{errormsg} $u\n" "$u"
+          done
