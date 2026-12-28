@@ -727,3 +727,7 @@ select:focus-visible, .estado:focus-visible, .chip:focus-visible { outline: 3px 
   .resultados .ficha__resumen { font-size: .96rem; line-height: 1.4; margin: 2px 0; }
   .resultados .ficha__datos { margin: 2px 0; }
 }
+
+/* Separa las que no dicen el turno de las que sí */
+.separador { grid-column: 1 / -1; list-style: none; padding: 18px 4px 2px; color: var(--suave); font-size: .95rem; }
+.separador strong { display: block; color: var(--texto); font-size: 1.05rem; }

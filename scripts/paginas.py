@@ -181,6 +181,9 @@ def tabla_html(convs: list[dict], d: dt.date, mostrar_cuerpo: bool = True) -> st
     filas = []
     for c in sorted((c for c in convs if abierta(c, d)), key=lambda c: c["plazo"]["fin"]):
         p = plazas(c)
+        libres = (c.get("reparto") or {}).get("libre")
+        if libres and libres < p:
+            p = f"{p} ({libres} de turno libre)"
         cuerpo = ", ".join(CUERPOS.get(k, {}).get("nombre", k) for k in c["categorias"])
         lugar = ", ".join(x for x in (c.get("provincia"), c.get("ccaa")) if x) or "Ámbito estatal"
         filas.append(

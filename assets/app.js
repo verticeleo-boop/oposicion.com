@@ -56,6 +56,8 @@
 
 
   const plazasDe = (c) => c.plazas || 0;
+  // Con un turno elegido, las plazas de ese turno: sumar las demás engaña
+  const plazasTurno = (c, v) => (c.reparto && c.reparto[v]) || (Object.keys(c.turno || {}).length > 1 && v !== "todos" ? 0 : plazasDe(c));
   const fmtCorta = (iso) => fechaLocal(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 
   function pintarCierres() {
@@ -72,7 +74,7 @@
       a.innerHTML = `<span class="cierre__fecha"></span><span class="cierre__org"></span><span class="cierre__meta"></span>`;
       a.querySelector(".cierre__fecha").textContent = n === 0 ? "Hoy" : n === 1 ? "Mañana" : fmtCorta(c.plazo.fin);
       a.querySelector(".cierre__org").textContent = c.organismo;
-      const p = plazasDe(c);
+      const p = plazasTurno(c, "libre");
       a.querySelector(".cierre__meta").textContent = `${c.categorias.map((k) => CATEGORIAS[k]?.icono || "").join(" ")} ${p ? p + (p === 1 ? " plaza" : " plazas") : (CATEGORIAS[c.categorias[0]]?.nombre || "")}`;
       lista.appendChild(a);
     }
@@ -285,6 +287,8 @@
         return fa.localeCompare(fb) || b.fecha.localeCompare(a.fecha);
       });
     }
+    // Primero las que dicen el turno elegido; al final, las que no lo dicen
+    if (!filtro.id && el.turno.value !== "todos") filtradas.sort((a, b) => turnoConocido(b) - turnoConocido(a));
     pintarControles();
     escribirHash();
     el.lista.classList.remove("resultados--entra");
@@ -334,11 +338,14 @@
     }
 
     n.querySelector(".ficha__titulo").textContent = c.organismo;
-    const np = plazasDe(c);
+    const vt = el.turno.value;
+    const varios = turnos.length > 1;
+    const suyas = varios && vt in c.turno ? plazasTurno(c, vt) : 0;
+    const np = suyas || plazasDe(c);
     if (np) {
       const b = document.createElement("span");
       b.className = "ficha__plazas";
-      b.innerHTML = `<strong>${np}</strong> ${np === 1 ? "plaza" : "plazas"}`;
+      b.innerHTML = `<strong>${np}</strong> ${np === 1 ? "plaza" : "plazas"}${!varios ? "" : suyas ? (vt === "libre" ? (np === 1 ? " libre" : " libres") : " de promoción") : " en total"}`;
       n.querySelector(".ficha__cabeza").appendChild(b);
     }
     const lugar = [c.provincia, c.ccaa && c.ccaa !== c.provincia ? c.ccaa : "", c.ambito === "Estatal" ? "Ámbito estatal" : ""].filter(Boolean).join(" · ");
@@ -351,6 +358,12 @@
     add("Publicado", `${fmt(c.fecha)} · ${c.boletin}`);
     if (c.plazo) add("Plazo", `${c.plazo.dias} días ${c.plazo.tipo === "habiles" ? "hábiles" : "naturales"} · hasta el ${fmt(c.plazo.fin)} (estimado)`);
     else if (c.pendiente) add("Plazo", c.local ? "Aún no hemos visto el anuncio que lo abre. Suele salir en el BOE; confírmalo en las bases" : "Consulta el plazo en el boletín");
+    if (c.cambio) {
+      add("Cambios", `El ${fmt(c.cambio.fecha)} salió una corrección o un cambio en las bases, que puede afectar al plazo. `);
+      const a = document.createElement("a");
+      a.href = c.cambio.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = `Ver en el ${c.cambio.boletin}`;
+      dl.lastElementChild.append(a);
+    }
     if (c.bases) add("Bases", c.bases.replace(/^Bases de la convocatoria en:\s*/i, "").replace(/\s+/g, " "));
     n.querySelector(".ficha__boe").textContent = `${c.titulo} (${c.id})`;
 
@@ -433,7 +446,14 @@
   function pintarMas() {
     const frag = document.createDocumentFragment();
     const fin = Math.min(filtradas.length, mostradas + POR_PAGINA);
+    const separar = !filtro.id && el.turno.value !== "todos";
     for (let i = mostradas; i < fin; i++) {
+      if (separar && !turnoConocido(filtradas[i]) && (i === 0 || turnoConocido(filtradas[i - 1]))) {
+        const h = document.createElement("li");
+        h.className = "separador";
+        h.innerHTML = "<strong>El anuncio no dice el turno</strong> Compruébalo en las bases antes de presentarte.";
+        frag.appendChild(h);
+      }
       frag.appendChild(ficha(filtradas[i]));
       if (CFG.anuncioCada && (i + 1) % CFG.anuncioCada === 0 && i + 1 < filtradas.length) frag.appendChild(anuncio());
     }
@@ -442,6 +462,8 @@
     el.mas.hidden = mostradas >= filtradas.length;
     if (!filtradas.length) pintarVacio();
     el.contador.innerHTML = `<strong>${filtradas.length.toLocaleString("es-ES")}</strong> ${filtradas.length === 1 ? "convocatoria" : "convocatorias"}`;
+    const nAb = filtradas.filter((c) => c._estado.clave === "abierta").length;
+    if (nAb && nAb < filtradas.length) el.contador.append(`, ${nAb} con el plazo abierto`);
     const np = soloPromo();
     if (np) {
       const b = document.createElement("button");

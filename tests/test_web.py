@@ -61,4 +61,47 @@ TXT = ("se han publicado las bases que han de regir la convocatoria para proveer
        "Una plaza de Técnico/a Superior de Administración, subescala Técnica, en turno de promoción interna. El plazo será de diez días hábiles.")
 p = A.puestos_de(TXT)
 assert [(x["n"], x["turno"]) for x in p] == [(47, {"movilidad": 47}), (93, {"libre": 93})], p
+# El puesto manda sobre el organismo que lo convoca (casos reales de diciembre de 2026)
+def sale(**k):
+    return bool(W.preparar([conv(**{"turno": {}, "departamento": "ADMINISTRACIÓN LOCAL", **k})], HOY))
+
+
+for puesto in ("Técnico/a de recursos humanos", "Técnico/a Especialista en Sistema de Información Geográfica", "Administrativo/a", "Agente Cívico/a"):
+    assert not sale(resumen=f"Una plaza de {puesto}", categorias=["bomberos"]), puesto
+for puesto in ("Bombero/a", "Cabo", "Suboficial", "Oficial Mecánico/a Conductor/a", "Jefe/a de Dotación", "Subinspector/a", "Alguacil", "Técnico/a"):
+    assert sale(resumen=f"Una plaza de {puesto}", categorias=["bomberos"]), puesto
+assert sale(resumen="", categorias=["bomberos"])
+# Turnos escritos de otras maneras
+assert A.turnos_del_titulo("Convocatoria de una plaza de Subinspector de Policía. Promoción interna.") == {"promocion": None}
+assert A.turnos_del_titulo("bases para una plaza de Agente de la Policía Local, por tuno libre") == {"libre": 1}
+assert A.turnos_de("siete plazas de agente de policía local, por la que serán provistas cuatro por turno libre, por el sistema de "
+                   "oposición libre, y tres por movilidad, por el sistema de concurso.") == {"libre": 4, "movilidad": 3}
+# Cada turno, con sus plazas
+c = una(resumen="Doce plazas de Bombero/a", categorias=["bomberos"], turno={"libre": 6, "promocion": 6})
+assert c["plazas"] == 12 and c["reparto"] == {"libre": 6, "promocion": 6}
+# Una corrección no es una convocatoria: se anota en la original, y solo si es del mismo puesto
+assert A.tipo_de(A.norm("Diligencia de enmienda de error material en las bases del proceso selectivo")) == "correccion"
+cor = conv(id="C1", tipo="correccion", fecha="2026-12-23", titulo="Corrección de errores de la convocatoria", url="c")
+otra = conv(id="X2", resumen="Una plaza de Cabo de la Policía Local")
+r = {c["id"]: c for c in W.preparar([conv(), otra, cor], HOY)}
+assert set(r) == {"X", "X2"} and r["X"]["cambio"]["url"] == "c" and "cambio" not in r["X2"]
+# Una fuente que falla todos los días no puede figurar como leída
+class _Caido:
+    norm = staticmethod(A.norm)
+
+    @staticmethod
+    def http(url, **k):
+        raise OSError("sin respuesta")
+
+
+lim = B._Limitado(_Caido, 5)
+try:
+    lim.http("u")
+except OSError:
+    pass
+assert lim.fallos == ["sin respuesta"] and not lim.bien
+assert sale(resumen="35 plazas de Enfermero/a de Instituciones Penitenciarias", categorias=["prisiones"], ambito="Estatal")
+# Tras una avería se recupera desde el último día leído
+assert B.dias_de({"ultimo_ok": "2026-12-10T10:00:00"}, HOY, 10) == 17 and B.dias_de({"ultimo_ok": "2026-12-25T10:00:00"}, HOY, 10) == 10
+assert B.dias_de({}, HOY, 10) == 10
 print("OK web")

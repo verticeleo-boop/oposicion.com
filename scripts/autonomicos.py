@@ -222,7 +222,7 @@ def _publicacion(A, fuente: dict, titulo: str, enlace: str, extra: str, fecha: d
         "ccaa": fuente["ccaa"],
         "provincia": prov,
         "plazo": plazo,
-        "turno": A.turnos_de(titulo + ".\n" + extra),
+        "turno": A.turnos_del_titulo(titulo + ".\n" + extra),
         "bases": "",
         "url": enlace,
         "pdf": enlace if enlace.lower().endswith(".pdf") or "/pdf" in enlace.lower() else "",
@@ -312,7 +312,7 @@ def _modo_bocm(A, f, hoy, dias):
 
 def _modo_boa(A, f, hoy, dias):
     out = []
-    for k in range(min(dias, 7) + 1):
+    for k in range((dias if dias > 10 else min(dias, 7)) + 1):
         fecha = hoy - dt.timedelta(days=k)
         if fecha.weekday() >= 5:
             continue
@@ -333,7 +333,7 @@ def _modo_boa(A, f, hoy, dias):
 
 
 def _dias_habiles(hoy, dias, tope=10):
-    for k in range(min(dias, tope) + 1):
+    for k in range((dias if dias > 10 else min(dias, tope)) + 1):  # más de 10: recupera días perdidos
         f = hoy - dt.timedelta(days=k)
         if f.weekday() < 5:
             yield f
@@ -407,7 +407,7 @@ def _modo_dogc(A, f, hoy, dias):
     ult = json.loads(post(base + "summaryLastPublishedDOGC", data=b"language=es", headers=cab))
     num = int(ult["sumaris"][0]["numDOGC"])
     out = []
-    for _ in range(min(dias, 10) + 1):
+    for _ in range(dias + 1):
         try:
             s = json.loads(post(base + "summaryDOGC", data=f"numDOGC={num}&language=es".encode(), headers=cab))["sumaris"][0]
         except Exception:  # noqa: BLE001
@@ -490,7 +490,7 @@ def _modo_bocant(A, f, hoy, dias):
     except Exception:  # noqa: BLE001  (algunas redes solo responden por http)
         base = base.replace("https://", "http://")
         cal = A.http(base, accept="text/html", intentos=1).decode("latin-1")
-    ids = sorted({int(x) for x in re.findall(r"verBoletin\.do\?idBolOrd=(\d+)", cal)}, reverse=True)[:min(dias, 10) + 1]
+    ids = sorted({int(x) for x in re.findall(r"verBoletin\.do\?idBolOrd=(\d+)", cal)}, reverse=True)[:dias + 1]
     for ident in ids:
         t = A.http(f"{base}verBoletin.do?idBolOrd={ident}", accept="text/html").decode("latin-1")
         fecha = _fecha_es(_texto(re.search(r"Oficial de Cantabria:\s*([^<,]+)", t).group(1)) if re.search(r"Oficial de Cantabria:\s*([^<,]+)", t) else "") or hoy
@@ -607,6 +607,7 @@ class _Limitado:
 
     def __init__(self, A, segundos: float):
         self._A, self._fin = A, time.monotonic() + segundos
+        self.bien, self.fallos = 0, []
 
     def __getattr__(self, nombre):
         return getattr(self._A, nombre)
@@ -615,20 +616,41 @@ class _Limitado:
         if time.monotonic() > self._fin:
             raise _Agotado("tiempo máximo agotado")
         k.setdefault("intentos", 2)
-        return self._A.http(url, **k)
+        try:
+            r = self._A.http(url, **k)
+        except Exception as e:
+            if getattr(e, "code", None) != 404:  # 404: ese día no hubo boletín
+                self.fallos.append(str(e)[:160])
+            raise
+        self.bien += 1
+        return r
 
 
-def recorrer(A, hoy: dt.date, dias: int) -> tuple[list[dict], dict]:
+def dias_de(previo: dict, hoy: dt.date, dias: int) -> int:
+    """Una fuente que vuelve tras una avería se lee desde el último día que funcionó."""
+    if not previo.get("ultimo_ok") or not dias:
+        return dias
+    return min(max(dias, (hoy - dt.date.fromisoformat(previo["ultimo_ok"][:10])).days + 1), 45)
+
+
+def recorrer(A, hoy: dt.date, dias: int, previas: dict | None = None) -> tuple[list[dict], dict]:
     """Devuelve (publicaciones, estado por fuente)."""
     todas, estado = [], {}
     for f in FUENTES:
         inicio = time.monotonic()
         try:
-            pubs = MODOS[f["modo"]](_Limitado(A, 150), f, hoy, dias)
+            atras = dias_de((previas or {}).get(f["clave"], {}), hoy, dias)
+            lim = _Limitado(A, 150 if atras <= 10 else 400)
+            pubs = MODOS[f["modo"]](lim, f, hoy, atras)
+            if lim.fallos and not lim.bien:  # varios modos saltan los días que no se pueden leer
+                raise RuntimeError(lim.fallos[-1])
             vistos = set()
             pubs = [p for p in pubs if not (p["id"] in vistos or vistos.add(p["id"]))]
             todas += pubs
             estado[f["clave"]] = {"ok": True, "n": len(pubs)}
+            if lim.fallos:
+                estado[f["clave"]]["parcial"] = len(lim.fallos)
+                print(f"  [aviso] {f['boletin']}: {len(lim.fallos)} páginas sin leer; se reintentan en la próxima ejecución")
             print(f"  {f['boletin']:6} ({f['ccaa']}): {len(pubs)} publicaciones relevantes")
         except (Exception, _Agotado) as e:  # noqa: BLE001
             estado[f["clave"]] = {"ok": False, "error": str(e)[:200]}

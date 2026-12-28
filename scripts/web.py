@@ -14,13 +14,6 @@ import actualizar as A
 # Una publicación de bases sin plazo se da por vigente este tiempo.
 DIAS_BASES = 90
 
-# Plazas de esos organismos que no son del cuerpo (un economista en un consorcio
-# de bomberos, un agente cívico en un ayuntamiento…). Se mira solo el puesto.
-AJENA = re.compile(
-    r"agente civic|gestion economic|administrativ|conserje|ordenanza|limpieza|informatic|telefonist|"
-    r"archiver|economista|arquitect|tesorer"
-)
-
 RANGOS = [
     ("comisari", r"comisari"), ("intendente", r"intendent"), ("subinspector", r"subinspector"),
     ("inspector", r"\binspector"), ("sargento", r"sargent"), ("cabo", r"\bcabos?\b|\bcaporal"),
@@ -117,13 +110,43 @@ def _resumen(c: dict, plazas: int) -> str:
     return f"{plazas} {'plaza' if plazas == 1 else 'plazas'}: {puesto}" if plazas else puesto
 
 
+CAMBIO = re.compile(r"modificacion (?:parcial )?de (?:la|las) (?:bases|convocatoria)|ampliacion del plazo|se amplia el plazo")
+NO_CAMBIO = re.compile(r"relacion|admitid|\blistas?\b|tribunal|adjudica|traslado")
+
+
+def _anotar_cambios(out: list[dict], convs: list[dict]) -> list[dict]:
+    """Una corrección o un cambio de bases no es otra convocatoria: se anota en la
+    original, porque puede mover el plazo. Si la original no está, un cambio de bases
+    se queda como ficha, que es lo único que hay de esa oposición."""
+    sobran = set()
+    for x in convs:
+        t = A.norm(x["titulo"])
+        cambio = bool(CAMBIO.search(t))
+        if NO_CAMBIO.search(t) or not (cambio or A.tipo_de(t) == "correccion"):
+            continue
+        r = _rango(x.get("resumen") or x["titulo"])
+        hay = [c for c in out if c["id"] != x["id"] and c["local"] and not CAMBIO.search(A.norm(c["titulo"]))
+               and A.norm(c["organismo"]) == A.norm(x["organismo"]) and set(c["categorias"]) & set(x["categorias"])
+               and 0 <= (dt.date.fromisoformat(x["fecha"]) - dt.date.fromisoformat(c["fecha"])).days <= 120
+               and _rango(c["resumen"]) == r]
+        for c in hay:
+            if x["fecha"] >= (c.get("cambio") or {}).get("fecha", ""):
+                c["cambio"] = {"fecha": x["fecha"], "boletin": x["boletin"], "url": x["url"]}
+        if hay:
+            sobran.add(x["id"])
+    return [c for c in out if c["id"] not in sobran]
+
+
 def preparar(convs: list[dict], hoy: dt.date) -> list[dict]:
     """Fichas publicables, con cuerpo, plazas, plazo y estado revisados."""
     out = []
     for c in convs:
+        if c["boletin"] != "BOE":  # solo se guarda el título: se relee con las reglas de hoy
+            c = {**c, "tipo": A.tipo_de(A.norm(c["titulo"])), "resumen": A.resumen_de(c["titulo"], []) or c.get("resumen", ""),
+                 "turno": A.turnos_del_titulo(c["titulo"]) or c.get("turno") or {}}
         if c.get("puestos") and all(set(p["turno"]) == {"movilidad"} for p in c["puestos"]):
             continue
-        if not A.para_web(c) or AJENA.search(A.norm(c.get("resumen", ""))):
+        if not A.para_web(c):
             continue
         c = dict(c)
         c["organismo"] = re.sub(r"^(Excmo|Ilmo|Excma|Ilma)\.?\s+", "", c["organismo"])
@@ -136,6 +159,8 @@ def preparar(convs: list[dict], hoy: dt.date) -> list[dict]:
             p["fin"] = A.fin_de_plazo(dt.date.fromisoformat(c["fecha"]), p["dias"], p["tipo"]).isoformat()
             c["plazo"] = p
         out.append(c)
+
+    out = _anotar_cambios(out, convs)
 
     # Las bases salen primero en el boletín autonómico y el plazo se abre con el
     # anuncio del BOE: cuando llega el anuncio, la ficha de las bases sobra. Algún
@@ -162,7 +187,7 @@ def preparar(convs: list[dict], hoy: dt.date) -> list[dict]:
 
 
 CAMPOS = ("id", "fecha", "boletin", "organismo", "titulo", "resumen", "epigrafe", "categorias", "ambito", "ccaa",
-          "provincia", "plazo", "turno", "reparto", "plazas", "local", "pendiente", "sustituida", "bases", "url", "pdf")
+          "provincia", "plazo", "turno", "reparto", "plazas", "local", "pendiente", "sustituida", "cambio", "bases", "url", "pdf")
 
 
 def para_navegador(c: dict) -> dict:

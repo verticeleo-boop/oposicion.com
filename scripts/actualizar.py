@@ -143,7 +143,7 @@ DEP_SIEMPRE = re.compile(r"administracion local|comunidad|comunitat|generalitat|
 DEP_NUNCA = re.compile(r"universidad|poder judicial|tribunal constitucional|tribunal de cuentas|consejo de estado|banco de espana|cortes generales|congreso|senado|defensor del pueblo")
 
 TIPOS = [
-    ("correccion", r"correccion de error|se corrigen error|se corrige error|rectifica"),
+    ("correccion", r"correccion de error|se corrigen error|se corrige error|rectifica|enmiendas? de error|se precisa el contenido"),
     ("listas", r"admitid|excluid"),
     ("resultados", r"aprobad|nombra|superad|calificacion|adjudica|resuelve|seleccionad|declara desiert|relacion definitiva|propuesta de"),
     ("fechas", r"tribunal|fecha|lugar de celebracion|sorteo|calendario|primer ejercicio|realizacion de"),
@@ -238,7 +238,7 @@ PLAZO_RE = re.compile(
     r"[^.]{0,140}?\b" + NUM_RE + r"\s+dias\s+(habiles|naturales)"
 )
 PLAZO_RE2 = re.compile(r"\b" + NUM_RE + r"\s+dias\s+(habiles|naturales)[^.]{0,120}?(?:solicitudes|instancias)")
-PLAZAS_RE = re.compile(r"\b" + NUM_RE + r"\s+(plazas?|puestos?)\s+de\s+([^.;:,]{3,120})", re.I)
+PLAZAS_RE = re.compile(r"\b" + NUM_RE + r"\s+(plazas?|puestos?)\s+(?:de|del)\s+([^.;:,]{3,120})", re.I)
 ORG_RE = re.compile(
     r",\s+(?:del|de la|de los|de las|de l')\s+((?:Ayuntamiento|Ajuntament|Concello|Diputación|Diputació|Cabildo|Consell|Mancomunidad|Mancomunitat|Consorcio|Consorci|Comarca|Junta|Agrupación|Área Metropolitana|Entidad|Organismo|Instituto|Patronato|Gerencia|Ciudad)[^,]*?)(?:,|\s+referente|\s+por la|\s+sobre|\s+de convocatoria|\.$)"
 )
@@ -389,7 +389,7 @@ def plazo_de(texto: str, pub: dt.date) -> dict | None:
 
 
 TURNOS = [
-    ("libre", r"turno libre|acceso libre|turno de acceso libre|oposicion libre|turno ordinario"),
+    ("libre", r"tur?no libre|acceso libre|turno de acceso libre|oposicion libre|turno ordinario"),
     ("promocion", r"promocion interna"),
     ("movilidad", r"turno de movilidad|por movilidad|en movilidad|sistema de movilidad|movilidad (?:horizontal|interadministrativa|vertical|entre)|reserv\w* (?:a|para) (?:la )?movilidad"),
 ]
@@ -397,6 +397,7 @@ TURNO_RE = [(k, re.compile(p)) for k, p in TURNOS]
 _TURNO_ALT = "|".join(p for _, p in TURNOS)
 TURNO_TERM = re.compile("(" + _TURNO_ALT + ")")
 NUM_PLAZAS = re.compile(r"\b" + NUM_RE + r"\s+(?:plazas?|puestos?)\b")
+NUM_ANTES_TURNO = re.compile(r"\b" + NUM_RE + r"\s+(?:plazas?\s+)?(?:(?:por|en|para|de|mediante)\s+(?:el\s+)?(?:turno\s+(?:de\s+)?)?)?$")
 TURNO_NUM_DESPUES = re.compile(r"(" + _TURNO_ALT + r")[^.;\d]{0,40}?(?:\(\s*" + NUM_RE + r"\s*\)|" + NUM_RE + r"\s+(?:plazas?|puestos?)\b)")
 
 
@@ -422,8 +423,9 @@ def turnos_de(texto: str) -> dict:
             # el «N plazas» más cercano antes del turno, sin cruzar otro turno
             previo = f[max(0, m.start() - 250):m.start()]
             previo = TURNO_TERM.split(previo)[-1]
+            pegado = NUM_ANTES_TURNO.search(previo)  # «cuatro por turno libre y tres por movilidad»
             cifras = list(NUM_PLAZAS.finditer(previo))
-            n = a_numero(cifras[-1].group(1)) if cifras else None
+            n = a_numero(pegado.group(1)) if pegado else a_numero(cifras[-1].group(1)) if cifras else None
             if n:
                 turnos[_clave_turno(m.group(1))] = n
         for m in TURNO_NUM_DESPUES.finditer(f):
@@ -432,6 +434,16 @@ def turnos_de(texto: str) -> dict:
             if n and turnos.get(k) is None:
                 turnos[k] = n
     return turnos
+
+
+def turnos_del_titulo(titulo: str) -> dict:
+    """En los boletines autonómicos el título es un solo anuncio: vale el turno aunque
+    vaya en otra frase («…una plaza de Subinspector. Promoción interna.»)."""
+    t = turnos_de(titulo)
+    for k, rx in TURNO_RE:
+        if k not in t and rx.search(norm(titulo)):
+            t[k] = None
+    return t
 
 
 PUESTO_RE = re.compile(r"^" + NUM_RE + r"\s+(?:plazas?|puestos?)\s+de\s+([^,.;:]{3,120})", re.I)
@@ -569,13 +581,41 @@ TIPOS_ETQ = {"convocatoria": "Convocatoria", "oep": "Oferta de empleo", "listas"
 # promoción interna. Misma regla que assets/app.js (esPublicable) y scripts/paginas.py.
 NO_PUBLICABLE = re.compile(
     r"modifica|amplia|nuevo plazo|reapertura|reabre|suspen|anula|desist|deja sin efecto|rectifica|aplaza|subsana|"
-    r"correccion de error|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
+    r"correccion de error|enmienda|provision de (los |el )?puestos?|puestos? de trabajo|libre designacion|concurso de traslados|"
     r"comision de servicios|concurso de meritos|concurso especifico|concurso general|oferta de empleo|oferta publica|"
     r"correccion|tribunal|listas? (provisional|definitiva)|admitid|excluid|aprobados|nombramiento|nombra a|calificacion|resultado|relacion (provisional|definitiva)|relacion de aspirantes|fecha (de|del) (celebracion|realizacion|examen)|toma de posesion|\bcese\b"
 )
 
 
+# El nombre del organismo no decide el cuerpo: un consorcio de bomberos también convoca
+# técnicos de recursos humanos. Manda el puesto: si es de otra profesión, no se publica.
+PUESTO_AJENO = re.compile(
+    r"agente civic|gestion economic|administrativ|conserje|ordenanza|limpieza|informatic|telefonist|"
+    r"archiver|economista|arquitect|tesorer|recursos humanos|juridic|abogad|enfermer|periodist|delineant|contab|"
+    r"riesgos laborales|sistemas? de informacion|trabajador\w* social|bibliotec"
+)
+PUESTO_OPERATIVO = re.compile(
+    r"agente|polic|guard|vigilant|\bcabos?\b|caporal|sargent|oficial|inspector|intendent|comisari|superintendent|\bjef|subjef|"
+    r"mando|dotacion|alguacil|aguacil|conductor|auxiliar|operador|bomber|^tecnic\w*(/a)?$"
+)
+
+
+def puesto_ajeno(c: dict) -> bool:
+    if c.get("puestos"):  # leídas puesto a puesto
+        return all(PUESTO_AJENO.search(norm(p["puesto"])) for p in c["puestos"])
+    n, puesto = _plazas_y_puesto(c.get("resumen", ""))
+    p = norm(puesto)
+    if "prisiones" in c["categorias"] and c.get("ambito") == "Estatal":  # aquí sí hay juristas y enfermeros
+        return False
+    if PUESTO_AJENO.search(p):
+        return True
+    local = "administracion local" in norm(c.get("departamento", ""))  # el BOE nombra ahí el puesto exacto
+    return local and n is not None and not clasificar(p) and not PUESTO_OPERATIVO.search(p)
+
+
 def para_web(c: dict) -> bool:
+    if puesto_ajeno(c):
+        return False
     if c.get("tipo") != "convocatoria" or NO_PUBLICABLE.search(norm(c.get("titulo", "") + " " + c.get("resumen", ""))):
         return False
     turno = c.get("turno") or {}
@@ -727,6 +767,16 @@ def _organismo_corto(org: str) -> str:
     return re.sub(r"^Ayuntamiento de ", "Ayto. de ", org.strip())
 
 
+def _de_puestos(c: dict) -> tuple[int, str] | None:
+    """Plazas (sin contar movilidad) y puesto de los anuncios leídos puesto a puesto."""
+    utiles = [p for p in c.get("puestos") or [] if set(p["turno"]) != {"movilidad"}]
+    if not utiles:
+        return None
+    nombres = list(dict.fromkeys(p["puesto"] for p in utiles))
+    otros = f" (y {len(nombres) - 1} más)" if len(nombres) > 1 else ""
+    return sum(sum(v or 0 for k, v in p["turno"].items() if k != "movilidad") or p["n"] for p in utiles), nombres[0] + otros
+
+
 def linea_telegram(c: dict) -> str:
     cat = next((x for x in c["categorias"] if x in CATS_TELEGRAM), c["categorias"][0])
     icono = ICONOS.get(cat, "📌")
@@ -738,6 +788,7 @@ def linea_telegram(c: dict) -> str:
     cab += f" · {html.escape(ETIQUETAS.get(cat, cat))}"
     n, puesto = _plazas_y_puesto(c.get("resumen", ""))
     turno = c.get("turno") or {}
+    n, puesto = _de_puestos(c) or (n, puesto)
     if n is None and turno and all(turno.values()):
         n = sum(turno.values())
     partes = []
@@ -772,7 +823,7 @@ def resumen_telegram(nuevas: list[dict], hoy: dt.date) -> list[str]:
         g = "Toda España" if c.get("ambito") == "Estatal" or not c.get("ccaa") else c["ccaa"]
         grupos.setdefault(g, []).append(c)
     orden = sorted(grupos, key=lambda g: (g != "Toda España", norm(g)))
-    plazas = sum((_plazas_y_puesto(c.get("resumen", ""))[0] or 0) for c in elegidas)
+    plazas = sum(((_de_puestos(c) or _plazas_y_puesto(c.get("resumen", "")))[0] or 0) for c in elegidas)
     fecha = f"{DIAS_SEMANA[hoy.weekday()]} {hoy.day} de {MESES[hoy.month - 1]}"
     cifras = f"{len(elegidas)} {'convocatoria' if len(elegidas) == 1 else 'convocatorias'}"
     if plazas:
@@ -985,8 +1036,8 @@ def main() -> int:
     # primera vez (sería una avalancha de atrasados), solo se guarda.
     import autonomicos
     print("Revisando boletines autonómicos")
-    regionales, estado = autonomicos.recorrer(sys.modules[__name__], hoy, min(dias, 10))
     fuentes = json.loads(F_FUENTES.read_text("utf-8")) if F_FUENTES.exists() else {}
+    regionales, estado = autonomicos.recorrer(sys.modules[__name__], hoy, min(dias, 10), fuentes)
     for clave, st in estado.items():
         previo = fuentes.get(clave, {})
         st["desde"] = previo.get("desde") or (hoy.isoformat() if st.get("ok") else None)
@@ -1000,7 +1051,8 @@ def main() -> int:
             continue
         por_id[c["id"]] = c
         clave = {f["boletin"]: f["clave"] for f in autonomicos.FUENTES}.get(c["boletin"], c["boletin"].lower())
-        if fuentes.get(clave, {}).get("desde"):
+        # Lo recuperado de días atrás se guarda, pero no se anuncia como nuevo
+        if fuentes.get(clave, {}).get("desde") and c["fecha"] >= (hoy - dt.timedelta(days=10)).isoformat():
             nuevas.append(c)
     F_FUENTES.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
     limite = (hoy - dt.timedelta(days=CONSERVAR_DIAS)).isoformat()
