@@ -137,10 +137,12 @@ def abrir_banco(ruta: str | None) -> tuple[list[dict], str]:
     if ruta:
         datos = Path(ruta).read_bytes()
     else:
-        if not os.environ.get("RETOS_CLAVE"):
+        clave = os.environ.get("RETOS_CLAVE", "").strip()  # al pegarla se cuelan saltos de línea
+        if not clave:
             raise Fallo("Falta el secreto RETOS_CLAVE: sin él no se puede leer el banco de preguntas.")
         r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "600000",
-                            "-pass", "env:RETOS_CLAVE", "-in", str(F_BANCO)], capture_output=True)
+                            "-pass", "env:RETOS_CLAVE", "-in", str(F_BANCO)],
+                           capture_output=True, env={**os.environ, "RETOS_CLAVE": clave})
         if r.returncode:
             raise Fallo("RETOS_CLAVE no abre el banco de preguntas. Revisa que esté copiada entera.")
         datos = r.stdout
