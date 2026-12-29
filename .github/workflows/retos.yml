@@ -1,0 +1,63 @@
+name: Retos psicotécnicos del viernes
+
+# Independiente de «Actualizar convocatorias y publicar»: no toca main, ni la web, ni sus datos.
+on:
+  schedule:
+    # Se publica a las 17:00 de Canarias, pero GitHub lanza las tareas de este repositorio con
+    # muchas horas de retraso (entre 6 y 20 en diciembre de 2026). Por eso se piden varias desde
+    # el jueves por la noche: la primera que llega el viernes a menos de cinco horas de la cita
+    # espera a las 17:00 en punto; las demás ven que ya está hecho y terminan.
+    # La hora de verano la resuelve el script, así que aquí no hay que cambiar nada.
+    - cron: "17 20,22 * * 4"
+    - cron: "17 0-20/2 * * 5"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "simular y estado no envían nada"
+        type: choice
+        options: [simular, estado, publicar]
+        default: simular
+      semanas:
+        description: "Semanas que enseña la simulación"
+        default: "1"
+      reenviar_dudosas:
+        description: "Con publicar: volver a enviar lo que comprobaste que no salió"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write  # solo para guardar el historial en la rama retos-historial
+
+concurrency:
+  # Publicar, de una en una. Simular y ver el estado no esperan a nadie.
+  group: retos-${{ (github.event_name == 'schedule' || inputs.modo == 'publicar') && 'publicar' || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  retos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Simular o ver el estado
+        if: github.event_name == 'workflow_dispatch' && inputs.modo != 'publicar'
+        env:
+          RETOS_CLAVE: ${{ secrets.RETOS_CLAVE }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MODO: ${{ inputs.modo }}
+          SEMANAS: ${{ inputs.semanas }}
+        run: python3 -u scripts/retos.py "$MODO" --semanas "$SEMANAS"
+
+      - name: Publicar
+        if: github.event_name == 'schedule' || inputs.modo == 'publicar'
+        env:
+          RETOS_CLAVE: ${{ secrets.RETOS_CLAVE }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PROGRAMADO: ${{ github.event_name == 'schedule' && '--programado' || '' }}
+          REENVIAR: ${{ inputs.reenviar_dudosas && '--reenviar-dudosas' || '' }}
+        run: python3 -u scripts/retos.py publicar $PROGRAMADO $REENVIAR

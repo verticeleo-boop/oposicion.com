@@ -15,6 +15,7 @@ Buscador de convocatorias de oposiciones de **Policía Local, Policía Nacional,
 | `scripts/paginas.py` | Con lo anterior genera `data/web.json` (lo que lee el buscador), las páginas por cuerpo, la guía, el calendario y el sitemap. En `ULTIMAS` está la última convocatoria de los cuerpos que convocan una vez al año: actualízala cuando salga otra. |
 | `index.html`, `assets/` | Buscador con filtros por cuerpo, comunidad, turno, estado del plazo y fecha. |
 | `assets/config.js` | Ajustes editables: enlace del canal de Telegram, frecuencia del anuncio del libro. |
+| `retos/`, `scripts/retos.py`, `.github/workflows/retos.yml` | Seis retos psicotécnicos en el canal cada viernes. Va aparte de lo anterior: ver `retos/README.md`. |
 
 Ejecución manual: pestaña **Actions → Actualizar convocatorias y publicar → Run workflow** (se puede indicar cuántos días revisar).
 
