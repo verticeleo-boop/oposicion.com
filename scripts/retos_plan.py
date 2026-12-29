@@ -6,7 +6,8 @@ Se ejecuta una sola vez, en el ordenador, con el banco sin cifrar:
     python3 scripts/retos_plan.py banco.json
 
 El plan solo lleva números de pregunta, nunca textos ni soluciones. Con el mismo
-banco y la misma semilla sale siempre el mismo plan. NO volver a generarlo una vez
+banco y la misma semilla sale siempre el mismo plan. El vigente se hizo el 29-12-2026 y
+después se retocaron enunciados sin mover ninguna pregunta de semana. NO volver a generarlo una vez
 que haya semanas publicadas: el historial dejaría de cuadrar y el robot se pararía.
 """
 from __future__ import annotations
