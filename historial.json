@@ -36,7 +36,9 @@
     },
     {
      "id": 359,
-     "estado": "enviando"
+     "estado": "enviada",
+     "message_id": 62,
+     "fecha": "2027-01-01T17:00:35+00:00"
     },
     {
      "id": 312,
