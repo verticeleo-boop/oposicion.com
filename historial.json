@@ -1,4 +1,38 @@
 {
  "version": 1,
- "semanas": []
+ "semanas": [
+  {
+   "semana": 1,
+   "viernes": "2027-01-01",
+   "intro": {
+    "estado": "enviando"
+   },
+   "encuestas": [
+    {
+     "id": 54,
+     "estado": "pendiente"
+    },
+    {
+     "id": 363,
+     "estado": "pendiente"
+    },
+    {
+     "id": 408,
+     "estado": "pendiente"
+    },
+    {
+     "id": 405,
+     "estado": "pendiente"
+    },
+    {
+     "id": 359,
+     "estado": "pendiente"
+    },
+    {
+     "id": 312,
+     "estado": "pendiente"
+    }
+   ]
+  }
+ ]
 }
