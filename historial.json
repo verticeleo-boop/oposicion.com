@@ -5,7 +5,9 @@
    "semana": 1,
    "viernes": "2027-01-01",
    "intro": {
-    "estado": "enviando"
+    "estado": "enviada",
+    "message_id": 57,
+    "fecha": "2027-01-01T17:00:01+00:00"
    },
    "encuestas": [
     {
