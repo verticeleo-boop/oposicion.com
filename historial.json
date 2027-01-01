@@ -12,7 +12,9 @@
    "encuestas": [
     {
      "id": 54,
-     "estado": "enviando"
+     "estado": "enviada",
+     "message_id": 58,
+     "fecha": "2027-01-01T17:00:08+00:00"
     },
     {
      "id": 363,
